@@ -32,6 +32,10 @@ export function designStudioLines(pkgName, readmeUrl) {
     '',
     ...brands.map(brand => `- \`styles/design-studio/${brand}.css\`: \`.${designStudioClass(brand)}\``),
     '',
-    `\`data-color-mode\` only works on the element with the class; on a child without it, it does nothing. ${OVERLAYS} render into \`document.body\`, outside the class, so in a Design Studio frame they come out unstyled for now, and so do the overlays opened by ${OPENS_OVERLAY}. Card's dark-mode rules and \`reset.css\` follow \`data-mode\` only: see [the README's Design Studio section](${readmeUrl}).`,
+    `\`data-color-mode\` only works on the element with the class; on a child without it, it does nothing. ${OVERLAYS} render into \`document.body\`, outside the class, so in a Design Studio frame they come out unstyled for now, and so do the overlays opened by ${OPENS_OVERLAY}.`,
+    '',
+    'The file sets tokens only, not `color` or `background`. Put `color: var(--color-text-primary)` and `background: var(--color-surface-primary)` on the element with the class yourself: `reset.css` sets them on `body`, which is outside the class and has none of these tokens.',
+    '',
+    `Card's dark-mode rules follow \`data-mode\` only: see [the README's Design Studio section](${readmeUrl}).`,
   ]
 }
