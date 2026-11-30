@@ -30,6 +30,24 @@ Import the brand CSS once, in your root layout. `base` is the neutral default; f
 
 Next.js apps also need `transpilePackages: ['@amezquita/design-system']` in `next.config.js` — this package ships source `.tsx`/`.css`, not a pre-built bundle.
 
+## Design Studio
+
+Building a design in Design Studio? It themes an element with a class and switches it to dark with `data-color-mode="dark"` on that same element. Import the brand's Design Studio file instead of the `styles/brands/` files, and load nothing else for tokens:
+
+```tsx
+import '@amezquita/design-system/styles/design-studio/portfolio.css'
+
+<div className="amezquita-theme" data-color-mode="dark">…</div>
+```
+
+- `styles/design-studio/base.css`: `.base-theme`
+- `styles/design-studio/demo-cool.css`: `.demo-cool-theme`
+- `styles/design-studio/demo-soft.css`: `.demo-soft-theme`
+- `styles/design-studio/demo-warm.css`: `.demo-warm-theme`
+- `styles/design-studio/portfolio.css`: `.amezquita-theme`
+
+`data-color-mode` only works on the element with the class; on a child without it, it does nothing. Tooltip, Popover, Menu, ContextMenu, HoverCard, CommandPalette, Lightbox, AlertDialog, Drawer and Select render into `document.body`, outside the class, so in a Design Studio frame they come out unstyled for now. Card's dark-mode rules and `reset.css` follow `data-mode` only: see the README's Design Studio section.
+
 ## Components
 
 Full prop tables, real tokens, and a usage example for every component: `https://design.amezquita.dk/components/<slug>.md`. Don't guess a prop name or a token — read the twin.

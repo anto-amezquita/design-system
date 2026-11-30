@@ -14,6 +14,7 @@ const read = (files: Record<string, string>) =>
 const brandFiles = read(import.meta.glob<string>('../styles/brands/*.css', { query: '?raw', import: 'default', eager: true }))
 const studioFiles = read(import.meta.glob<string>('../styles/design-studio/*.css', { query: '?raw', import: 'default', eager: true }))
 
+// Written out, not from designStudioClass(): brand/build.mjs imports node:fs, which can't load in the browser, and a second list catches a renamed class.
 const CLASS: Record<string, string> = {
   base: 'base-theme',
   'demo-cool': 'demo-cool-theme',

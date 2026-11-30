@@ -34,6 +34,7 @@ import { readFileSync, writeFileSync } from 'fs'
 import { fileURLToPath } from 'url'
 import { TOOLS } from './mcp-server.mjs'
 
+import { designStudioLines } from './design-studio-guide.mjs'
 import { getSiteUrls } from './site-urls.mjs'
 
 const TIER_ORDER = ['primitives', 'composition', 'patterns']
@@ -127,6 +128,8 @@ function buildIndex({ pkg, registry, siteUrls, fonts }) {
     `npm install ${pkg.name}`,
     '```',
     '',
+    ...designStudioLines(pkg.name),
+    '',
     ...fontLines(fonts),
     '',
     '## Reference',
@@ -171,6 +174,8 @@ function buildFull({ pkg, registry, tokenReference, siteUrls, fonts }) {
     '```bash',
     `npm install ${pkg.name}`,
     '```',
+    '',
+    ...designStudioLines(pkg.name),
     '',
     ...fontLines(fonts),
     '',
