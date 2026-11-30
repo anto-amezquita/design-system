@@ -13,6 +13,10 @@
  *                       base-light/-dark plus this file, never alongside the
  *                       brand's -light/-dark (their :root would reskin the page).
  *
+ * For the brands in this package, sd.config.mjs also calls buildDesignStudioCss(),
+ * which writes styles/design-studio/<brand>.css (decisions/0029).
+ * `amezquita-brand build` doesn't write that file yet.
+ *
  * style-dictionary is an optional peer dependency: only building needs it, and
  * it's loaded with import() so checking a brand never does.
  */
@@ -399,8 +403,10 @@ export async function buildDesignStudioCss({ StyleDictionary, name, lightPath, d
         },
       },
     })
+    // A block whose filter leaves no tokens gets no output from Style
+    // Dictionary, so write the empty rule the same way writeExceptScoped() does.
     const [file] = await sd.formatPlatform('css')
-    return file.output
+    return file?.output ?? emptyFile(options)
   }
 
   const shared = { brand: name, preserveSemanticRefs: true, bare: true }

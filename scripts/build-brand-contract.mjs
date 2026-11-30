@@ -39,7 +39,7 @@ export function renderBrandContract(system, reference) {
     'npx amezquita-brand build <brand-folder> --out <dir> [--pairs <file>]',
     '```',
     '',
-    '`build` checks first and builds nothing from a brand that fails. It writes `<brand>-light.css`, `<brand>-dark.css` and `<brand>-scoped.css`, the same three files a brand in this package gets, and `<brand>-fonts.json`, the Google Fonts link for the fonts the brand names. Load the package\'s `base-light.css` and `base-dark.css` first, then the brand\'s light and dark files, or only its scoped file for `<ThemeScope brand="<brand>">`. It needs `style-dictionary` ^5 installed in the project, an optional peer dependency.',
+    '`build` checks first and builds nothing from a brand that fails. It writes `<brand>-light.css`, `<brand>-dark.css` and `<brand>-scoped.css`, the same three `styles/brands/` files a brand in this package gets, and `<brand>-fonts.json`, the Google Fonts link for the fonts the brand names. Load the package\'s `base-light.css` and `base-dark.css` first, then the brand\'s light and dark files, or only its scoped file for `<ThemeScope brand="<brand>">`. It needs `style-dictionary` ^5 installed in the project, an optional peer dependency.',
     '',
     '## The brand folder',
     '',

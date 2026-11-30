@@ -104,7 +104,7 @@ import '@amezquita/design-system/styles/design-studio/portfolio.css'
 
 Each file holds every token the brand needs, so nothing has to be set on `:root`. It has two rules and nothing else: `.<class>` for light and `.<class>[data-color-mode="dark"]` for dark. It never uses `:root`, `[data-mode]` or `[data-brand]`, so it can't restyle anything outside the element with the class. `data-color-mode` has to sit on that same element. The values come from the same token build as `styles/brands/`, and a test checks that each file gives the same value for every token as the page files do, in both modes ([ADR 0029](decisions/0029-design-studio-stylesheet.md)).
 
-Two things still follow `[data-mode]` only, because they're in component CSS, not tokens. A dark page swaps Card's surfaces (the default Card on `color-surface-secondary`, a ghost Card on `color-surface-primary`); under `data-color-mode="dark"` they stay the light way round, in dark colours. And `reset.css` sets the text colour and background on `body` and on any element with its own `data-mode`, so it can't reach the class element: give that element `color: var(--color-text-primary)` and `background: var(--color-surface-primary)` if the frame around it doesn't.
+Two things still follow `[data-mode]` only, because they're in component CSS, not tokens. A dark page swaps Card's surfaces (the default Card on `color-surface-secondary`, a ghost Card on `color-surface-primary`); under `data-color-mode="dark"` they stay the light way round, in dark colours. And `reset.css` sets the text colour and background on `body`, and only the text colour on any element with its own `data-mode`, so neither reaches the class element: give that element `color: var(--color-text-primary)` and `background: var(--color-surface-primary)` if the frame around it doesn't.
 
 ### Fonts
 
@@ -128,7 +128,7 @@ npm install --save-dev style-dictionary@^5
 npx amezquita-brand build tokens/brands/ajar --out src/styles/brand
 ```
 
-It writes the three files a brand in this package gets, plus the font link:
+It writes the three `styles/brands/` files a brand in this package gets, plus the font link (not the Design Studio file yet, [ADR 0029](decisions/0029-design-studio-stylesheet.md)):
 
 - `ajar-light.css` and `ajar-dark.css`, for a whole page: load them after `base-light.css` and `base-dark.css`.
 - `ajar-scoped.css`, for one part of a page: load it instead of the other two, and wrap the part in `<ThemeScope brand="ajar">`.

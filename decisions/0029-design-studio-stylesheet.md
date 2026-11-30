@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed (2026-11-30), on the `design-studio-tokens` branch, waiting for approval. No ticket. Adds to [`0001`](./0001-white-label-base-portfolio-brand-split.md) and [`0023`](./0023-demo-brands-and-n-brand-build.md); changes nothing they decided.
+Proposed (2026-11-30), on the `design-studio-tokens` branch, waiting for approval. Part of AME-109 (a live variant-review tool built on Design Studio). Adds to [`0001`](./0001-white-label-base-portfolio-brand-split.md) and [`0023`](./0023-demo-brands-and-n-brand-build.md); changes nothing they decided.
 
 ## Context
 

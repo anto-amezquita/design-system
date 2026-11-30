@@ -5,11 +5,14 @@
  * a browser.
  */
 
-import { readdirSync, readFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
+import StyleDictionary from 'style-dictionary'
 import { describe, expect, it } from 'vitest'
 
-import { designStudioClass } from '../brand/build.mjs'
+import { buildDesignStudioCss, designStudioClass } from '../brand/build.mjs'
 
 const files = readdirSync('styles/design-studio').filter(f => f.endsWith('.css'))
 const selectorsOf = source => [...source.matchAll(/^([^{}\n/][^{}]*)\{/gm)].map(([, s]) => s.split(',').map(p => p.trim()))
@@ -38,4 +41,31 @@ describe('styles/design-studio', () => {
       })
     })
   }
+
+  // No brand here has an empty dark block, but Style Dictionary writes nothing
+  // for a file whose filter leaves no tokens, so the build has to write the
+  // empty rule itself, as buildBrandCss() does for an empty <brand>-dark.css.
+  it('writes an empty dark block when nothing changes in dark', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'design-studio-'))
+    try {
+      const write = (file, json) => {
+        mkdirSync(join(root, 'tokens', file, '..'), { recursive: true })
+        writeFileSync(join(root, 'tokens', file), JSON.stringify(json))
+      }
+      write('global.json', { color: { white: { $value: '#FFFFFF', $type: 'color' } } })
+      write('components/demo.json', { 'demo-background': { $value: '{color-surface-primary}', $type: 'color' } })
+      write('brands/base/light.json', { 'color-surface-primary': { $value: '{color.white}', $type: 'color' } })
+      write('brands/base/dark.json', {})
+      write('contrast-pairs.json', [])
+
+      const file = await buildDesignStudioCss({ StyleDictionary, name: 'base', outDir: join(root, 'out'), root })
+      const css = readFileSync(file, 'utf8')
+
+      expect(css).not.toContain('undefined')
+      expect(selectorsOf(css)).toEqual([['.base-theme'], ['.base-theme[data-color-mode="dark"]']])
+      expect(css).toMatch(/\.base-theme\[data-color-mode="dark"\] \{\s*color-scheme: dark;\s*\}/)
+    } finally {
+      rmSync(root, { recursive: true, force: true })
+    }
+  })
 })
