@@ -28,6 +28,7 @@
     "tokens/fonts.json",
     "tokens/changelog.json",
     "styles/brands",
+    "styles/design-studio",
     "styles/reset.css",
     "llms.txt",
     "llms-full.txt",

@@ -25,6 +25,7 @@ export const GENERATED_PATHS = [
   'tokens/component-registry.json',
   'lib/theme-brands.ts',
   'styles/brands/',
+  'styles/design-studio/',
   'tokens.json',
   'docs/components/',
   'docs/brand-contract.md',

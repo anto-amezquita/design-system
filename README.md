@@ -85,6 +85,27 @@ const { preference, setPreference } = useColorMode()
 
 The pick is remembered in `localStorage` under `amezquita-color-mode`. Pass `{ storageKey }` to both `colorModeScript` and `useColorMode` to use your own key.
 
+### Design Studio
+
+Design Studio themes an element with a class and switches it to dark with `data-color-mode`. For that, each brand has one more file in `styles/design-studio/`. Load it on its own, without the `styles/brands/` files:
+
+```tsx
+import '@amezquita/design-system/styles/design-studio/portfolio.css'
+
+<div className="amezquita-theme">…</div>                         {/* light */}
+<div className="amezquita-theme" data-color-mode="dark">…</div>  {/* dark */}
+```
+
+| File | Class |
+|---|---|
+| `portfolio.css` | `.amezquita-theme` |
+| `base.css` | `.base-theme` |
+| `demo-cool.css`, `demo-soft.css`, `demo-warm.css` | `.demo-cool-theme`, `.demo-soft-theme`, `.demo-warm-theme` |
+
+Each file holds every token the brand needs, so nothing has to be set on `:root`. It has two rules and nothing else: `.<class>` for light and `.<class>[data-color-mode="dark"]` for dark. It never uses `:root`, `[data-mode]` or `[data-brand]`, so it can't restyle anything outside the element with the class. `data-color-mode` has to sit on that same element. The values come from the same token build as `styles/brands/`, and a test checks that each file gives the same value for every token as the page files do, in both modes ([ADR 0029](decisions/0029-design-studio-stylesheet.md)).
+
+Two things still follow `[data-mode]` only, because they're in component CSS, not tokens. A dark page swaps Card's surfaces (the default Card on `color-surface-secondary`, a ghost Card on `color-surface-primary`); under `data-color-mode="dark"` they stay the light way round, in dark colours. And `reset.css` sets the text colour and background on `body` and on any element with its own `data-mode`, so it can't reach the class element: give that element `color: var(--color-text-primary)` and `background: var(--color-surface-primary)` if the frame around it doesn't.
+
 ### Fonts
 
 The package ships no font files. The `base` theme sets its text in a system font stack and its code in JetBrains Mono; `portfolio` adds Schibsted Grotesk for text; each demo brand names its own fonts. Load them from Google Fonts with the `<link>` tags in [`tokens/fonts.json`](tokens/fonts.json): `brands.<brand>.href` is the stylesheet, `brands.<brand>.preconnect` the origins to preconnect to. The same links are in `llms.txt`. Both are generated from the font tokens, so they change when a font does. Why there are no font files: [ADR 0020](decisions/0020-fonts-from-google-fonts-no-font-files.md).

@@ -47,6 +47,8 @@ tokens/
   contrast-pairs.json   — the pairs every brand's contrast is checked on (hand-maintained, shipped)
   component-registry.json, token-reference.json, fonts.json, changelog.json — generated, do not hand-edit
 styles/brands/     — compiled CSS output (generated)
+styles/design-studio/ — one self-contained file per brand, scoped to a class
+                     for Design Studio (generated, ADR 0029)
 scripts/           — all build/lint/audit/generator scripts (see §9), plus the
                      session-tooling pair propose-decision.mjs / pending-decisions.mjs
 .claude/           — Claude Code config for this repo (settings.json: the

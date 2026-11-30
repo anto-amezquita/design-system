@@ -1,7 +1,7 @@
 import StyleDictionary from 'style-dictionary';
 import { readFileSync, writeFileSync, readdirSync } from 'fs';
 import { MODE_PREFIXES } from './brand/contract.mjs';
-import { buildBrandCss, computeChangedTokens, registerBrandFormats, scopedSelectors, writeExceptScoped } from './brand/build.mjs';
+import { buildBrandCss, buildDesignStudioCss, computeChangedTokens, designStudioClass, registerBrandFormats, scopedSelectors, writeExceptScoped } from './brand/build.mjs';
 
 // Dark files set lighting only, so a mode override can't smuggle in type,
 // spacing or radii that belong on the light layer. The prefix list is the
@@ -213,6 +213,22 @@ async function buildBaseScoped() {
 }
 
 await buildBaseScoped();
+
+// ── Design Studio: one self-contained file per brand, base included, under
+// that brand's class instead of :root/[data-mode]/[data-brand] (decisions/0029).
+// Additive: nothing above reads or changes because of it.
+await buildDesignStudioCss({ StyleDictionary, name: 'base', outDir: 'styles/design-studio' });
+console.log(`✓ Built design-studio/base.css (.${designStudioClass('base')})`);
+for (const brand of BRANDS) {
+  await buildDesignStudioCss({
+    StyleDictionary,
+    name: brand,
+    lightPath: `tokens/brands/${brand}/tokens.json`,
+    darkPath: `tokens/brands/${brand}/dark.json`,
+    outDir: 'styles/design-studio',
+  });
+  console.log(`✓ Built design-studio/${brand}.css (.${designStudioClass(brand)})`);
+}
 
 // ThemeScope's `brand` type: one entry per *-scoped.css, written above.
 const { buildThemeBrands } = await import('./scripts/build-theme-brands.mjs');
