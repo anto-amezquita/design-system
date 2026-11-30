@@ -46,7 +46,7 @@ import '@amezquita/design-system/styles/design-studio/portfolio.css'
 - `styles/design-studio/demo-warm.css`: `.demo-warm-theme`
 - `styles/design-studio/portfolio.css`: `.amezquita-theme`
 
-`data-color-mode` only works on the element with the class; on a child without it, it does nothing. Tooltip, Popover, Menu, ContextMenu, HoverCard, CommandPalette, Lightbox, AlertDialog, Drawer and Select render into `document.body`, outside the class, so in a Design Studio frame they come out unstyled for now. Card's dark-mode rules and `reset.css` follow `data-mode` only: see the README's Design Studio section.
+`data-color-mode` only works on the element with the class; on a child without it, it does nothing. Tooltip, Popover, Menu, ContextMenu, HoverCard, CommandPalette, Lightbox, Dialog, AlertDialog, Drawer and Select render into `document.body`, outside the class, so in a Design Studio frame they come out unstyled for now, and so do the overlays opened by Combobox, MultiSelect, DatePicker, DateRangePicker, TimePicker and TagInput (their Popover), DataTable's column filters (Select), TopNav's menu (Drawer) and SideNav's icon-rail tooltips. Card's dark-mode rules and `reset.css` follow `data-mode` only: see [the README's Design Studio section](https://github.com/anto-amezquita/design-system/blob/main/README.md#design-studio).
 
 ## Components
 

@@ -123,7 +123,7 @@ function buildSkillMd({ pkg, registry, tokenReference, siteUrls }) {
     '',
     `Next.js apps also need \`transpilePackages: ['${pkg.name}']\` in \`next.config.js\` — this package ships source \`.tsx\`/\`.css\`, not a pre-built bundle.`,
     '',
-    ...designStudioLines(pkg.name),
+    ...designStudioLines(pkg.name, siteUrls.readmeUrl('design-studio')),
     '',
     '## Components',
     '',

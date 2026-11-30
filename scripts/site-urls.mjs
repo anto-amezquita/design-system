@@ -8,6 +8,9 @@
  *     and the doc twins at /components/<slug>.md.
  *   - `portfolioUrl` — the portfolio, from the README's `[amezquita.dk](…)`
  *     link. Only for saying the portfolio runs on this system.
+ *   - `repoUrl` — the GitHub repo, from package.json's `repository`. For what
+ *     the docs site doesn't serve: the MCP server, and `readmeUrl(anchor)`,
+ *     a README section on `main`.
  *
  * Until 1.3.0 both pointed at the portfolio, which served the docs at
  * /design-system. It redirects those paths to the docs site since 2026-10-05
@@ -16,7 +19,7 @@
 
 import { readFileSync } from 'node:fs'
 
-export function getSiteUrls(readme = readFileSync('README.md', 'utf8')) {
+export function getSiteUrls(readme = readFileSync('README.md', 'utf8'), pkg = JSON.parse(readFileSync('package.json', 'utf8'))) {
   const site = readme.match(/\[Live component docs.*?\]\((https?:\/\/[^)]+)\)/)
   if (!site) {
     throw new Error('Could not find the "Live component docs" link in README.md. The agent files take the docs site URL from it.')
@@ -26,5 +29,13 @@ export function getSiteUrls(readme = readFileSync('README.md', 'utf8')) {
     throw new Error('Could not find the "[amezquita.dk](...)" link in README.md. llms.txt takes the portfolio URL from it.')
   }
   const siteUrl = site[1].replace(/\/$/, '')
-  return { siteUrl, portfolioUrl: portfolio[1], twinUrl: slug => `${siteUrl}/components/${slug}.md` }
+  // "git+https://github.com/x/y.git" → "https://github.com/x/y"
+  const repoUrl = pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '')
+  return {
+    siteUrl,
+    portfolioUrl: portfolio[1],
+    twinUrl: slug => `${siteUrl}/components/${slug}.md`,
+    repoUrl,
+    readmeUrl: anchor => `${repoUrl}/blob/main/README.md#${anchor}`,
+  }
 }

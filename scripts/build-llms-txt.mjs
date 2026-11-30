@@ -69,11 +69,6 @@ function summarizeTokensByCategory(tokens) {
   return Object.entries(counts).sort((a, b) => b[1] - a[1])
 }
 
-// "git+https://github.com/x/y.git" → "https://github.com/x/y". The MCP server
-// isn't in the npm package, so the agent files point at the repo to get it.
-function repoUrl(pkg) {
-  return pkg.repository.url.replace(/^git\+/, '').replace(/\.git$/, '')
-}
 
 // The first sentence of a tool description, for the lean index. Skips the
 // period in "e.g." so a parenthetical example doesn't end the sentence early.
@@ -99,8 +94,9 @@ function fontLines(fonts) {
   return lines
 }
 
-function mcpIntro(pkg) {
-  return `Read-only tools over the same files this package ships, read live instead of from a snapshot. The server isn't in the npm package: clone [the repo](${repoUrl(pkg)}) and run \`node scripts/mcp-server.mjs\` (stdio).`
+// The MCP server isn't in the npm package, so the agent files point at the repo to get it.
+function mcpIntro(repoUrl) {
+  return `Read-only tools over the same files this package ships, read live instead of from a snapshot. The server isn't in the npm package: clone [the repo](${repoUrl}) and run \`node scripts/mcp-server.mjs\` (stdio).`
 }
 
 // Falls back to the full count for registries built before publicComponentCount existed,
@@ -128,7 +124,7 @@ function buildIndex({ pkg, registry, siteUrls, fonts }) {
     `npm install ${pkg.name}`,
     '```',
     '',
-    ...designStudioLines(pkg.name),
+    ...designStudioLines(pkg.name, siteUrls.readmeUrl('design-studio')),
     '',
     ...fontLines(fonts),
     '',
@@ -148,7 +144,7 @@ function buildIndex({ pkg, registry, siteUrls, fonts }) {
     }
   }
 
-  lines.push('', '## MCP server', '', mcpIntro(pkg), '')
+  lines.push('', '## MCP server', '', mcpIntro(siteUrls.repoUrl), '')
   for (const tool of TOOLS) {
     lines.push(`- \`${tool.name}\`: ${firstSentence(tool.description)}`)
   }
@@ -175,7 +171,7 @@ function buildFull({ pkg, registry, tokenReference, siteUrls, fonts }) {
     `npm install ${pkg.name}`,
     '```',
     '',
-    ...designStudioLines(pkg.name),
+    ...designStudioLines(pkg.name, siteUrls.readmeUrl('design-studio')),
     '',
     ...fontLines(fonts),
     '',
@@ -212,7 +208,7 @@ function buildFull({ pkg, registry, tokenReference, siteUrls, fonts }) {
     }
   }
 
-  lines.push('', '## MCP server', '', mcpIntro(pkg))
+  lines.push('', '## MCP server', '', mcpIntro(siteUrls.repoUrl))
   for (const tool of TOOLS) {
     lines.push('', `### ${tool.name}`, '', tool.description)
   }

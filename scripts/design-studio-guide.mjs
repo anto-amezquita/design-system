@@ -10,11 +10,14 @@
 import { designStudioClass } from '../brand/build.mjs'
 import { listBrands } from './brands.mjs'
 
-// The overlays that render into document.body, outside the theme class.
-// AME-110 tracks letting them render into a given container.
-const OVERLAYS = 'Tooltip, Popover, Menu, ContextMenu, HoverCard, CommandPalette, Lightbox, AlertDialog, Drawer and Select'
+// The overlays that render into document.body, outside the theme class, and
+// the components that open one of them. AME-110 tracks letting them render
+// into a given container.
+const OVERLAYS = 'Tooltip, Popover, Menu, ContextMenu, HoverCard, CommandPalette, Lightbox, Dialog, AlertDialog, Drawer and Select'
+const OPENS_OVERLAY = "Combobox, MultiSelect, DatePicker, DateRangePicker, TimePicker and TagInput (their Popover), DataTable's column filters (Select), TopNav's menu (Drawer) and SideNav's icon-rail tooltips"
 
-export function designStudioLines(pkgName) {
+// readmeUrl: the full URL of the README's Design Studio section, from site-urls.mjs.
+export function designStudioLines(pkgName, readmeUrl) {
   const brands = ['base', ...listBrands()]
   return [
     '## Design Studio',
@@ -29,6 +32,6 @@ export function designStudioLines(pkgName) {
     '',
     ...brands.map(brand => `- \`styles/design-studio/${brand}.css\`: \`.${designStudioClass(brand)}\``),
     '',
-    `\`data-color-mode\` only works on the element with the class; on a child without it, it does nothing. ${OVERLAYS} render into \`document.body\`, outside the class, so in a Design Studio frame they come out unstyled for now. Card's dark-mode rules and \`reset.css\` follow \`data-mode\` only: see the README's Design Studio section.`,
+    `\`data-color-mode\` only works on the element with the class; on a child without it, it does nothing. ${OVERLAYS} render into \`document.body\`, outside the class, so in a Design Studio frame they come out unstyled for now, and so do the overlays opened by ${OPENS_OVERLAY}. Card's dark-mode rules and \`reset.css\` follow \`data-mode\` only: see [the README's Design Studio section](${readmeUrl}).`,
   ]
 }

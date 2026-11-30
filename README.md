@@ -108,7 +108,7 @@ Some things don't follow the class, because they're in component CSS or outside 
 
 - **Card in dark.** A dark page swaps Card's surfaces (the default Card on `color-surface-secondary`, a ghost Card on `color-surface-primary`) and gives a ghost Card the same border as the default Card. Under `data-color-mode="dark"` the surfaces stay the light way round, in dark colours, and a ghost Card has no border.
 - **`reset.css`.** It sets the text colour and background on `body`, and only the text colour on any element with its own `data-mode`, so neither reaches the class element. Give that element `color: var(--color-text-primary)` and `background: var(--color-surface-primary)` if the frame around it doesn't.
-- **Overlays.** Tooltip, Popover, Menu, ContextMenu, HoverCard, CommandPalette, Lightbox, AlertDialog, Drawer and Select render into `document.body`, outside the element with the class, so in a Design Studio frame they have no tokens and come out unstyled. Letting them render into a given container is planned ([ADR 0029](decisions/0029-design-studio-stylesheet.md)).
+- **Overlays.** Tooltip, Popover, Menu, ContextMenu, HoverCard, CommandPalette, Lightbox, Dialog, AlertDialog, Drawer and Select render into `document.body`, outside the element with the class, so in a Design Studio frame they have no tokens and come out unstyled. So do the overlays opened by Combobox, MultiSelect, DatePicker, DateRangePicker, TimePicker and TagInput (their Popover), DataTable's column filters (Select), TopNav's menu (Drawer) and SideNav's icon-rail tooltips. Letting them render into a given container is planned ([ADR 0029](decisions/0029-design-studio-stylesheet.md)).
 
 ### Fonts
 
