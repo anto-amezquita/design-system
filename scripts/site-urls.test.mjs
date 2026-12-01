@@ -26,13 +26,21 @@ describe('getSiteUrls', () => {
     expect(getSiteUrls(README).twinUrl('button')).toBe('https://design.amezquita.dk/components/button.md')
   })
 
+  it('takes the repo from package.json, and links a README section on main', () => {
+    const pkg = { repository: { type: 'git', url: 'git+https://github.com/x/y.git' } }
+    const { repoUrl, readmeUrl } = getSiteUrls(README, pkg)
+    expect(repoUrl).toBe('https://github.com/x/y')
+    expect(readmeUrl('design-studio')).toBe('https://github.com/x/y/blob/main/README.md#design-studio')
+  })
+
   it('fails naming the link when the README loses it', () => {
     expect(() => getSiteUrls('[amezquita.dk](https://amezquita.dk)')).toThrow(/Live component docs/)
   })
 
   it('reads the real README', () => {
-    const { siteUrl, portfolioUrl } = getSiteUrls()
+    const { siteUrl, portfolioUrl, repoUrl } = getSiteUrls()
     expect(siteUrl).toBe('https://design.amezquita.dk')
     expect(portfolioUrl).toBe('https://amezquita.dk')
+    expect(repoUrl).toBe('https://github.com/anto-amezquita/design-system')
   })
 })

@@ -85,6 +85,31 @@ const { preference, setPreference } = useColorMode()
 
 The pick is remembered in `localStorage` under `amezquita-color-mode`. Pass `{ storageKey }` to both `colorModeScript` and `useColorMode` to use your own key.
 
+### Design Studio
+
+Design Studio themes an element with a class and switches it to dark with `data-color-mode`. For that, each brand has one more file in `styles/design-studio/`. Load it on its own, without the `styles/brands/` files:
+
+```tsx
+import '@amezquita/design-system/styles/design-studio/portfolio.css'
+
+<div className="amezquita-theme">…</div>                         {/* light */}
+<div className="amezquita-theme" data-color-mode="dark">…</div>  {/* dark */}
+```
+
+| File | Class |
+|---|---|
+| `portfolio.css` | `.amezquita-theme` |
+| `base.css` | `.base-theme` |
+| `demo-cool.css`, `demo-soft.css`, `demo-warm.css` | `.demo-cool-theme`, `.demo-soft-theme`, `.demo-warm-theme` |
+
+Each file holds every token the brand needs, so nothing has to be set on `:root`. It has two rules and nothing else: `.<class>` for light and `.<class>[data-color-mode="dark"]` for dark. It never uses `:root`, `[data-mode]` or `[data-brand]`, so it can't restyle anything outside the element with the class. `data-color-mode` has to sit on that same element: on a child without the class, `data-color-mode="dark"` does nothing, and the child keeps the values it inherits. The values come from the same token build as `styles/brands/`, and a test checks that each file gives the same value for every token as the page files do, in both modes ([ADR 0029](decisions/0029-design-studio-stylesheet.md)).
+
+Some things don't follow the class, because they're in component CSS or outside the element, not in tokens:
+
+- **Card in dark.** A dark page swaps Card's surfaces (the default Card on `color-surface-secondary`, a ghost Card on `color-surface-primary`) and gives a ghost Card the same border as the default Card. Under `data-color-mode="dark"` the surfaces stay the light way round, in dark colours, and a ghost Card has no border.
+- **`reset.css`.** It sets the text colour and background on `body`, and only the text colour on any element with its own `data-mode`, so neither reaches the class element. Give that element `color: var(--color-text-primary)` and `background: var(--color-surface-primary)` if the frame around it doesn't.
+- **Overlays.** Tooltip, Popover, Menu, ContextMenu, HoverCard, CommandPalette, Lightbox, Dialog, AlertDialog, Drawer and Select render into `document.body`, outside the element with the class, so in a Design Studio frame they have no tokens and come out unstyled. So do the overlays opened by Combobox, MultiSelect, DatePicker, DateRangePicker, TimePicker and TagInput (their Popover), DataTable's column filters (Select), TopNav's menu (Drawer) and SideNav's icon-rail tooltips. Letting them render into a given container is planned ([ADR 0029](decisions/0029-design-studio-stylesheet.md)).
+
 ### Fonts
 
 The package ships no font files. The `base` theme sets its text in a system font stack and its code in JetBrains Mono; `portfolio` adds Schibsted Grotesk for text; each demo brand names its own fonts. Load them from Google Fonts with the `<link>` tags in [`tokens/fonts.json`](tokens/fonts.json): `brands.<brand>.href` is the stylesheet, `brands.<brand>.preconnect` the origins to preconnect to. The same links are in `llms.txt`. Both are generated from the font tokens, so they change when a font does. Why there are no font files: [ADR 0020](decisions/0020-fonts-from-google-fonts-no-font-files.md).
@@ -107,7 +132,7 @@ npm install --save-dev style-dictionary@^5
 npx amezquita-brand build tokens/brands/ajar --out src/styles/brand
 ```
 
-It writes the three files a brand in this package gets, plus the font link:
+It writes the three `styles/brands/` files a brand in this package gets, plus the font link (not the Design Studio file yet, [ADR 0029](decisions/0029-design-studio-stylesheet.md)):
 
 - `ajar-light.css` and `ajar-dark.css`, for a whole page: load them after `base-light.css` and `base-dark.css`.
 - `ajar-scoped.css`, for one part of a page: load it instead of the other two, and wrap the part in `<ThemeScope brand="ajar">`.

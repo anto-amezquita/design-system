@@ -33,6 +33,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'fs'
 import { fileURLToPath } from 'url'
 
+import { designStudioLines } from './design-studio-guide.mjs'
 import { getSiteUrls } from './site-urls.mjs'
 
 function loadJson(path) {
@@ -121,6 +122,8 @@ function buildSkillMd({ pkg, registry, tokenReference, siteUrls }) {
     'Import the brand CSS once, in your root layout. `base` is the neutral default; for a brand (e.g. portfolio), also import `<brand>-light.css` and `<brand>-dark.css` after these. Dark mode applies inside any element with `data-mode="dark"`. To show the portfolio brand in one part of a page only, import `portfolio-scoped.css` instead of those two and wrap that part in `<ThemeScope brand="portfolio">` (composition tier). `mode="dark"` or `mode="light"` on a ThemeScope sets that part\'s mode, and overlays opened inside it follow both.',
     '',
     `Next.js apps also need \`transpilePackages: ['${pkg.name}']\` in \`next.config.js\` — this package ships source \`.tsx\`/\`.css\`, not a pre-built bundle.`,
+    '',
+    ...designStudioLines(pkg.name, siteUrls.readmeUrl('design-studio')),
     '',
     '## Components',
     '',

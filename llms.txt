@@ -10,6 +10,28 @@ Extracted from and still powering [amezquita.dk](https://amezquita.dk). 97 compo
 npm install @amezquita/design-system
 ```
 
+## Design Studio
+
+Building a design in Design Studio? It themes an element with a class and switches it to dark with `data-color-mode="dark"` on that same element. Import the brand's Design Studio file instead of the `styles/brands/` files, and load nothing else for tokens:
+
+```tsx
+import '@amezquita/design-system/styles/design-studio/portfolio.css'
+
+<div className="amezquita-theme" data-color-mode="dark">…</div>
+```
+
+- `styles/design-studio/base.css`: `.base-theme`
+- `styles/design-studio/demo-cool.css`: `.demo-cool-theme`
+- `styles/design-studio/demo-soft.css`: `.demo-soft-theme`
+- `styles/design-studio/demo-warm.css`: `.demo-warm-theme`
+- `styles/design-studio/portfolio.css`: `.amezquita-theme`
+
+`data-color-mode` only works on the element with the class; on a child without it, it does nothing. Tooltip, Popover, Menu, ContextMenu, HoverCard, CommandPalette, Lightbox, Dialog, AlertDialog, Drawer and Select render into `document.body`, outside the class, so in a Design Studio frame they come out unstyled for now, and so do the overlays opened by Combobox, MultiSelect, DatePicker, DateRangePicker, TimePicker and TagInput (their Popover), DataTable's column filters (Select), TopNav's menu (Drawer) and SideNav's icon-rail tooltips.
+
+The file sets tokens only, not `color` or `background`. Put `color: var(--color-text-primary)` and `background: var(--color-surface-primary)` on the element with the class yourself: `reset.css` sets them on `body`, which is outside the class and has none of these tokens.
+
+Card's dark-mode rules follow `data-mode` only: see [the README's Design Studio section](https://github.com/anto-amezquita/design-system/blob/main/README.md#design-studio).
+
 ## Fonts
 
 The package ships no font files. Load the fonts a brand names from Google Fonts; `tokens/fonts.json` has the same links, machine-readable.
