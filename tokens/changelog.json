@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generatedAt": "2026-11-23"
+    "generatedAt": "2026-12-01"
   },
   "versions": [
     {
@@ -1453,7 +1453,16 @@
       "entryCount": 0
     }
   ],
-  "unreleased": [],
+  "unreleased": [
+    {
+      "sha": "2c32b5c",
+      "type": "feat",
+      "scope": "tokens",
+      "message": "Design Studio stylesheet per brand, scoped to a class (AME-109) (#214)",
+      "date": "2026-12-01",
+      "breaking": false
+    }
+  ],
   "typeLabels": {
     "feat": "Features",
     "fix": "Fixes",
