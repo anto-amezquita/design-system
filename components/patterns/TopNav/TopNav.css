@@ -62,6 +62,39 @@
   }
 }
 
+/* collapseBelow="tablet": the links show from 768px instead. NavigationMenu
+   hides itself below 1024px, so TopNav shows it earlier here (decisions/0018). */
+@media (min-width: 768px) {
+  .top-nav--collapse-tablet .top-nav__menu {
+    display: none;
+  }
+
+  .top-nav--collapse-tablet .top-nav__nav {
+    display: block;
+  }
+}
+
+/* menuPosition="end": the Menu button comes last. With no actions before it,
+   it takes the free space so it sits at the end. */
+.top-nav--menu-end .top-nav__nav + .top-nav__menu {
+  margin-inline-start: auto;
+}
+
+/* navAlign="end": the brand takes the free space, so the links and the
+   actions sit together at the end, whether or not the links are showing. */
+.top-nav--nav-end .top-nav__brand {
+  margin-inline-end: auto;
+}
+
+.top-nav--nav-end .top-nav__nav {
+  flex: 0 1 auto;
+}
+
+.top-nav--nav-end .top-nav__actions,
+.top-nav--nav-end .top-nav__nav + .top-nav__menu {
+  margin-inline-start: 0;
+}
+
 /* The drawer is portalled out of the header, so it sets its own font. */
 .top-nav__drawer-nav {
   font-family: var(--font-family-base);

@@ -3805,18 +3805,25 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 - `items` (required): the same `NavItem[]` as NavigationMenu, links and groups of links; `currentHref`, `LinkComponent`
 - `actions`: search, a Command Palette button, the account menu
 - `sticky`; `navLabel` (both navigations' name and the drawer heading, default "Main"); `menuLabel` (default "Menu")
+- `navAlign`: `'start'` (default) puts the links next to the brand; `'end'` puts them just before the actions, with the free space after the brand
+- `menuPosition`: `'start'` (default) puts the Menu button before the brand; `'end'` puts it last, after the actions
+- `drawerSide`: `'left'`, `'right'` or `'bottom'`, passed to Drawer. Unset, it follows the Menu button: `'left'` with `menuPosition="start"`, `'right'` with `'end'`
+- `collapseBelow`: the breakpoint token below which the links fold into the Menu button, `'desktop'` (1024px, default) or `'tablet'` (768px). Only breakpoint tokens, no other widths (decisions/0018)
 
 **Required states**
 - [x] wide: NavigationMenu with the current page marked, a group open
 - [x] narrow: the Menu button, the drawer open with the current link marked
 - [x] sticky
+- [x] links at the end (`navAlign="end"`), wide
+- [x] Menu button at the end, drawer from the right; and with `drawerSide` overriding it
+- [x] `collapseBelow="tablet"`: links at tablet width, Menu button below it
 
 **Tokens consumed**
 - `--color-surface-primary`, `--color-border-default`, `--border-width-default`, `--size-touch-target`, `--z-sticky`, plus text, type, spacing and focus tokens; the navigation is NavigationMenu and the small-screen menu a Drawer
 
 **Accessibility**
 - A `<header>` (the banner landmark when it's the page's top header)
-- From 1024px up, NavigationMenu is the "Main" navigation; below it, a Menu button opens a Drawer with the same links, so there's one list of items and one "Main" navigation on the page at a time
+- From `collapseBelow` up (1024px by default), NavigationMenu is the "Main" navigation; below it, a Menu button opens a Drawer with the same links, so there's one list of items and one "Main" navigation on the page at a time
 - The current link has `aria-current="page"` in both; groups become labelled lists in the drawer
 - Following a link in the drawer closes it, so the new page isn't covered
 - CSS decides which shows, so there's no flash before the page is interactive
@@ -3825,13 +3832,14 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 - Keep the main navigation to about five items; put the rest in groups or the footer.
 - Put the same `actions` in reach on small screens; they stay in the bar.
 - Use `sticky` on long pages where people need the navigation often.
+- Use `collapseBelow="tablet"` only when the links fit at 768px; check the longest labels, in every language you ship.
 
 **Don't**
 - Don't use TopNav and SideNav's header items for the same links; pick one place.
 - Don't hide primary actions behind the Menu button on small screens.
 
 **Chromatic stories**
-- `Default`, `WithButton`, `Narrow`, `Danish`, `DarkMode`
+- `Default`, `WithButton`, `Narrow`, `LinksAtTheEnd`, `MenuAtTheEnd`, `DrawerSide`, `CollapseBelowTablet`, `Danish`, `DarkMode`
 
 ---
 

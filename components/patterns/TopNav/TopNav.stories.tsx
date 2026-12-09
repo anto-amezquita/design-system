@@ -63,6 +63,42 @@ export const Narrow: Story = {
   },
 }
 
+export const LinksAtTheEnd: Story = {
+  name: 'Links at the end',
+  args: { navAlign: 'end', actions: <Button>Get started</Button> },
+  play: async ({ canvasElement }) => {
+    await expect(within(canvasElement).getByRole('banner')).toHaveClass('top-nav--nav-end')
+  },
+}
+
+export const MenuAtTheEnd: Story = {
+  name: 'Small screen: Menu button at the end',
+  args: { menuPosition: 'end' },
+  globals: { viewport: { value: 'mobile1' } },
+  decorators: [Story => <div style={{ maxWidth: 380 }}><Story /></div>],
+  play: async ({ canvasElement }) => {
+    const menu = within(canvasElement).queryByRole('button', { name: 'Menu' })
+    // Only on screens narrower than 1024px. The drawer follows the button to the right.
+    if (menu && menu.checkVisibility()) {
+      await userEvent.click(menu)
+      await waitFor(() => expect(within(document.body).getByRole('dialog', { name: 'Main' })).toBeVisible())
+    }
+  },
+}
+
+export const DrawerSide: Story = {
+  name: 'Menu at the end, drawer from the left',
+  args: { menuPosition: 'end', drawerSide: 'left' },
+  globals: { viewport: { value: 'mobile1' } },
+  decorators: [Story => <div style={{ maxWidth: 380 }}><Story /></div>],
+}
+
+export const CollapseBelowTablet: Story = {
+  name: 'Links from tablet up',
+  args: { collapseBelow: 'tablet', navAlign: 'end', menuPosition: 'end' },
+  globals: { viewport: { value: 'tablet' } },
+}
+
 export const Danish: Story = {
   args: {
     navLabel: 'Hovedmenu',

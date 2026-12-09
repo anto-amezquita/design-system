@@ -2481,6 +2481,10 @@
         "Default",
         "WithButton",
         "Narrow",
+        "LinksAtTheEnd",
+        "MenuAtTheEnd",
+        "DrawerSide",
+        "CollapseBelowTablet",
         "Danish",
         "DarkMode"
       ],

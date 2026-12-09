@@ -925,7 +925,7 @@ The bar across the top of a site or app: brand, main navigation, actions
 - Import: `import { TopNav } from '@amezquita/design-system/components/patterns/TopNav'`
 - Token prefix: `topnav-*` (0 tokens)
 - Storybook: Components/TopNav
-- Stories: Default, WithButton, Narrow, Danish, DarkMode
+- Stories: Default, WithButton, Narrow, LinksAtTheEnd, MenuAtTheEnd, DrawerSide, CollapseBelowTablet, Danish, DarkMode
 
 ### TreeView
 
