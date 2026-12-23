@@ -37,6 +37,10 @@ export const Standalone: Story = {
   ),
 }
 
+export const Arrow: Story = {
+  render: () => <Link variant="standalone" arrow href="/work/scout">Read the case</Link>,
+}
+
 export const External: Story = {
   render: () => (
     <p style={prose}>
@@ -68,6 +72,7 @@ export const AllVariants: Story = {
     <div style={{ display: 'grid', gap: 'var(--space-component-gap)' }}>
       <p style={prose}>Inline: see the <Link href="/docs">documentation</Link>.</p>
       <p style={prose}>Standalone: <Link variant="standalone" href="/docs">Documentation</Link></p>
+      <p style={prose}>Standalone with an arrow: <Link variant="standalone" arrow href="/docs">Read the documentation</Link></p>
       <p style={prose}>External: <Link href="https://example.com" external>example.com</Link></p>
       <p style={prose}>Standalone and external: <Link variant="standalone" href="https://example.com" external>example.com</Link></p>
     </div>

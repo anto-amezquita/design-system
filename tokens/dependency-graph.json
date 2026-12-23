@@ -1721,6 +1721,7 @@
       "components/primitives/Field/Field.css",
       "components/primitives/Icon/Icon.css",
       "components/primitives/IconButton/IconButton.css",
+      "components/primitives/Link/Link.css",
       "components/primitives/Spinner/Spinner.css",
       "components/primitives/Tag/Tag.css"
     ],
