@@ -1,8 +1,24 @@
 {
   "meta": {
-    "generatedAt": "2026-12-01"
+    "generatedAt": "2026-12-23"
   },
   "versions": [
+    {
+      "tag": "v1.8.0",
+      "date": "2026-12-01",
+      "sha": "a710042",
+      "entries": [
+        {
+          "sha": "2c32b5c",
+          "type": "feat",
+          "scope": "tokens",
+          "message": "Design Studio stylesheet per brand, scoped to a class (AME-109) (#214)",
+          "date": "2026-12-01",
+          "breaking": false
+        }
+      ],
+      "entryCount": 1
+    },
     {
       "tag": "v1.7.0",
       "date": "2026-11-23",
@@ -1453,16 +1469,7 @@
       "entryCount": 0
     }
   ],
-  "unreleased": [
-    {
-      "sha": "2c32b5c",
-      "type": "feat",
-      "scope": "tokens",
-      "message": "Design Studio stylesheet per brand, scoped to a class (AME-109) (#214)",
-      "date": "2026-12-01",
-      "breaking": false
-    }
-  ],
+  "unreleased": [],
   "typeLabels": {
     "feat": "Features",
     "fix": "Fixes",
