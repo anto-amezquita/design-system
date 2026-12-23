@@ -1469,7 +1469,16 @@
       "entryCount": 0
     }
   ],
-  "unreleased": [],
+  "unreleased": [
+    {
+      "sha": "b18641a",
+      "type": "feat",
+      "scope": "link",
+      "message": "an opt-in arrow that moves on hover and focus (AME-211) (#227)",
+      "date": "2026-12-23",
+      "breaking": false
+    }
+  ],
   "typeLabels": {
     "feat": "Features",
     "fix": "Fixes",
