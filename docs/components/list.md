@@ -13,6 +13,7 @@
 | `marker?` | `'none' \| 'bullet' \| 'number'` | `none` (default): a list of things in an interface (files, people, settings), no markers. `bullet` and `number`: a list in running text. `number` renders an `ol`. |
 | `divided?` | `boolean` | A line between items, in the default border colour. |
 | `gap?` | `'none' \| 'tight' \| 'inline' \| 'element'` | Space between items, by the brand's spacing roles. Default `none` (Items bring their own padding). |
+| `size?` | `'body' \| 'large'` | Text size: `body` (default), or `large` to match `Text size="large"` around it in an article. |
 | `ordered?` | `boolean` | Force an ordered list without numbers shown: steps, a ranking. Implied by `marker="number"`. |
 
 Also accepts all props of: `React.HTMLAttributes<HTMLUListElement | HTMLOListElement>`

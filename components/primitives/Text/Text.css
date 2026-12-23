@@ -4,6 +4,9 @@
   --font-family-base, --font-family-mono, --font-family-reading,
   --font-weight-body, --font-weight-label,
   --letter-spacing-body, --color-text-primary, --color-text-secondary,
+  --font-size-statement, --line-height-heading, --letter-spacing-subheading,
+  --font-size-lead, --line-height-lead,
+  --font-size-large, --line-height-large,
   --font-size-body, --line-height-body,
   --font-size-small, --line-height-small,
   --font-size-caption, --line-height-caption
@@ -20,6 +23,24 @@
   font-weight: var(--font-weight-body);
   font-style: normal;
   letter-spacing: var(--letter-spacing-body);
+}
+
+/* A sentence at heading size, so it takes a heading's line height and slightly
+   tighter letters, in the body weight. */
+.text--statement {
+  font-size: var(--font-size-statement);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-subheading);
+}
+
+.text--lead {
+  font-size: var(--font-size-lead);
+  line-height: var(--line-height-lead);
+}
+
+.text--large {
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-large);
 }
 
 .text--body {

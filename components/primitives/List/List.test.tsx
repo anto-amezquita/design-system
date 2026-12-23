@@ -55,6 +55,21 @@ describe('List semantics', () => {
     expect(getComputedStyle(ol).listStyleType).toBe('none')
   })
 
+  test('large takes the large text role; body is the default, with no size class', () => {
+    const { container } = render(
+      <div>
+        <span style={{ fontSize: 'var(--font-size-large)', lineHeight: 'var(--line-height-large)' }} />
+        <List marker="bullet" size="large">{three}</List>
+        <List marker="bullet" size="body">{three}</List>
+      </div>,
+    )
+    const [probe, large, body] = Array.from(container.firstElementChild!.children).map(el => getComputedStyle(el))
+    expect(large.fontSize).toBe(probe.fontSize)
+    expect(large.lineHeight).toBe(probe.lineHeight)
+    expect(parseFloat(body.fontSize)).toBeLessThan(parseFloat(large.fontSize))
+    expect(container.querySelectorAll('.list--large')).toHaveLength(1)
+  })
+
   test('passes className, data attributes and ref through', () => {
     let node: HTMLElement | null = null
     const { container } = render(<List className="extra" data-x="1" ref={n => { node = n }}>{three}</List>)

@@ -13,6 +13,8 @@ type ListOwnProps = {
   divided?: boolean
   /** Space between items, by the brand's spacing roles. Default `none` (Items bring their own padding). */
   gap?: 'none' | 'tight' | 'inline' | 'element'
+  /** Text size: `body` (default), or `large` to match `Text size="large"` around it in an article. */
+  size?: 'body' | 'large'
   /** Force an ordered list without numbers shown: steps, a ranking. Implied by `marker="number"`. */
   ordered?: boolean
 }
@@ -28,6 +30,7 @@ export const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(f
   marker = 'none',
   divided = false,
   gap = 'none',
+  size = 'body',
   ordered = false,
   className,
   role,
@@ -40,7 +43,7 @@ export const List = forwardRef<HTMLUListElement | HTMLOListElement, ListProps>(f
       // Safari drops list semantics once markers are removed; role="list" puts them back.
       role={role ?? (marker === 'none' ? 'list' : undefined)}
       ref={ref as React.Ref<HTMLUListElement & HTMLOListElement>}
-      className={cn('list', `list--marker-${marker}`, `list--gap-${gap}`, divided && 'list--divided', className)}
+      className={cn('list', `list--marker-${marker}`, `list--gap-${gap}`, size === 'large' && 'list--large', divided && 'list--divided', className)}
     />
   )
 })

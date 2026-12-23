@@ -14,7 +14,7 @@ const meta: Meta<typeof Text> = {
     children: 'Every colour, size and space comes from a token, so a brand is a thin skin over the same components.',
   },
   argTypes: {
-    size: { control: 'inline-radio', options: ['body', 'small', 'caption'] },
+    size: { control: 'inline-radio', options: ['statement', 'lead', 'large', 'body', 'small', 'caption'] },
     tone: { control: 'inline-radio', options: ['primary', 'secondary', 'inherit'] },
     weight: { control: 'inline-radio', options: ['body', 'label'] },
     family: { control: 'inline-radio', options: ['base', 'mono', 'reading'] },
@@ -35,6 +35,20 @@ export const Sizes: Story = {
       <Text>Body. Running text in articles, descriptions and dialogs.</Text>
       <Text size="small" tone="secondary">Small. Hints under a field, metadata on a card.</Text>
       <Text size="caption" tone="secondary">Caption. Figure captions, timestamps, fine print.</Text>
+    </div>
+  ),
+}
+
+export const ReadingSizes: Story = {
+  name: 'Reading sizes',
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-component-gap)', maxWidth: '45rem' }}>
+      <Text size="statement">Statement. A sentence that carries a section.</Text>
+      <Text size="lead" tone="secondary">Lead. The lines under a page&apos;s title, before the text itself begins.</Text>
+      <Text size="large">
+        Large. An article or a case study, read from start to finish. The lines are long, so they stand a little further
+        apart than body text does.
+      </Text>
     </div>
   ),
 }

@@ -1,7 +1,7 @@
 {
   "meta": {
     "filesScanned": 95,
-    "tokenCount": 274
+    "tokenCount": 284
   },
   "byToken": {
     "accordion-content-padding-bottom": [
@@ -1238,15 +1238,27 @@
       "components/patterns/Hero/Hero.css",
       "components/primitives/Heading/Heading.css"
     ],
+    "font-size-h1-large": [
+      "components/primitives/Heading/Heading.css"
+    ],
     "font-size-h2-fluid": [
+      "components/primitives/Heading/Heading.css"
+    ],
+    "font-size-h2-large": [
       "components/primitives/Heading/Heading.css"
     ],
     "font-size-h3-fluid": [
       "components/primitives/Heading/Heading.css"
     ],
+    "font-size-h3-large": [
+      "components/primitives/Heading/Heading.css"
+    ],
     "font-size-h4": [
       "components/composition/Dialog/Dialog.css",
       "components/primitives/Blockquote/Blockquote.css",
+      "components/primitives/Heading/Heading.css"
+    ],
+    "font-size-h4-large": [
       "components/primitives/Heading/Heading.css"
     ],
     "font-size-h5": [
@@ -1256,6 +1268,14 @@
       "components/primitives/Calendar/Calendar.css",
       "components/primitives/Heading/Heading.css",
       "components/primitives/OtpInput/OtpInput.css"
+    ],
+    "font-size-large": [
+      "components/primitives/Blockquote/Blockquote.css",
+      "components/primitives/List/List.css",
+      "components/primitives/Text/Text.css"
+    ],
+    "font-size-lead": [
+      "components/primitives/Text/Text.css"
     ],
     "font-size-small": [
       "components/composition/CommandPalette/CommandPalette.css",
@@ -1291,6 +1311,9 @@
       "components/primitives/StatusDot/StatusDot.css",
       "components/primitives/Text/Text.css",
       "components/primitives/Textarea/Textarea.css"
+    ],
+    "font-size-statement": [
+      "components/primitives/Text/Text.css"
     ],
     "font-variation-heading": [
       "components/composition/Dialog/Dialog.css",
@@ -1438,6 +1461,9 @@
       "components/primitives/Blockquote/Blockquote.css",
       "components/primitives/Heading/Heading.css"
     ],
+    "letter-spacing-subheading": [
+      "components/primitives/Text/Text.css"
+    ],
     "line-height-body": [
       "components/composition/Dialog/Dialog.css",
       "components/composition/Drawer/Drawer.css",
@@ -1503,7 +1529,8 @@
     ],
     "line-height-heading": [
       "components/primitives/Heading/Heading.css",
-      "components/primitives/Kbd/Kbd.css"
+      "components/primitives/Kbd/Kbd.css",
+      "components/primitives/Text/Text.css"
     ],
     "line-height-label": [
       "components/composition/Menu/Menu.css",
@@ -1513,6 +1540,14 @@
       "components/primitives/Select/Select.css",
       "components/primitives/Slider/Slider.css",
       "components/primitives/Textarea/Textarea.css"
+    ],
+    "line-height-large": [
+      "components/primitives/Blockquote/Blockquote.css",
+      "components/primitives/List/List.css",
+      "components/primitives/Text/Text.css"
+    ],
+    "line-height-lead": [
+      "components/primitives/Text/Text.css"
     ],
     "line-height-small": [
       "components/composition/Toast/Toast.css",

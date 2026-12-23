@@ -42,12 +42,12 @@ The package ships no font files. Load the fonts a brand names from Google Fonts;
 
 ## Tokens
 
-401 tokens total, resolved across base/portfolio × light/dark. Full values: https://design.amezquita.dk/tokens.json
+410 tokens total, resolved across base/portfolio × light/dark. Full values: https://design.amezquita.dk/tokens.json
 
 - primitive: 126
 - component: 123
 - color: 52
-- typography: 41
+- typography: 50
 - spacing: 19
 - size: 13
 - motion: 7
@@ -93,7 +93,7 @@ A quotation set apart from the text around it, with who said it and where
 - Import: `import { Blockquote } from '@amezquita/design-system/components/primitives/Blockquote'`
 - Token prefix: `blockquote-*` (0 tokens)
 - Storybook: Components/Blockquote
-- Stories: Default, Bare, Pull, Paragraphs, DarkMode
+- Stories: Default, Bare, Large, Pull, Paragraphs, DarkMode
 
 ### Button
 
@@ -237,7 +237,7 @@ Semantic heading element (H1–H5 visual sizes, any `<h1>`–`<h6>` tag) with a 
 - Import: `import { Heading } from '@amezquita/design-system/components/primitives/Heading'`
 - Token prefix: `heading-*` (0 tokens)
 - Storybook: Components/Heading
-- Stories: H1, H2, H3, H4, H5, AllLevels, LevelAsDecoupling, DarkMode
+- Stories: H1, H2, H3, H4, H5, AllLevels, LargeScale, LevelAsDecoupling, DarkMode
 
 ### Icon
 
@@ -327,7 +327,7 @@ A list, announced as one: rows of Items in an interface, or bullets and numbers 
 - Import: `import { List } from '@amezquita/design-system/components/primitives/List'`
 - Token prefix: `list-*` (0 tokens)
 - Storybook: Components/List
-- Stories: Default, Bullets, Numbered, DarkMode
+- Stories: Default, Bullets, Numbered, Large, DarkMode
 
 ### MultiSelect
 
@@ -511,12 +511,12 @@ Free-text values as tags: keywords, email addresses, ingredients
 
 ### Text
 
-Body text in the brand's type roles (body, small, caption), with a tone, a weight and a typeface
+Text in the brand's type roles, from caption to statement, with a tone, a weight and a typeface
 
 - Import: `import { Text } from '@amezquita/design-system/components/primitives/Text'`
 - Token prefix: `text-*` (0 tokens)
 - Storybook: Components/Text
-- Stories: Default, Sizes, Emphasis, Truncated, DarkMode
+- Stories: Default, Sizes, ReadingSizes, Emphasis, Truncated, DarkMode
 
 ### Textarea
 

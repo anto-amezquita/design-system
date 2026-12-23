@@ -12,7 +12,11 @@ const meta: Meta<typeof Heading> = {
   argTypes: {
     level: {
       control: 'radio',
-      options: [1, 2, 3, 4, 5, 6],
+      options: [1, 2, 3, 4, 5],
+    },
+    scale: {
+      control: 'inline-radio',
+      options: ['compact', 'large'],
     },
     as: {
       control: 'select',
@@ -54,6 +58,19 @@ export const AllLevels: Story = {
       <Heading level={3}>Heading level 3</Heading>
       <Heading level={4}>Heading level 4</Heading>
       <Heading level={5}>Heading level 5</Heading>
+    </div>
+  ),
+}
+
+export const LargeScale: Story = {
+  name: 'Large scale',
+  render: () => (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-element-gap)' }}>
+      <Heading scale="large" level={1}>Large level 1</Heading>
+      <Heading scale="large" level={2}>Large level 2</Heading>
+      <Heading scale="large" level={3}>Large level 3</Heading>
+      <Heading scale="large" level={4}>Large level 4</Heading>
+      <Heading scale="large" level={5}>Large level 5, the same as compact</Heading>
     </div>
   ),
 }

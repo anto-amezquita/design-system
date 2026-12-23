@@ -4,6 +4,7 @@
   --border-width-thick, --color-border-strong (the rule beside the quote),
   --space-element-gap, --space-tight-gap, --font-family-base,
   --font-size-body, --line-height-body, --font-weight-body,
+  --font-size-large, --line-height-large,
   --font-family-heading, --font-size-h4, --line-height-h4,
   --font-weight-heading, --letter-spacing-heading,
   --font-size-small, --line-height-small, --color-text-primary,
@@ -30,6 +31,11 @@
 
 .blockquote > p + p {
   margin-block-start: var(--space-element-gap);
+}
+
+.blockquote--large {
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-large);
 }
 
 /* Pull quote: the heading face at H4, no rule; the size sets it apart. */

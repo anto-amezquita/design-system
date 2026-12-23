@@ -14,6 +14,7 @@ const meta: Meta<typeof List> = {
   argTypes: {
     marker: { control: 'inline-radio', options: ['none', 'bullet', 'number'] },
     gap: { control: 'inline-radio', options: ['none', 'tight', 'inline', 'element'] },
+    size: { control: 'inline-radio', options: ['body', 'large'] },
     divided: { control: 'boolean' },
     ordered: { control: 'boolean' },
   },
@@ -51,6 +52,16 @@ export const Numbered: Story = {
       <li>Write the brand brief.</li>
       <li>Pick a direction and set its tokens.</li>
       <li>Check every component in the new brand.</li>
+    </List>
+  ),
+}
+
+export const Large: Story = {
+  args: { marker: 'bullet', divided: false, gap: 'inline', size: 'large' },
+  render: args => (
+    <List {...args}>
+      <li>The same size and line height as large Text.</li>
+      <li>For lists in an article or a case study.</li>
     </List>
   ),
 }

@@ -12,7 +12,7 @@ const meta: Meta<typeof Blockquote> = {
     source: 'Ten principles for good design',
   },
   argTypes: {
-    size: { control: 'inline-radio', options: ['default', 'pull'] },
+    size: { control: 'inline-radio', options: ['default', 'large', 'pull'] },
     attribution: { control: 'text' },
     source: { control: 'text' },
   },
@@ -27,6 +27,10 @@ export const Default: Story = {}
 export const Bare: Story = {
   name: 'Without attribution',
   args: { attribution: undefined, source: undefined },
+}
+
+export const Large: Story = {
+  args: { size: 'large' },
 }
 
 export const Pull: Story = {
