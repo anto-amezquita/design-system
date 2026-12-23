@@ -26,11 +26,12 @@
 }
 
 /* A sentence at heading size, so it takes a heading's line height and slightly
-   tighter letters, in the body weight. */
+   tighter letters, in the body weight. Long words break as in Heading. */
 .text--statement {
   font-size: var(--font-size-statement);
   line-height: var(--line-height-heading);
   letter-spacing: var(--letter-spacing-subheading);
+  overflow-wrap: break-word;
 }
 
 .text--lead {

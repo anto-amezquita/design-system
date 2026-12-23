@@ -32,6 +32,7 @@ Also accepts all props of: `React.HTMLAttributes<HTMLHeadingElement>`
 
 ## Accessibility
 
+- A word too long for its line breaks instead of making a narrow or zoomed-in page scroll sideways (WCAG 1.4.10)
 - Renders a real `h1`–`h6` element — always reflects the document outline correctly via `as`, never rely on `level` alone for that
 - No ARIA requirements beyond correct heading-level nesting in the surrounding page
 - Every fluid size mixes `rem` and `vw` and is at most 2.5 times its smallest, so it still grows when someone zooms in (WCAG 1.4.4, tested in `scripts/type-scale.test.mjs`)

@@ -18,6 +18,10 @@ const meta: Meta<typeof Hero> = {
       control: 'radio',
       options: ['left', 'centered'],
     },
+    scale: {
+      control: 'radio',
+      options: ['compact', 'large'],
+    },
     eyebrow: { control: 'text' },
     title: { control: 'text' },
     lead: { control: 'text' },
@@ -78,6 +82,19 @@ export const PageHeader: Story = {
       eyebrow="Writing"
       title="Notes on design and systems"
       lead="Collected thoughts on typography, tokens, and the craft of building at scale."
+    />
+  ),
+}
+
+export const LargeScale: Story = {
+  name: 'Large scale',
+  render: () => (
+    <Hero
+      scale="large"
+      eyebrow="Design engineer"
+      title="Design systems that feel alive"
+      lead="I build token-first, multi-brand design systems that scale across products and teams without losing their craft."
+      actions={<Button variant="primary">View work</Button>}
     />
   ),
 }

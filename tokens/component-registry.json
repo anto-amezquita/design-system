@@ -2021,6 +2021,7 @@
         "Centered",
         "TitleOnly",
         "PageHeader",
+        "LargeScale",
         "DarkMode"
       ],
       "tokenCount": 8,
@@ -2037,6 +2038,7 @@
       "tokenPrefix": "markdown",
       "stories": [
         "Default",
+        "LargeScale",
         "UntrustedInput",
         "DarkMode"
       ],

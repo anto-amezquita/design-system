@@ -29,17 +29,21 @@ Eight of the overrides also broke a rule of 0008. They used a width-only value l
    | 4 | 24px | 24 to 32px |
    | 5 | 20px | 20px |
 
-   The large sizes are picked for how they relate to each other. On a phone they are 8px apart. From a laptop up, each is 1.5 or 1.33 times the one below it, so every second level doubles: 32 to 64, 48 to 96. Compact doesn't have that on a phone, where levels 1 to 4 are 28, 26, 24 and 24px. I left it alone, because changing it would change every consumer.
+   The large sizes are picked for how they relate to each other. On a phone they are 8px apart. From 1440px up, each is 1.5 or 1.33 times the one below it, so every second level doubles: 32 to 64, 48 to 96. Just under that they are close: at 1280px levels 2 and 4 are 63 and 31px. Compact doesn't have that on a phone, where levels 1 to 4 are 28, 26, 24 and 24px. I left it alone, because changing it would change every consumer.
 
 2. **The page chooses, not the brand.** An app can have a landing page, and a portfolio can have a tool. The default stays compact, because a consumer who does nothing should get the quiet one, the same reasoning as [`0016`](./0016-functional-button-default-expressive-opt-in.md) for Button's hover.
 
 3. **`Text` gets three sizes:** `large` (20/32px) for an article, `lead` (24/32px) for the lines under a title, and `statement` (32 to 48px, body weight) for a sentence set large. `List` and `Blockquote` take `size="large"`, since they sit in the middle of that text.
 
+   `Hero` and `Markdown` take `scale="large"` and use these sizes and the large headings themselves, because they render their own text and a page can't reach it. Without that, a Hero's title is 28px on a phone with a 40px level 2 under it.
+
 4. **`font-size-lead` comes back, for text only.** 0013 merged it into `font-size-h4` because both were 24px and only headings used them. That still holds for headings. But H4 is a token a brand may set, so text that borrowed it would change with a brand's small headings.
 
 5. **`font-size-display` is deprecated,** and goes in 2.0. No component uses it, and `font-size-h1-large` is now the top of the scale. Two largest sizes would only raise the question of which one to use.
 
-6. **0008's two zoom rules are now a test.** `scripts/type-scale.test.mjs` reads every fluid size and fails if it doesn't mix `rem` and `vw`, or if it grows more than 2.5 times. It also checks that no level is ever smaller than the one below it, from 200px to 2560px, in both scales, and that the large scale keeps the proportions above.
+6. **0008's two zoom rules are now a test.** `scripts/type-scale.test.mjs` reads every fluid size and fails if it doesn't mix `rem` and `vw`, or if it grows more than 2.5 times. It also checks that no level is ever smaller than the one below it, from 200px to 2560px, in both scales and in every brand here, and that the large scale keeps the proportions above.
+
+7. **A heading breaks a word that doesn't fit.** Large level 1 is never under 48px, and a long Danish compound at that size is wider than a small phone, or a laptop zoomed to 400%. `overflow-wrap: break-word` on `Heading`, `Hero`'s title and `statement` text keeps the page from scrolling sideways (WCAG 1.4.10).
 
 ## Alternatives considered
 
@@ -62,11 +66,14 @@ Eight of the overrides also broke a rule of 0008. They used a width-only value l
 - There is one more choice to make, and it can be made badly: two scales on one page don't line up. The docs say to pick one per page, but nothing checks it.
 - Two of the new roles have fewer uses than [`0004`](./0004-add-semantic-roles-collapse-component-tokens.md) asks for before adding one. `font-size-h1-large` and `font-size-statement` have one use each in the portfolio today. They're in anyway, because a scale with its top missing sends people back to overriding, which is the problem this solves.
 - Between phone and desktop, a few sizes differ from the approved design by some pixels. A page title at 768px is 50px where the design has 56px. That's the price of one smooth line instead of a value per breakpoint.
-- `font-size-display` appears on the type pages of the docs site, which will need an edit before 2.0.
+- `font-size-display` is still used on the docs site's type pages and in the portfolio's `experiment/` folder, which need an edit before 2.0.
+- The order test covers the brands in this repo. A brand in its own repo can still set `font-size-h5` above 24px, which would make level 5 larger than level 4 of the large scale on a phone: `amezquita-brand check` doesn't look at that.
+- demo-warm sets level 4 to a fixed 28px, larger than its compact level 3 on a phone. It did before this decision, and the test lists it as a known exception.
 
 ## Related files
 
 - `tokens/brands/base/light.json`: the new roles
 - `components/primitives/Heading`, `Text`, `List`, `Blockquote`
+- `components/patterns/Hero`, `Markdown`: pass the large scale on
 - `scripts/type-scale.test.mjs`: the zoom rules and the order of the levels
 - [`0012`](./0012-baseline-grid-vertical-rhythm.md): fixed line heights on the 4px grid for static sizes, unitless ones for fluid sizes, followed here

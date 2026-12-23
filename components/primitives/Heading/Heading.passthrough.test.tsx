@@ -133,4 +133,10 @@ describe('Heading scale', () => {
     expect(heading.className).toBe('heading heading--h2 heading--large')
     expect(heading).not.toHaveAttribute('scale')
   })
+
+  test('a word too long for its line breaks instead of overflowing (WCAG 1.4.10)', () => {
+    render(<Heading level={1} scale="large" style={{ inlineSize: '288px' }}>Tilgængelighedserklæringer</Heading>)
+    const heading = screen.getByRole('heading', { level: 1 })
+    expect(heading.scrollWidth).toBeLessThanOrEqual(heading.clientWidth)
+  })
 })

@@ -47,7 +47,7 @@ Opened 2026-10-05. Breaking removals, held for the next major, together with wha
 
 **2. `tokens/changelog.json`.** The copy inside each package is always one release behind: `build-changelog.mjs` groups commits by git tag, and a release's tag is created by `changeset publish`, after the tarball's contents are fixed (the `1.3.2` package ends at `v1.3.1`). Fixing that would mean rebuilding it in `release.yml` before publishing, against `decisions/0019`'s "main owns it". Nothing reads it any more: the docs site builds its changelog from `CHANGELOG.md`, which changesets writes correctly, and the portfolio retired its own copy on 2026-10-05. Decided with the user: accept the lag until 2.0, then remove the file from `package.json`'s `files`, `build-changelog.mjs`, `changelog-sync.mjs`, the `update-changelog` job in `chromatic.yml`, and the mentions in `docs/architecture.md` and 0019.
 
-**3. `font-size-display`.** Deprecated with `decisions/0030`: `font-size-h1-large` is the top of the scale now. No component uses it; the docs site's type page shows it.
+**3. `font-size-display`.** Deprecated with `decisions/0030`: `font-size-h1-large` is the top of the scale now. No component uses it. Three places outside this repo do: the docs site's type page shows it, and the portfolio's `experiment/baseline/baseline.css` sets two headings with it (and `app/page.css` names it in its header comment).
 
 Status: waiting for the next major.
 

@@ -1239,6 +1239,7 @@
       "components/primitives/Heading/Heading.css"
     ],
     "font-size-h1-large": [
+      "components/patterns/Hero/Hero.css",
       "components/primitives/Heading/Heading.css"
     ],
     "font-size-h2-fluid": [
@@ -1275,6 +1276,7 @@
       "components/primitives/Text/Text.css"
     ],
     "font-size-lead": [
+      "components/patterns/Hero/Hero.css",
       "components/primitives/Text/Text.css"
     ],
     "font-size-small": [
@@ -1547,6 +1549,7 @@
       "components/primitives/Text/Text.css"
     ],
     "line-height-lead": [
+      "components/patterns/Hero/Hero.css",
       "components/primitives/Text/Text.css"
     ],
     "line-height-small": [

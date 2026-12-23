@@ -12,6 +12,7 @@
 |---|---|---|
 | `children` | `string` | The Markdown source. |
 | `headingOffset?` | `0 \| 1 \| 2 \| 3` | How many levels to shift headings down. Default 1: `#` renders an `h2`, because the page already has its `h1`. Use 0 when the Markdown is the whole page and its `#` is the page title. |
+| `scale?` | `'compact' \| 'large'` | Which set of sizes the text uses (decisions/0030). `'compact'` (default) is for product interfaces. `'large'` is for an article: headings from Heading's large scale, and paragraphs, lists and quotes at 20px. Tables and code stay as they are. |
 
 Also accepts all props of: `Omit<React.HTMLAttributes<HTMLDivElement>, 'children'>`
 

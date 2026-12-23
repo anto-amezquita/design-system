@@ -8,6 +8,9 @@ A complete type scale, for pages people read as well as product interfaces.
 - `Text` takes three more sizes: `large` (20px) for an article's text, `lead` (24px) for the lines under a page title, and `statement` (32 to 48px) for a sentence set large.
 - `List` and `Blockquote` take `size="large"`, to match large Text around them.
 
+- `Hero` and `Markdown` take `scale="large"`, so a landing page's title and an article written in Markdown use the same sizes.
+- A long word in a `Heading`, a `Hero` title or `statement` text now breaks when it doesn't fit, instead of making a narrow or zoomed-in page scroll sideways.
+
 New tokens: `font-size-h1-large` to `font-size-h4-large`, `font-size-large`, `font-size-lead`, `font-size-statement`, `line-height-large` and `line-height-lead`. No existing size changes.
 
 `font-size-display` is deprecated and goes in 2.0. Use `font-size-h1-large`, which is larger: 48 to 96px instead of 32 to 80px.

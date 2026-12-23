@@ -486,9 +486,11 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 - `lead`: supporting paragraph below the title
 - `actions`: slot for one or more `<Button>` elements
 - `align`: `left` (default) or `centered`
+- `scale`: `compact` (default) or `large`, for a page whose headings use Heading's `scale="large"` — see decisions/0030
 
 **Required states**
 - [x] default (left-aligned, title only)
+- [x] large scale
 - [x] with eyebrow and lead text
 - [x] centered alignment
 - [x] title only (no eyebrow, lead, or actions)
@@ -500,14 +502,16 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 - `--hero-title-weight`, `--hero-title-color`
 - `--hero-lead-size`, `--hero-lead-color`
 - `--hero-max-width`, `--hero-lead-max-width`
+- `--font-size-h1-large`, `--font-size-lead`, `--line-height-lead` (large scale)
 
 **Accessibility**
 - `<section>` wrapper — apply a meaningful `aria-label` at the page level when needed
 - `titleAs` controls heading level; always set it correctly for document outline
+- A long word in the title breaks instead of making a narrow or zoomed-in page scroll sideways (WCAG 1.4.10)
 - Actions slot: interactive elements inside must carry their own accessible labels
 
 **Chromatic stories**
-- `Default`, `WithEyebrowAndLead`, `Centered`, `TitleOnly`, `PageHeader`
+- `Default`, `WithEyebrowAndLead`, `Centered`, `TitleOnly`, `PageHeader`, `LargeScale`, `DarkMode`
 
 ---
 
@@ -2254,6 +2258,7 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 - `--line-height-h4`, `--line-height-h5`
 
 **Accessibility**
+- A word too long for its line breaks instead of making a narrow or zoomed-in page scroll sideways (WCAG 1.4.10)
 - Renders a real `h1`–`h6` element — always reflects the document outline correctly via `as`, never rely on `level` alone for that
 - No ARIA requirements beyond correct heading-level nesting in the surrounding page
 - Every fluid size mixes `rem` and `vw` and is at most 2.5 times its smallest, so it still grows when someone zooms in (WCAG 1.4.4, tested in `scripts/type-scale.test.mjs`)
@@ -2913,10 +2918,12 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 **Props / variants**
 - `children` (required): the Markdown source
 - `headingOffset`: `0`–`3`, default `1`, so `#` renders an `h2` under the page's own `h1`
+- `scale`: `compact` (default) for product interfaces, or `large` for an article: headings from Heading's large scale, and paragraphs, lists and quotes at 20px — see decisions/0030
 - Native `div` attributes, `className` and `ref` pass through to the wrapper
 
 **Required states**
 - [x] every element: headings, paragraphs, emphasis, links, lists, quotes, fenced and inline code, tables, images, rules
+- [x] large scale
 - [x] untrusted input: raw HTML and `javascript:` URLs
 
 **Tokens consumed**
@@ -2941,7 +2948,7 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 - Don't skip levels in the source (`#` then `###`); the outline keeps the gap.
 
 **Chromatic stories**
-- `Default`, `UntrustedInput`, `DarkMode`
+- `Default`, `LargeScale`, `UntrustedInput`, `DarkMode`
 
 ---
 

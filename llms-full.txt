@@ -799,7 +799,7 @@ Page-level section header with eyebrow, title, lead text, and an action slot
 - Import: `import { Hero } from '@amezquita/design-system/components/patterns/Hero'`
 - Token prefix: `hero-*` (8 tokens)
 - Storybook: Components/Hero
-- Stories: Default, WithEyebrowAndLead, Centered, TitleOnly, PageHeader, DarkMode
+- Stories: Default, WithEyebrowAndLead, Centered, TitleOnly, PageHeader, LargeScale, DarkMode
 
 ### Markdown
 
@@ -808,7 +808,7 @@ Renders a Markdown string with the system's own components, so release notes, RE
 - Import: `import { Markdown } from '@amezquita/design-system/components/patterns/Markdown'`
 - Token prefix: `markdown-*` (0 tokens)
 - Storybook: Components/Markdown
-- Stories: Default, UntrustedInput, DarkMode
+- Stories: Default, LargeScale, UntrustedInput, DarkMode
 
 ### MessageList
 

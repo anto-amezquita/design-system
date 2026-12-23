@@ -7,6 +7,9 @@
   --font-family-heading, --font-variation-heading, --font-family-base, --font-size-h1-fluid
   --line-height-display, --line-height-body, --line-height-small, --letter-spacing-heading
 
+  scale="large" modifier (decisions/0030):
+  --font-size-h1-large, --font-size-lead, --line-height-lead
+
   Passthrough tokens collapsed 2026-09 (decisions/0005) — referenced directly:
   --color-text-secondary, --color-text-primary, --color-surface-primary
   --space-container-padding, --space-component-gap
@@ -54,6 +57,11 @@
   letter-spacing: var(--letter-spacing-heading);
   color: var(--color-text-primary);
   margin: 0;
+  /* A long word breaks instead of pushing past a narrow screen, as in Heading.
+     The max width is for the centered hero, where the title is as wide as its
+     longest word if nothing stops it. */
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
 }
 
 /* Lead / subtitle */
@@ -65,6 +73,17 @@
   line-height: var(--line-height-body);
   margin: 0;
   max-width: var(--hero-lead-max-width);
+}
+
+/* scale="large" (decisions/0030): the title and lead of a page set in Heading's
+   large scale, so the hero stays larger than the headings under it. */
+.hero--large .hero__title {
+  font-size: var(--font-size-h1-large);
+}
+
+.hero--large .hero__lead {
+  font-size: var(--font-size-lead);
+  line-height: var(--line-height-lead);
 }
 
 /* Actions row */

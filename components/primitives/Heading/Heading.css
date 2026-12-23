@@ -29,6 +29,9 @@
   letter-spacing: var(--letter-spacing-heading);
   line-height: var(--line-height-heading);
   margin: 0;
+  /* A long word breaks instead of pushing past a narrow or zoomed-in screen
+     (WCAG 1.4.10). It only breaks when it doesn't fit on a line of its own. */
+  overflow-wrap: break-word;
 }
 
 /* weight="title" (decisions/0010) — bold for titles in compact container

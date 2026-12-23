@@ -43,6 +43,7 @@ const meta: Meta<typeof Markdown> = {
   },
   argTypes: {
     children: { control: 'text' },
+    scale: { control: 'inline-radio', options: ['compact', 'large'] },
     headingOffset: { control: 'inline-radio', options: [0, 1, 2, 3] },
   },
 }
@@ -51,6 +52,11 @@ export default meta
 type Story = StoryObj<typeof Markdown>
 
 export const Default: Story = {}
+
+export const LargeScale: Story = {
+  name: 'Large scale',
+  args: { scale: 'large' },
+}
 
 export const UntrustedInput: Story = {
   name: 'Untrusted input (raw HTML stays text)',

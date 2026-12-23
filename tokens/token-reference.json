@@ -5386,6 +5386,7 @@
       },
       "axisAware": false,
       "usedBy": [
+        "Hero",
         "Text"
       ],
       "brandSettable": false
@@ -5660,6 +5661,7 @@
       },
       "axisAware": false,
       "usedBy": [
+        "Hero",
         "Heading"
       ],
       "brandSettable": false
@@ -6085,7 +6087,7 @@
       "cssVar": "--line-height-display",
       "type": "number",
       "category": "typography",
-      "description": "Line height for fluid H1, and H1 and H2 of the large heading scale, where a fixed px value would break the scaling.",
+      "description": "Line height for fluid H1, H1 and H2 of the large heading scale, and display text (font-size-display, until 2.0), where a fixed px value would break the scaling.",
       "rawValue": "{line-height.tighter}",
       "resolved": {
         "base-light": "1.125",
@@ -6189,6 +6191,7 @@
       },
       "axisAware": false,
       "usedBy": [
+        "Hero",
         "Text"
       ],
       "brandSettable": false
