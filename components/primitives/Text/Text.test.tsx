@@ -122,7 +122,9 @@ describe('Text truncation', () => {
 })
 
 const brands = [undefined, 'portfolio', 'demo-cool', 'demo-warm', 'demo-soft'] as const
-const sizes = ['body', 'small', 'caption'] as const
+const sizes = ['statement', 'lead', 'large', 'body', 'small', 'caption'] as const
+/** Statement is heading-sized, so it takes the headings' line height; every other size has its own. */
+const lineHeightOf = (size: (typeof sizes)[number]) => `var(--line-height-${size === 'statement' ? 'heading' : size})`
 
 describe('Text follows the brand', () => {
   for (const brand of brands) {
@@ -132,7 +134,7 @@ describe('Text follows the brand', () => {
           <div data-brand={brand} data-mode={mode}>
             {sizes.map(size => (
               <div key={size}>
-                <span data-probe={size} style={{ fontSize: `var(--font-size-${size})`, lineHeight: `var(--line-height-${size})` }} />
+                <span data-probe={size} style={{ fontSize: `var(--font-size-${size})`, lineHeight: lineHeightOf(size) }} />
                 <Text size={size} data-text={size}>x</Text>
               </div>
             ))}

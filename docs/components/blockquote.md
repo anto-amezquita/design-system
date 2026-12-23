@@ -14,7 +14,7 @@
 | `attribution?` | `React.ReactNode` | Who said or wrote it: "Dieter Rams". |
 | `source?` | `React.ReactNode` | The work it comes from: a book, talk or article title. Rendered in a `cite`. |
 | `cite?` | `string` | URL of the source, for the `cite` attribute (read by tools, not shown). |
-| `size?` | `'default' \| 'pull'` | `default` for a quote in running text; `pull` for a large quote that breaks up a long page. |
+| `size?` | `'default' \| 'large' \| 'pull'` | `default` for a quote in running text; `large` for one among `Text size="large"`; `pull` for a large quote that breaks up a long page. |
 
 Also accepts all props of: `Omit<React.BlockquoteHTMLAttributes<HTMLQuoteElement>, 'children'>`
 

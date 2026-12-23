@@ -1,9 +1,9 @@
 {
   "meta": {
     "primitiveCount": 126,
-    "semanticCount": 152,
+    "semanticCount": 161,
     "componentCount": 123,
-    "total": 401
+    "total": 410
   },
   "tokens": [
     {
@@ -5339,6 +5339,84 @@
       "brandSettable": false
     },
     {
+      "name": "font-size-large",
+      "cssVar": "--font-size-large",
+      "type": "dimension",
+      "category": "typography",
+      "description": "Reading text one step up from body: 20px, for articles and case studies people read at length. Pairs with line-height-large. See decisions/0030.",
+      "rawValue": "{font-size.emphasis}",
+      "resolved": {
+        "base-light": "20px",
+        "base-dark": "20px",
+        "demo-cool-light": "20px",
+        "demo-cool-dark": "20px",
+        "demo-soft-light": "20px",
+        "demo-soft-dark": "20px",
+        "demo-warm-light": "20px",
+        "demo-warm-dark": "20px",
+        "portfolio-light": "20px",
+        "portfolio-dark": "20px"
+      },
+      "axisAware": false,
+      "usedBy": [
+        "Blockquote",
+        "List",
+        "Text"
+      ],
+      "brandSettable": false
+    },
+    {
+      "name": "font-size-lead",
+      "cssVar": "--font-size-lead",
+      "type": "dimension",
+      "category": "typography",
+      "description": "Opening text under a page title, two steps up from body: 24px. Pairs with line-height-lead. For text; a 24px heading is font-size-h4. See decisions/0030.",
+      "rawValue": "{font-size.lg}",
+      "resolved": {
+        "base-light": "24px",
+        "base-dark": "24px",
+        "demo-cool-light": "24px",
+        "demo-cool-dark": "24px",
+        "demo-soft-light": "24px",
+        "demo-soft-dark": "24px",
+        "demo-warm-light": "24px",
+        "demo-warm-dark": "24px",
+        "portfolio-light": "24px",
+        "portfolio-dark": "24px"
+      },
+      "axisAware": false,
+      "usedBy": [
+        "Hero",
+        "Text"
+      ],
+      "brandSettable": false
+    },
+    {
+      "name": "font-size-statement",
+      "cssVar": "--font-size-statement",
+      "type": "dimension",
+      "category": "typography",
+      "description": "A sentence set large in the body weight, fluid from 32px to 48px. Pairs with line-height-heading. See decisions/0030.",
+      "rawValue": "{font-size-h3-large}",
+      "resolved": {
+        "base-light": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "base-dark": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-cool-light": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-cool-dark": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-soft-light": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-soft-dark": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-warm-light": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-warm-dark": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "portfolio-light": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "portfolio-dark": "clamp(2rem, 1.5rem + 2vw, 3rem)"
+      },
+      "axisAware": false,
+      "usedBy": [
+        "Text"
+      ],
+      "brandSettable": false
+    },
+    {
       "name": "font-size-control",
       "cssVar": "--font-size-control",
       "type": "dimension",
@@ -5518,7 +5596,7 @@
       "cssVar": "--font-size-display",
       "type": "dimension",
       "category": "typography",
-      "description": "The largest type step, fluid from 32px to 80px, for a page's one display line. Pairs with line-height-display.",
+      "description": "Deprecated since 1.9.0, removed in 2.0: use font-size-h1-large, the top of the large heading scale (decisions/0030). Fluid from 32px to 80px.",
       "rawValue": "clamp(2rem, 0.75rem + 5vw, 5rem)",
       "resolved": {
         "base-light": "clamp(2rem, 0.75rem + 5vw, 5rem)",
@@ -5554,6 +5632,32 @@
         "demo-warm-dark": "clamp(1.75rem, 0.75rem + 4vw, 4rem)",
         "portfolio-light": "clamp(1.75rem, 0.75rem + 4vw, 4rem)",
         "portfolio-dark": "clamp(1.75rem, 0.75rem + 4vw, 4rem)"
+      },
+      "axisAware": false,
+      "usedBy": [
+        "Hero",
+        "Heading"
+      ],
+      "brandSettable": false
+    },
+    {
+      "name": "font-size-h1-large",
+      "cssVar": "--font-size-h1-large",
+      "type": "dimension",
+      "category": "typography",
+      "description": "H1 of the large heading scale (Heading scale=\"large\"): fluid from 48px to 96px. Pairs with line-height-display. See decisions/0030.",
+      "rawValue": "clamp(3rem, 1.5rem + 6vw, 6rem)",
+      "resolved": {
+        "base-light": "clamp(3rem, 1.5rem + 6vw, 6rem)",
+        "base-dark": "clamp(3rem, 1.5rem + 6vw, 6rem)",
+        "demo-cool-light": "clamp(3rem, 1.5rem + 6vw, 6rem)",
+        "demo-cool-dark": "clamp(3rem, 1.5rem + 6vw, 6rem)",
+        "demo-soft-light": "clamp(3rem, 1.5rem + 6vw, 6rem)",
+        "demo-soft-dark": "clamp(3rem, 1.5rem + 6vw, 6rem)",
+        "demo-warm-light": "clamp(3rem, 1.5rem + 6vw, 6rem)",
+        "demo-warm-dark": "clamp(3rem, 1.5rem + 6vw, 6rem)",
+        "portfolio-light": "clamp(3rem, 1.5rem + 6vw, 6rem)",
+        "portfolio-dark": "clamp(3rem, 1.5rem + 6vw, 6rem)"
       },
       "axisAware": false,
       "usedBy": [
@@ -5611,6 +5715,31 @@
       "brandSettable": false
     },
     {
+      "name": "font-size-h2-large",
+      "cssVar": "--font-size-h2-large",
+      "type": "dimension",
+      "category": "typography",
+      "description": "H2 of the large heading scale: fluid from 40px to 64px. Pairs with line-height-display. See decisions/0030.",
+      "rawValue": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)",
+      "resolved": {
+        "base-light": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)",
+        "base-dark": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)",
+        "demo-cool-light": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)",
+        "demo-cool-dark": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)",
+        "demo-soft-light": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)",
+        "demo-soft-dark": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)",
+        "demo-warm-light": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)",
+        "demo-warm-dark": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)",
+        "portfolio-light": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)",
+        "portfolio-dark": "clamp(2.5rem, 1.875rem + 2.6vw, 4rem)"
+      },
+      "axisAware": false,
+      "usedBy": [
+        "Heading"
+      ],
+      "brandSettable": false
+    },
+    {
       "name": "font-size-h3",
       "cssVar": "--font-size-h3",
       "type": "dimension",
@@ -5659,6 +5788,31 @@
       "brandSettable": false
     },
     {
+      "name": "font-size-h3-large",
+      "cssVar": "--font-size-h3-large",
+      "type": "dimension",
+      "category": "typography",
+      "description": "H3 of the large heading scale: fluid from 32px to 48px. Pairs with line-height-heading. See decisions/0030.",
+      "rawValue": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+      "resolved": {
+        "base-light": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "base-dark": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-cool-light": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-cool-dark": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-soft-light": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-soft-dark": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-warm-light": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "demo-warm-dark": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "portfolio-light": "clamp(2rem, 1.5rem + 2vw, 3rem)",
+        "portfolio-dark": "clamp(2rem, 1.5rem + 2vw, 3rem)"
+      },
+      "axisAware": false,
+      "usedBy": [
+        "Heading"
+      ],
+      "brandSettable": false
+    },
+    {
       "name": "font-size-h4",
       "cssVar": "--font-size-h4",
       "type": "dimension",
@@ -5684,6 +5838,31 @@
         "Heading"
       ],
       "brandSettable": true
+    },
+    {
+      "name": "font-size-h4-large",
+      "cssVar": "--font-size-h4-large",
+      "type": "dimension",
+      "category": "typography",
+      "description": "H4 of the large heading scale: fluid from 24px to 32px. Pairs with line-height-heading. See decisions/0030.",
+      "rawValue": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
+      "resolved": {
+        "base-light": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
+        "base-dark": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
+        "demo-cool-light": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
+        "demo-cool-dark": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
+        "demo-soft-light": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
+        "demo-soft-dark": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
+        "demo-warm-light": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
+        "demo-warm-dark": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
+        "portfolio-light": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
+        "portfolio-dark": "clamp(1.5rem, 1rem + 1.15vw, 2rem)"
+      },
+      "axisAware": false,
+      "usedBy": [
+        "Heading"
+      ],
+      "brandSettable": false
     },
     {
       "name": "font-size-h5",
@@ -5908,7 +6087,7 @@
       "cssVar": "--line-height-display",
       "type": "number",
       "category": "typography",
-      "description": "Line height for fluid H1 and display text, where a fixed px value would break the scaling.",
+      "description": "Line height for fluid H1, H1 and H2 of the large heading scale, and display text (font-size-display, until 2.0), where a fixed px value would break the scaling.",
       "rawValue": "{line-height.tighter}",
       "resolved": {
         "base-light": "1.125",
@@ -5960,6 +6139,59 @@
         "PromptForm",
         "Blockquote",
         "List",
+        "Text"
+      ],
+      "brandSettable": false
+    },
+    {
+      "name": "line-height-large",
+      "cssVar": "--line-height-large",
+      "type": "dimension",
+      "category": "typography",
+      "description": "4px-grid line-height for font-size-large (20px): 1.6, roomier than body, for text read at length. See decisions/0030.",
+      "rawValue": "{line-height.fixed-32}",
+      "resolved": {
+        "base-light": "32px",
+        "base-dark": "32px",
+        "demo-cool-light": "32px",
+        "demo-cool-dark": "32px",
+        "demo-soft-light": "32px",
+        "demo-soft-dark": "32px",
+        "demo-warm-light": "32px",
+        "demo-warm-dark": "32px",
+        "portfolio-light": "32px",
+        "portfolio-dark": "32px"
+      },
+      "axisAware": false,
+      "usedBy": [
+        "Blockquote",
+        "List",
+        "Text"
+      ],
+      "brandSettable": false
+    },
+    {
+      "name": "line-height-lead",
+      "cssVar": "--line-height-lead",
+      "type": "dimension",
+      "category": "typography",
+      "description": "4px-grid line-height for font-size-lead (24px). See decisions/0030.",
+      "rawValue": "{line-height.fixed-32}",
+      "resolved": {
+        "base-light": "32px",
+        "base-dark": "32px",
+        "demo-cool-light": "32px",
+        "demo-cool-dark": "32px",
+        "demo-soft-light": "32px",
+        "demo-soft-dark": "32px",
+        "demo-warm-light": "32px",
+        "demo-warm-dark": "32px",
+        "portfolio-light": "32px",
+        "portfolio-dark": "32px"
+      },
+      "axisAware": false,
+      "usedBy": [
+        "Hero",
         "Text"
       ],
       "brandSettable": false
@@ -6218,7 +6450,7 @@
       "cssVar": "--line-height-heading",
       "type": "number",
       "category": "typography",
-      "description": "Line height for fluid H2 and H3.",
+      "description": "Line height for fluid H2 and H3, H3 and H4 of the large heading scale, and statement text.",
       "rawValue": "{line-height.tight}",
       "resolved": {
         "base-light": "1.25",
@@ -6235,7 +6467,8 @@
       "axisAware": false,
       "usedBy": [
         "Heading",
-        "Kbd"
+        "Kbd",
+        "Text"
       ],
       "brandSettable": false
     },
@@ -6345,7 +6578,9 @@
         "portfolio-dark": "-0.01em"
       },
       "axisAware": false,
-      "usedBy": [],
+      "usedBy": [
+        "Text"
+      ],
       "brandSettable": true
     },
     {

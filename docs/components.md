@@ -486,9 +486,11 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 - `lead`: supporting paragraph below the title
 - `actions`: slot for one or more `<Button>` elements
 - `align`: `left` (default) or `centered`
+- `scale`: `compact` (default) or `large`, for a page whose headings use Heading's `scale="large"` — see decisions/0030
 
 **Required states**
 - [x] default (left-aligned, title only)
+- [x] large scale
 - [x] with eyebrow and lead text
 - [x] centered alignment
 - [x] title only (no eyebrow, lead, or actions)
@@ -500,14 +502,16 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 - `--hero-title-weight`, `--hero-title-color`
 - `--hero-lead-size`, `--hero-lead-color`
 - `--hero-max-width`, `--hero-lead-max-width`
+- `--font-size-h1-large`, `--font-size-lead`, `--line-height-lead` (large scale)
 
 **Accessibility**
 - `<section>` wrapper — apply a meaningful `aria-label` at the page level when needed
 - `titleAs` controls heading level; always set it correctly for document outline
+- A long word in the title breaks instead of making a narrow or zoomed-in page scroll sideways (WCAG 1.4.10)
 - Actions slot: interactive elements inside must carry their own accessible labels
 
 **Chromatic stories**
-- `Default`, `WithEyebrowAndLead`, `Centered`, `TitleOnly`, `PageHeader`
+- `Default`, `WithEyebrowAndLead`, `Centered`, `TitleOnly`, `PageHeader`, `LargeScale`, `DarkMode`
 
 ---
 
@@ -602,7 +606,7 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 **Props / variants**
 - `children`: the quoted words, as text or paragraphs
 - `attribution`: who said it; `source`: the work it's from (rendered in a `cite`); `cite`: the source's URL, as the `cite` attribute
-- `size`: `default` (body text with a rule beside it) or `pull` (H4 in the heading face, no rule)
+- `size`: `default` (body text with a rule beside it), `large` (the same among large Text) or `pull` (H4 in the heading face, no rule)
 - Native `blockquote` attributes, `className` and `ref` pass through to the `blockquote`
 
 **Required states**
@@ -611,7 +615,7 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 
 **Tokens consumed**
 - `--border-width-thick`, `--color-border-strong`, `--space-element-gap`, `--space-tight-gap`
-- `--font-family-base`, `--font-size-body`, `--line-height-body`, `--font-weight-body`, `--font-family-heading`, `--font-size-h4`, `--line-height-h4`, `--font-weight-heading`, `--letter-spacing-heading`, `--font-size-small`, `--line-height-small`
+- `--font-family-base`, `--font-size-body`, `--line-height-body`, `--font-size-large`, `--line-height-large`, `--font-weight-body`, `--font-family-heading`, `--font-size-h4`, `--line-height-h4`, `--font-weight-heading`, `--letter-spacing-heading`, `--font-size-small`, `--line-height-small`
 - `--color-text-primary`, `--color-text-secondary` (no component tokens; they would only pass through)
 
 **Accessibility**
@@ -631,7 +635,7 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 - Don't use a pull quote for a line that isn't also in the body; screen-reader users get it either way, so it shouldn't carry anything new.
 
 **Chromatic stories**
-- `Default`, `Bare`, `Pull`, `Paragraphs`, `DarkMode`
+- `Default`, `Bare`, `Large`, `Pull`, `Paragraphs`, `DarkMode`
 
 ---
 
@@ -1584,6 +1588,7 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 - `marker`: `none` (default, a list of things in an interface), `bullet` or `number` (lists in text; `number` renders an `ol`)
 - `divided`: a line between items
 - `gap`: `none` (default; Items bring their own padding), `tight`, `inline` or `element`
+- `size`: `body` (default), or `large` to match large Text in an article
 - `ordered`: an `ol` without numbers shown, for steps or a ranking
 - Native list attributes, `className` and `ref` pass through
 
@@ -1592,7 +1597,7 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 
 **Tokens consumed**
 - `--space-tight-gap`, `--space-inline-gap`, `--space-element-gap`, `--border-width-default`, `--color-border-default`
-- `--font-family-base`, `--font-size-body`, `--line-height-body`, `--color-text-primary` (no component tokens; they would only pass through)
+- `--font-family-base`, `--font-size-body`, `--line-height-body`, `--font-size-large`, `--line-height-large`, `--color-text-primary` (no component tokens; they would only pass through)
 
 **Accessibility**
 - Screen readers announce a list and its item count, so people know how much is there before they go through it
@@ -1610,7 +1615,7 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 - Don't put a single item in a List.
 
 **Chromatic stories**
-- `Default`, `Bullets`, `Numbered`, `DarkMode`
+- `Default`, `Bullets`, `Numbered`, `Large`, `DarkMode`
 
 ---
 
@@ -2235,26 +2240,39 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 
 **Props / variants**
 - `level` (required): `1`–`5` — controls visual size only. `1`–`3` use fluid (`clamp()`-based) sizing that scales with viewport width; `4`–`5` are static, fixed-size — see decisions/0008 for why the split sits there, and decisions/0013 for why there's no H6 size
+- `scale`: `compact` (default) for product interfaces, or `large` for pages people read or look at (portfolios, articles, landing pages). In `large`, levels 1–4 are all fluid and larger, most of all on phones; level 5 is the same in both — see decisions/0030
 - `as`: `'h1'`–`'h6'`, optional, defaults to matching `level` (`level={2}` renders `<h2>`) — set explicitly when the correct document-outline position diverges from the desired visual size (e.g. a visually small `H1` that must stay a real `<h1>` for SEO/screen-reader navigation)
 
 **Required states**
 - [x] H1–H3 (fluid)
 - [x] H4–H5 (static)
+- [x] large scale, H1–H4 (fluid)
 - [x] `level`/`as` decoupled (visual size independent of rendered tag)
 
 **Tokens consumed**
 - `--font-family-heading`, `--font-weight-heading`, `--color-text-primary`, `--letter-spacing-heading`
 - `--font-size-h1-fluid`, `--line-height-display`
 - `--font-size-h2-fluid`, `--font-size-h3-fluid`, `--line-height-heading`
+- `--font-size-h1-large`, `--font-size-h2-large`, `--font-size-h3-large`, `--font-size-h4-large` (large scale)
 - `--font-size-h4`, `--font-size-h5`
 - `--line-height-h4`, `--line-height-h5`
 
 **Accessibility**
+- A word too long for its line breaks instead of making a narrow or zoomed-in page scroll sideways (WCAG 1.4.10)
 - Renders a real `h1`–`h6` element — always reflects the document outline correctly via `as`, never rely on `level` alone for that
 - No ARIA requirements beyond correct heading-level nesting in the surrounding page
+- Every fluid size mixes `rem` and `vw` and is at most 2.5 times its smallest, so it still grows when someone zooms in (WCAG 1.4.4, tested in `scripts/type-scale.test.mjs`)
+
+**Do**
+- Pick one scale for a whole page: `compact` in an app, `large` on a page people read.
+- Pick `level` for the size and `as` for the place in the outline: a page's title can be `level={2} as="h1"`.
+
+**Don't**
+- Don't mix the two scales on one page; the levels stop lining up.
+- Don't change a size by overriding `--font-size-h*` on a page; pick another level or scale.
 
 **Chromatic stories**
-- `H1`, `H2`, `H3`, `H4`, `H5`, `AllLevels`, `LevelAsDecoupling`, `DarkMode`
+- `H1`, `H2`, `H3`, `H4`, `H5`, `AllLevels`, `LargeScale`, `LevelAsDecoupling`, `DarkMode`
 
 ---
 
@@ -2336,13 +2354,13 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 
 | Field | Value |
 |---|---|
-| **Purpose** | Body text in the brand's type roles (body, small, caption), with a tone, a weight and a typeface |
-| **Figma name** | `Text` (text styles `Body`, `Small`, `Caption`) |
+| **Purpose** | Text in the brand's type roles, from caption to statement, with a tone, a weight and a typeface |
+| **Figma name** | `Text` (text styles `Statement`, `Lead`, `Large`, `Body`, `Small`, `Caption`) |
 | **Code name** | `Text` |
 | **Storybook path** | `Components/Text` |
 
 **Props / variants**
-- `size`: `body` (default), `small` or `caption`, each the brand's `--font-size-*` and `--line-height-*` pair
+- `size`: `body` (default), `small` or `caption` anywhere; `large` (20px) for an article's text, `lead` (24px) for the lines under a page title, and `statement` (32px on phones to 48px) for a sentence set large. Each is a `--font-size-*` with its own line height — see decisions/0030
 - `tone`: `primary` (default), `secondary`, or `inherit` for text inside a coloured component
 - `weight`: `body` (default) or `label`
 - `family`: `base` (default), `mono`, or `reading` for long-form text (lyrics, articles, quoted passages). `reading` is the base font until a brand sets `--font-family-reading`
@@ -2357,6 +2375,7 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 **Tokens consumed**
 - `--font-family-base`, `--font-family-mono`, `--font-family-reading`, `--font-weight-body`, `--font-weight-label`, `--letter-spacing-body`
 - `--font-size-body`, `--line-height-body`, `--font-size-small`, `--line-height-small`, `--font-size-caption`, `--line-height-caption`
+- `--font-size-large`, `--line-height-large`, `--font-size-lead`, `--line-height-lead`, `--font-size-statement`, `--line-height-heading`, `--letter-spacing-subheading`
 - `--color-text-primary`, `--color-text-secondary` (no component tokens; they would only pass through)
 
 **Accessibility**
@@ -2367,16 +2386,17 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 
 **Do**
 - Use `body` for running text, `small` for supporting text, `caption` for the smallest labels.
+- Use `large` for a whole article or case study, with `List size="large"` and `Blockquote size="large"` beside it.
 - Use `tone="secondary"` to step text back; it still meets 4.5:1.
 - Use `as="span"` inside a line, and `as="strong"` when the emphasis changes the meaning.
 
 **Don't**
-- Don't use Text for headings; that's Heading, which puts the text in the page outline.
+- Don't use Text for headings; that's Heading, which puts the text in the page outline. That includes `statement`: it looks as large as a heading, but nobody can jump to it.
 - Don't truncate content people need to read in full, like an error or a price.
 - Don't set colours on Text by hand; if a tone is missing, it's a token to add, not a one-off.
 
 **Chromatic stories**
-- `Default`, `Sizes`, `Emphasis`, `Truncated`, `DarkMode`
+- `Default`, `Sizes`, `ReadingSizes`, `Emphasis`, `Truncated`, `DarkMode`
 
 ---
 
@@ -2898,10 +2918,12 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 **Props / variants**
 - `children` (required): the Markdown source
 - `headingOffset`: `0`–`3`, default `1`, so `#` renders an `h2` under the page's own `h1`
+- `scale`: `compact` (default) for product interfaces, or `large` for an article: headings from Heading's large scale, and paragraphs, lists and quotes at 20px — see decisions/0030
 - Native `div` attributes, `className` and `ref` pass through to the wrapper
 
 **Required states**
 - [x] every element: headings, paragraphs, emphasis, links, lists, quotes, fenced and inline code, tables, images, rules
+- [x] large scale
 - [x] untrusted input: raw HTML and `javascript:` URLs
 
 **Tokens consumed**
@@ -2926,7 +2948,7 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 - Don't skip levels in the source (`#` then `###`); the outline keeps the gap.
 
 **Chromatic stories**
-- `Default`, `UntrustedInput`, `DarkMode`
+- `Default`, `LargeScale`, `UntrustedInput`, `DarkMode`
 
 ---
 

@@ -53,6 +53,19 @@ describe('Blockquote semantics', () => {
     expect(container.querySelector('figcaption')!.textContent).toBe('Dieter Rams')
   })
 
+  test('large takes the large text role and keeps the rule', () => {
+    const { container } = render(
+      <div>
+        <span style={{ fontSize: 'var(--font-size-large)', lineHeight: 'var(--line-height-large)' }} />
+        <Blockquote size="large">q</Blockquote>
+      </div>,
+    )
+    const [probe, quote] = Array.from(container.firstElementChild!.children).map(el => getComputedStyle(el))
+    expect(quote.fontSize).toBe(probe.fontSize)
+    expect(quote.lineHeight).toBe(probe.lineHeight)
+    expect(parseFloat(quote.borderInlineStartWidth)).toBeGreaterThan(0)
+  })
+
   test('passes className, data attributes and ref to the blockquote', () => {
     let node: HTMLQuoteElement | null = null
     const { container } = render(<Blockquote className="extra" data-x="1" attribution="A" ref={n => { node = n }}>q</Blockquote>)

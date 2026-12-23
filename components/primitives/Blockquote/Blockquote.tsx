@@ -11,8 +11,8 @@ type BlockquoteOwnProps = {
   source?: React.ReactNode
   /** URL of the source, for the `cite` attribute (read by tools, not shown). */
   cite?: string
-  /** `default` for a quote in running text; `pull` for a large quote that breaks up a long page. */
-  size?: 'default' | 'pull'
+  /** `default` for a quote in running text; `large` for one among `Text size="large"`; `pull` for a large quote that breaks up a long page. */
+  size?: 'default' | 'large' | 'pull'
 }
 
 // decisions/0007: typed against the native attributes so `...rest` reaches the blockquote.

@@ -1,6 +1,6 @@
 # Text
 
-> Body text in the brand's type roles (body, small, caption), with a tone, a weight and a typeface
+> Text in the brand's type roles, from caption to statement, with a tone, a weight and a typeface
 
 - Tier: primitives
 - Storybook: `Components/Text`
@@ -10,7 +10,7 @@
 
 | Prop | Type | Description |
 |---|---|---|
-| `size?` | `'body' \| 'small' \| 'caption'` | Type role: `body` (default) for running text, `small` for supporting text (hints, metadata), `caption` for the smallest labels (figure captions, timestamps). Each is the brand's own size and line height. |
+| `size?` | `'statement' \| 'lead' \| 'large' \| 'body' \| 'small' \| 'caption'` | Type role: `body` (default) for running text, `small` for supporting text (hints, metadata), `caption` for the smallest labels (figure captions, timestamps). For pages people read: `large` for an article's text, `lead` for the lines under its title, `statement` for a sentence set large. Each is the brand's own size and line height. |
 | `tone?` | `'primary' \| 'secondary' \| 'inherit'` | `primary` (default), `secondary` for less important text (still 4.5:1 on the page surfaces), or `inherit` to take the colour of the parent, like text inside a Button or Alert. |
 | `weight?` | `'body' \| 'label'` | Weight role: `body` (default) or `label`, a little heavier, for a term or a value that should stand out. |
 | `family?` | `'base' \| 'mono' \| 'reading'` | Typeface role: `base` (default) for interface and running text, `mono` for code-like values, `reading` for long-form text people read rather than scan (lyrics, articles, quoted passages). `reading` is the base font unless the brand sets `font-family-reading`. |
@@ -30,12 +30,13 @@ args => <div style={{ maxWidth: '36rem' }}><Text {...args} /></div>
 ### Do
 
 - Use `body` for running text, `small` for supporting text, `caption` for the smallest labels.
+- Use `large` for a whole article or case study, with `List size="large"` and `Blockquote size="large"` beside it.
 - Use `tone="secondary"` to step text back; it still meets 4.5:1.
 - Use `as="span"` inside a line, and `as="strong"` when the emphasis changes the meaning.
 
 ### Don't
 
-- Don't use Text for headings; that's Heading, which puts the text in the page outline.
+- Don't use Text for headings; that's Heading, which puts the text in the page outline. That includes `statement`: it looks as large as a heading, but nobody can jump to it.
 - Don't truncate content people need to read in full, like an error or a price.
 - Don't set colours on Text by hand; if a tone is missing, it's a token to add, not a one-off.
 

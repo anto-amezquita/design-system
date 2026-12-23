@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Extended by [`0030`](./0030-two-heading-scales-and-reading-sizes.md) (2026-12-23): a page can now choose a large heading scale, and the zoom rules below are checked by a test.
 
 ## Context
 

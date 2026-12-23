@@ -4,6 +4,7 @@
   --space-tight-gap, --space-inline-gap, --space-element-gap,
   --border-width-default, --color-border-default,
   --font-family-base, --font-size-body, --line-height-body,
+  --font-size-large, --line-height-large,
   --color-text-primary
 
   No component tokens: spacing, lines and type are existing roles
@@ -19,6 +20,11 @@
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
   color: var(--color-text-primary);
+}
+
+.list--large {
+  font-size: var(--font-size-large);
+  line-height: var(--line-height-large);
 }
 
 .list--marker-none {

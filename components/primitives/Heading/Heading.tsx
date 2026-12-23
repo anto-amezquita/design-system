@@ -3,6 +3,7 @@ import { cn } from '../../../lib/cn'
 import './Heading.css'
 
 type HeadingLevel = 1 | 2 | 3 | 4 | 5
+type HeadingScale = 'compact' | 'large'
 type HeadingElement = 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6'
 
 type HeadingOwnProps = {
@@ -16,6 +17,14 @@ type HeadingOwnProps = {
    * under a page's actual `<h1>`.
    */
   as?: HeadingElement
+  /**
+   * Which set of sizes `level` picks from (decisions/0030). `'compact'`
+   * (default) is for product interfaces. `'large'` is for pages people read or
+   * look at: portfolios, articles, landing pages. Its levels 1-4 are larger,
+   * most of all on phones, and grow with the screen; level 5 is the same in
+   * both. Use one scale for a whole page.
+   */
+  scale?: HeadingScale
   /**
    * Font weight role (decisions/0010). `'heading'` (default) is semibold —
    * right for standalone headings. `'title'` is bold, for title text in
@@ -37,13 +46,20 @@ type HeadingProps = React.HTMLAttributes<HTMLHeadingElement> & HeadingOwnProps
 export const Heading = forwardRef<HTMLHeadingElement, HeadingProps>(function Heading({
   level,
   as,
+  scale = 'compact',
   weight = 'heading',
   children,
   className: classNameProp,
   ...rest
 }, ref) {
   const Tag = as ?? (`h${level}` as HeadingElement)
-  const className = cn('heading', `heading--h${level}`, weight === 'title' && 'heading--title', classNameProp)
+  const className = cn(
+    'heading',
+    `heading--h${level}`,
+    scale === 'large' && 'heading--large',
+    weight === 'title' && 'heading--title',
+    classNameProp,
+  )
 
   return (
     <Tag {...rest} ref={ref} className={className}>

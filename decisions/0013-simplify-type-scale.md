@@ -2,7 +2,7 @@
 
 ## Status
 
-Accepted
+Accepted. Amended by [`0030`](./0030-two-heading-scales-and-reading-sizes.md) (2026-12-23), which brings `font-size-lead` back for text and adds a large heading scale beside this one. The merge below still holds for headings.
 
 ## Context
 

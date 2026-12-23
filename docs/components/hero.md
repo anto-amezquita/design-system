@@ -16,6 +16,7 @@
 | `lead?` | `string` |  |
 | `actions?` | `React.ReactNode` |  |
 | `align?` | `'left' \| 'centered'` |  |
+| `scale?` | `'compact' \| 'large'` | Which set of sizes the title and lead use (decisions/0030). `'compact'` (default) or `'large'`, for a page whose headings use Heading's `scale="large"`. Use the same scale as the rest of the page. |
 
 ## Tokens
 
@@ -40,4 +41,5 @@
 
 - `<section>` wrapper — apply a meaningful `aria-label` at the page level when needed
 - `titleAs` controls heading level; always set it correctly for document outline
+- A long word in the title breaks instead of making a narrow or zoomed-in page scroll sideways (WCAG 1.4.10)
 - Actions slot: interactive elements inside must carry their own accessible labels

@@ -8,9 +8,11 @@ type TextOwnProps = {
   /**
    * Type role: `body` (default) for running text, `small` for supporting
    * text (hints, metadata), `caption` for the smallest labels (figure
-   * captions, timestamps). Each is the brand's own size and line height.
+   * captions, timestamps). For pages people read: `large` for an article's
+   * text, `lead` for the lines under its title, `statement` for a sentence
+   * set large. Each is the brand's own size and line height.
    */
-  size?: 'body' | 'small' | 'caption'
+  size?: 'statement' | 'lead' | 'large' | 'body' | 'small' | 'caption'
   /**
    * `primary` (default), `secondary` for less important text (still 4.5:1 on
    * the page surfaces), or `inherit` to take the colour of the parent, like
@@ -40,8 +42,8 @@ type TextOwnProps = {
 type TextProps = React.HTMLAttributes<HTMLElement> & TextOwnProps
 
 /**
- * Body text in the brand's type roles: body, small and caption, with a tone,
- * a weight and a typeface. For headings, use Heading.
+ * Text in the brand's type roles, from caption to statement, with a tone, a
+ * weight and a typeface. For headings, use Heading.
  */
 export const Text = forwardRef<HTMLElement, TextProps>(function Text({
   size = 'body',

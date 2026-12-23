@@ -71,6 +71,15 @@ describe('Markdown renders system components', () => {
     expect(deep.getByRole('heading', { name: 'Deeper' }).tagName).toBe('H6')
   })
 
+  test('scale="large" reaches headings, paragraphs, lists and quotes; compact is the default', () => {
+    const { container } = render(<Markdown scale="large">{source}</Markdown>)
+    const size = (selector: string) => getComputedStyle(container.querySelector(selector)!).fontSize
+    expect(container.querySelectorAll('.heading:not(.heading--large)')).toHaveLength(0)
+    expect(['p.text', 'ul', 'ol', 'blockquote'].map(size)).toEqual(['20px', '20px', '20px', '20px'])
+    const compact = render(<Markdown>{source}</Markdown>).container
+    expect(compact.querySelector('.heading--large, .text--large, .list--large, .blockquote--large')).toBeNull()
+  })
+
   test('a numbered list keeps its starting number', () => {
     const { getByRole } = render(<Markdown>{'3. Third\n4. Fourth'}</Markdown>)
     expect(getByRole('list').getAttribute('start')).toBe('3')

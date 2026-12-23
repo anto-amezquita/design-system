@@ -13,6 +13,11 @@
   its own fixed 4px-grid line-height (decisions/0012):
   --font-size-h4, --line-height-h4
   --font-size-h5, --line-height-h5
+
+  scale="large" modifier (decisions/0030) — H1-H4, all fluid:
+  --font-size-h1-large, --font-size-h2-large, --line-height-display
+  --font-size-h3-large, --font-size-h4-large, --line-height-heading
+
   (No H6 size: removed in decisions/0013. `as="h6"` still renders a real <h6>.)
 */
 
@@ -24,6 +29,9 @@
   letter-spacing: var(--letter-spacing-heading);
   line-height: var(--line-height-heading);
   margin: 0;
+  /* A long word breaks instead of pushing past a narrow or zoomed-in screen
+     (WCAG 1.4.10). It only breaks when it doesn't fit on a line of its own. */
+  overflow-wrap: break-word;
 }
 
 /* weight="title" (decisions/0010) — bold for titles in compact container
@@ -56,3 +64,23 @@
   line-height: var(--line-height-h5);
 }
 
+/* scale="large" (decisions/0030): levels 1-4 from the large scale. Two classes,
+   so they win over the level's own size whatever the order. Level 5 has no
+   large size: it is 20px in both. */
+.heading--large.heading--h1 {
+  font-size: var(--font-size-h1-large);
+}
+
+.heading--large.heading--h2 {
+  font-size: var(--font-size-h2-large);
+  line-height: var(--line-height-display);
+}
+
+.heading--large.heading--h3 {
+  font-size: var(--font-size-h3-large);
+}
+
+.heading--large.heading--h4 {
+  font-size: var(--font-size-h4-large);
+  line-height: var(--line-height-heading);
+}
