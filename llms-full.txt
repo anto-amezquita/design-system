@@ -318,7 +318,7 @@ Navigation to another page or resource; use Link for navigation and Button for a
 - Import: `import { Link } from '@amezquita/design-system/components/primitives/Link'`
 - Token prefix: `link-*` (0 tokens)
 - Storybook: Primitives/Link
-- Stories: Default, Standalone, External, AsChild, AllVariants, DarkMode
+- Stories: Default, Standalone, Arrow, External, AsChild, AllVariants, DarkMode
 
 ### List
 

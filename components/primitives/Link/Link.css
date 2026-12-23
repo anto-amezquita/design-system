@@ -5,7 +5,7 @@
   --border-width-default, --border-radius-interactive
   --focus-ring-width, --focus-ring-offset
   --duration-interaction, --easing-default
-  --size-icon-xs, --space-tight-gap
+  --size-icon-xs, --size-icon-sm, --space-tight-gap
 
   No component tokens: every value is a semantic token used as-is, so a
   component token would be a pass-through (decisions/0005).
@@ -43,6 +43,31 @@
   text-decoration-color: currentColor;
 }
 
+/* Arrow (decisions/0031). It moves by the gap in front of it. A pseudo-element
+   that stretches the link over a card is part of the link, so hovering the card
+   moves the arrow too. */
+
+.link__arrow {
+  display: inline-block;
+  width: var(--size-icon-sm);
+  height: var(--size-icon-sm);
+  margin-inline-start: var(--space-tight-gap);
+  vertical-align: middle;
+  transition: transform var(--duration-interaction) var(--easing-default);
+}
+
+.link--arrow:hover .link__arrow,
+.link--arrow:focus-visible .link__arrow {
+  transform: translateX(var(--space-tight-gap));
+}
+
+/* The arrow's movement is the hover here, so the line stays away. An inline link
+   keeps its underline: in running text that's what marks it as a link. */
+.link--standalone.link--arrow:hover,
+.link--standalone.link--arrow:focus-visible {
+  text-decoration-color: transparent;
+}
+
 /* External */
 
 .link__icon {
@@ -65,7 +90,13 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .link {
+  .link,
+  .link__arrow {
     transition: none;
+  }
+
+  .link--arrow:hover .link__arrow,
+  .link--arrow:focus-visible .link__arrow {
+    transform: none;
   }
 }

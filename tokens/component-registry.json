@@ -628,6 +628,7 @@
       "stories": [
         "Default",
         "Standalone",
+        "Arrow",
         "External",
         "AsChild",
         "AllVariants",

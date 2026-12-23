@@ -2288,28 +2288,30 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 **Props / variants**
 - `variant`: `inline` (default, underlined, for running text) or `standalone` (no underline until hover or focus)
 - `external`: opens in a new tab (`target="_blank"`, `rel="noopener noreferrer"`), adds an icon and visually hidden "(opens in a new tab)". Set it explicitly; it isn't detected from `href`
+- `arrow`: a trailing arrow that moves a little on hover and focus, off by default. A standalone link with an arrow gets no underline on hover; an inline one keeps its underline. Ignored with `external` — see decisions/0031
 - `asChild`: render a router's link instead of `<a>` — `<Link asChild><NextLink href="/about">About</NextLink></Link>`
 - Every native anchor attribute passes through; `className` merges; the ref reaches the `<a>`
 - Link vs Button: Button still renders `<a>` when given `href`, but reach for Link whenever the element goes somewhere, and Button when it does something
 
 **Required states**
 - [x] default (accent colour, underlined when inline)
-- [x] hover (accent hover colour; standalone gains its underline)
+- [x] hover (accent hover colour; standalone gains its underline, or moves its arrow)
 - [x] focus-visible (2px ring)
 
 **Tokens consumed**
-- `--color-accent-default`, `--color-accent-hover`, `--color-border-focus`
+- `--color-accent-text`, `--color-accent-text-hover`, `--color-border-focus`
 - `--border-width-default`, `--border-radius-interactive`, `--focus-ring-width`, `--focus-ring-offset`
-- `--duration-interaction`, `--easing-default`, `--size-icon-xs`, `--space-tight-gap`
+- `--duration-interaction`, `--easing-default`, `--size-icon-xs`, `--size-icon-sm`, `--space-tight-gap`
 
 **Accessibility**
 - Semantic element: `<a>` (or the `asChild` element, which must render an `<a>`)
 - Link text should make sense out of context; avoid "click here"
 - `external` adds "(opens in a new tab)" to the accessible name, so the new tab isn't a surprise
+- `arrow` is hidden from screen readers and doesn't change the link's name. On a standalone link it's also a sign that isn't colour (WCAG 1.4.1). It stays still with reduced motion
 - Text colour is checked at 4.5:1 against the primary surface in all four modes (`tokens/contrast-pairs.json`, `link-text`)
 
 **Chromatic stories**
-- `Default`, `Standalone`, `External`, `AsChild`, `AllVariants`, `DarkMode`
+- `Default`, `Standalone`, `Arrow`, `External`, `AsChild`, `AllVariants`, `DarkMode`
 
 ---
 
