@@ -596,6 +596,24 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "color-mode-toggle",
+      "type": "registry:component",
+      "title": "ColorModeToggle",
+      "description": "A light and dark switch for a page: a sun in light, a moon in dark",
+      "dependencies": [
+        "@amezquita/design-system"
+      ],
+      "registryDependencies": [
+        "https://design.amezquita.dk/r/theme.json",
+        "https://design.amezquita.dk/r/icon-button.json"
+      ],
+      "cssVars": {
+        "light": {},
+        "dark": {}
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "combobox",
       "type": "registry:component",
       "title": "Combobox",

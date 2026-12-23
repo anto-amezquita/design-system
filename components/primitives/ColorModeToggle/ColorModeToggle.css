@@ -1,0 +1,61 @@
+/*
+  Tokens consumed (on top of Button's and IconButton's):
+
+  --duration-interaction, --easing-default
+
+  No component tokens: size, hover and focus ring are IconButton's. The turns
+  are fixed angles, small enough to read as one icon becoming the other.
+*/
+
+/* Both icons share one grid cell, so they change places without moving. */
+.color-mode-toggle__icons {
+  display: inline-grid;
+}
+
+.color-mode-toggle__sun,
+.color-mode-toggle__moon {
+  grid-area: 1 / 1;
+}
+
+/* Only once someone reaches for the button (see `used` in the component). */
+.color-mode-toggle:hover :is(.color-mode-toggle__sun, .color-mode-toggle__moon),
+.color-mode-toggle:focus-visible :is(.color-mode-toggle__sun, .color-mode-toggle__moon),
+.color-mode-toggle--used :is(.color-mode-toggle__sun, .color-mode-toggle__moon) {
+  transition:
+    opacity var(--duration-interaction) var(--easing-default),
+    transform var(--duration-interaction) var(--easing-default);
+}
+
+/* Light shows the sun, dark the moon. The one that leaves turns and shrinks. */
+.color-mode-toggle[aria-pressed='false'] .color-mode-toggle__moon {
+  opacity: 0;
+  transform: rotate(-20deg) scale(0.7);
+}
+
+.color-mode-toggle[aria-pressed='true'] .color-mode-toggle__sun {
+  opacity: 0;
+  transform: rotate(20deg) scale(0.7);
+}
+
+/* Hover: the sun turns, the moon tilts. */
+.color-mode-toggle[aria-pressed='false']:hover .color-mode-toggle__sun {
+  transform: rotate(45deg);
+}
+
+.color-mode-toggle[aria-pressed='true']:hover .color-mode-toggle__moon {
+  transform: rotate(-15deg) scale(1.1);
+}
+
+/* Reduced motion: the icons still change, but nothing turns or fades. */
+@media (prefers-reduced-motion: reduce) {
+  .color-mode-toggle :is(.color-mode-toggle__sun, .color-mode-toggle__moon),
+  .color-mode-toggle:hover :is(.color-mode-toggle__sun, .color-mode-toggle__moon),
+  .color-mode-toggle:focus-visible :is(.color-mode-toggle__sun, .color-mode-toggle__moon) {
+    transition: none;
+  }
+
+  .color-mode-toggle[aria-pressed='false']:hover .color-mode-toggle__sun,
+  .color-mode-toggle[aria-pressed='true']:hover .color-mode-toggle__moon {
+    transform: none;
+  }
+}

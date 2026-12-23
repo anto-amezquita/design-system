@@ -1,7 +1,7 @@
 {
   "meta": {
-    "componentCount": 138,
-    "publicComponentCount": 97,
+    "componentCount": 139,
+    "publicComponentCount": 98,
     "subComponentCount": 40
   },
   "components": [
@@ -239,6 +239,24 @@
         "Default",
         "Open",
         "Inline",
+        "DarkMode"
+      ],
+      "tokenCount": 0,
+      "internal": false
+    },
+    {
+      "name": "ColorModeToggle",
+      "slug": "color-mode-toggle",
+      "tier": "primitives",
+      "purpose": "A light and dark switch for a page: a sun in light, a moon in dark",
+      "storybookPath": "Components/ColorModeToggle",
+      "storybookTitleId": "components-colormodetoggle",
+      "defaultStoryId": "components-colormodetoggle--default",
+      "tokenPrefix": "colormodetoggle",
+      "stories": [
+        "Default",
+        "States",
+        "Small",
         "DarkMode"
       ],
       "tokenCount": 0,

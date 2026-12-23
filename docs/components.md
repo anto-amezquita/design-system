@@ -2494,6 +2494,53 @@ Built on `@radix-ui/react-select`. Do not replace the Radix primitive.
 
 ---
 
+### ColorModeToggle
+
+| Field | Value |
+|---|---|
+| **Purpose** | A light and dark switch for a page: a sun in light, a moon in dark |
+| **Figma name** | `ColorModeToggle` |
+| **Code name** | `ColorModeToggle` |
+| **Storybook path** | `Components/ColorModeToggle` |
+
+**Props / variants**
+- `mode` (required): `light` or `dark`, what the page is in now
+- `onModeChange` (required): called with the other mode on every press
+- `label`: the accessible name, default "Dark mode". Translate it, but keep it the same in both modes
+- `size`: `md` (default) or `sm`, as on IconButton
+- `onClick` (runs first; `preventDefault()` cancels the switch); native attributes and `ref` pass through
+- It shows and reports the mode; `useColorMode()` applies and remembers it: `const { mode, setPreference } = useColorMode()`, then `<ColorModeToggle mode={mode} onModeChange={setPreference} />` — see decisions/0032
+
+**Required states**
+- [x] light (sun, `aria-pressed="false"`)
+- [x] dark (moon, `aria-pressed="true"`)
+- [x] hover (IconButton's, and the icon turns a little)
+- [x] focus-visible (Button's ring)
+
+**Tokens consumed**
+- Button's and IconButton's tokens, plus `--duration-interaction` and `--easing-default` for the icons
+
+**Accessibility**
+- Native `<button>` with `aria-pressed`; screen readers announce "Dark mode, toggle button, pressed / not pressed"
+- The name never changes with the mode; changing both would say the opposite of what is on
+- The state is a different icon, not only a colour
+- With reduced motion the icons still change, but nothing turns or fades
+- Keyboard: `Space` and `Enter` switch
+
+**Do**
+- Put `colorModeScript()` in `<head>`, so the page has the right mode before React runs. Until then the button shows the sun.
+- Pass the same `storageKey` to `colorModeScript` and `useColorMode` if the site has its own.
+- Use as many as the page needs (bar, menu, footer); they stay in step.
+
+**Don't**
+- Don't use it when visitors should be able to go back to their system's setting; that's a SegmentedControl with light, dark and system.
+- Don't use it for other settings; that's ToggleButton or Switch.
+
+**Chromatic stories**
+- `Default`, `States`, `Small`, `DarkMode`
+
+---
+
 ### ToggleButton
 
 | Field | Value |

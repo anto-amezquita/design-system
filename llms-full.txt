@@ -158,6 +158,15 @@ One section that shows and hides behind a button (the WAI-ARIA disclosure patter
 - Storybook: Components/Collapsible
 - Stories: Default, Open, Inline, DarkMode
 
+### ColorModeToggle
+
+A light and dark switch for a page: a sun in light, a moon in dark
+
+- Import: `import { ColorModeToggle } from '@amezquita/design-system/components/primitives/ColorModeToggle'`
+- Token prefix: `colormodetoggle-*` (0 tokens)
+- Storybook: Components/ColorModeToggle
+- Stories: Default, States, Small, DarkMode
+
 ### Combobox
 
 One value from a long list, found by typing: a country, a town, a person

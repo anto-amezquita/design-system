@@ -1,6 +1,6 @@
 {
   "meta": {
-    "filesScanned": 95,
+    "filesScanned": 96,
     "tokenCount": 284
   },
   "byToken": {
@@ -912,6 +912,7 @@
       "components/primitives/Checkbox/Checkbox.css",
       "components/primitives/Citation/Citation.css",
       "components/primitives/Collapsible/Collapsible.css",
+      "components/primitives/ColorModeToggle/ColorModeToggle.css",
       "components/primitives/FileUpload/FileUpload.css",
       "components/primitives/Input/Input.css",
       "components/primitives/Item/Item.css",
@@ -972,6 +973,7 @@
       "components/primitives/Checkbox/Checkbox.css",
       "components/primitives/Citation/Citation.css",
       "components/primitives/Collapsible/Collapsible.css",
+      "components/primitives/ColorModeToggle/ColorModeToggle.css",
       "components/primitives/FileUpload/FileUpload.css",
       "components/primitives/Input/Input.css",
       "components/primitives/Item/Item.css",
