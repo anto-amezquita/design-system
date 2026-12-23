@@ -49,6 +49,13 @@ describe('heading order', () => {
     }
   });
 
+  it('large: 48, 40, 32 and 24px on a phone, and 96, 64, 48 and 32px from a laptop up', () => {
+    const at = width => [1, 2, 3, 4].map(level => Math.round(sizeAt(`font-size-h${level}-large`, width)));
+    expect(at(375)).toEqual([48, 40, 32, 24]);
+    expect(at(1440)).toEqual([96, 64, 48, 32]);
+    expect(at(1920)).toEqual([96, 64, 48, 32]);
+  });
+
   it('large: every level is at least 6px apart from the next, so they read as different sizes', () => {
     for (const width of widths) {
       const sizes = [1, 2, 3, 4].map(level => sizeAt(`font-size-h${level}-large`, width));

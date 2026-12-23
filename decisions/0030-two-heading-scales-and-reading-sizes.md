@@ -2,7 +2,7 @@
 
 ## Status
 
-Proposed (2026-12-23), for AME-210. Builds on [`0008`](./0008-productive-expressive-typography-split.md) (fluid and static headings) and [`0013`](./0013-simplify-type-scale.md) (the simplified scale). It changes no size either of them set, and brings back one name 0013 removed; see Decision 4.
+Accepted (2026-12-23), for AME-210. Builds on [`0008`](./0008-productive-expressive-typography-split.md) (fluid and static headings) and [`0013`](./0013-simplify-type-scale.md) (the simplified scale). It changes no size either of them set, and brings back one name 0013 removed; see Decision 4.
 
 ## Context
 
@@ -29,6 +29,8 @@ Eight of the overrides also broke a rule of 0008. They used a width-only value l
    | 4 | 24px | 24 to 32px |
    | 5 | 20px | 20px |
 
+   The large sizes are picked for how they relate to each other. On a phone they are 8px apart. From a laptop up, each is 1.5 or 1.33 times the one below it, so every second level doubles: 32 to 64, 48 to 96. Compact doesn't have that on a phone, where levels 1 to 4 are 28, 26, 24 and 24px. I left it alone, because changing it would change every consumer.
+
 2. **The page chooses, not the brand.** An app can have a landing page, and a portfolio can have a tool. The default stays compact, because a consumer who does nothing should get the quiet one, the same reasoning as [`0016`](./0016-functional-button-default-expressive-opt-in.md) for Button's hover.
 
 3. **`Text` gets three sizes:** `large` (20/32px) for an article, `lead` (24/32px) for the lines under a title, and `statement` (32 to 48px, body weight) for a sentence set large. `List` and `Blockquote` take `size="large"`, since they sit in the middle of that text.
@@ -37,7 +39,7 @@ Eight of the overrides also broke a rule of 0008. They used a width-only value l
 
 5. **`font-size-display` is deprecated,** and goes in 2.0. No component uses it, and `font-size-h1-large` is now the top of the scale. Two largest sizes would only raise the question of which one to use.
 
-6. **0008's two zoom rules are now a test.** `scripts/type-scale.test.mjs` reads every fluid size and fails if it doesn't mix `rem` and `vw`, or if it grows more than 2.5 times. It also checks that no level is ever smaller than the one below it, from 200px to 2560px, in both scales.
+6. **0008's two zoom rules are now a test.** `scripts/type-scale.test.mjs` reads every fluid size and fails if it doesn't mix `rem` and `vw`, or if it grows more than 2.5 times. It also checks that no level is ever smaller than the one below it, from 200px to 2560px, in both scales, and that the large scale keeps the proportions above.
 
 ## Alternatives considered
 

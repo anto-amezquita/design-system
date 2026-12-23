@@ -638,7 +638,7 @@
     }
   },
   "font-size-h4-large": {
-    "$value": "clamp(1.5rem, 1rem + 1vw, 2rem)",
+    "$value": "clamp(1.5rem, 1rem + 1.15vw, 2rem)",
     "$type": "dimension",
     "$description": "H4 of the large heading scale: fluid from 24px to 32px. Pairs with line-height-heading. See decisions/0030."
   },
