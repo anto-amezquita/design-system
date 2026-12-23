@@ -6,9 +6,8 @@
  */
 
 import { createRef } from 'react'
-import { hydrateRoot } from 'react-dom/client'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, test, vi } from 'vitest'
-import { act, cleanup, render, screen } from '@testing-library/react'
+import { cleanup, render, screen } from '@testing-library/react'
 import { userEvent } from 'vitest/browser'
 import baseLight from '../../../styles/brands/base-light.css?raw'
 import { useColorMode } from '../../../hooks/useColorMode'
@@ -119,6 +118,20 @@ describe('ColorModeToggle motion', () => {
     expect(parseFloat(icon(toggle, 'sun').transitionDuration)).toBeGreaterThan(0)
   })
 
+  // A touch screen keeps :hover after a tap, which would leave the icon tilted.
+  test('the hover turn is only for devices with a real pointer', () => {
+    const sheet = new CSSStyleSheet()
+    sheet.replaceSync(css)
+    const turns = (rules: CSSRuleList) => Array.from(rules).filter(
+      rule => rule instanceof CSSStyleRule && rule.selectorText.includes(']:hover') && rule.style.transform !== '',
+    ).length
+    const pointer = Array.from(sheet.cssRules).find(
+      (rule): rule is CSSMediaRule => rule instanceof CSSMediaRule && rule.conditionText === '(hover: hover)',
+    )!
+    expect(turns(pointer.cssRules)).toBe(2)
+    expect(turns(sheet.cssRules)).toBe(0)
+  })
+
   // The test browser can't switch the setting on, so this applies the rules
   // inside the media query on their own.
   test('nothing turns or fades with reduced motion', async () => {
@@ -179,7 +192,7 @@ describe('ColorModeToggle with useColorMode', () => {
     expect(toggles.map(toggle => toggle.getAttribute('aria-pressed'))).toEqual(['true', 'true', 'true'])
   })
 
-  test('server HTML hydrates on a dark page without a mismatch, and the icon changes without turning', async () => {
+  test('server HTML hydrates on a dark page without a mismatch, and the icon changes without turning', () => {
     const errors = vi.spyOn(console, 'error').mockImplementation(noop)
     const host = document.createElement('div')
     // The server's HTML: useColorMode always reports light there.
@@ -189,11 +202,11 @@ describe('ColorModeToggle with useColorMode', () => {
     document.documentElement.dataset.mode = 'dark'
     const toggle = host.querySelector('button')!
     expect(toggle).toHaveAttribute('aria-pressed', 'false')
-    const root = await act(async () => hydrateRoot(host, <SiteToggle />))
+    render(<SiteToggle />, { container: host, hydrate: true })
     expect(toggle).toHaveAttribute('aria-pressed', 'true')
     expect([icon(toggle, 'moon').opacity, icon(toggle, 'moon').transitionDuration]).toEqual(['1', '0s'])
     expect(errors).not.toHaveBeenCalled()
-    act(() => root.unmount())
+    cleanup()
     host.remove()
     errors.mockRestore()
   })

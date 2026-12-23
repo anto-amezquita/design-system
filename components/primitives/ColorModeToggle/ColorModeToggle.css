@@ -37,13 +37,16 @@
   transform: rotate(20deg) scale(0.7);
 }
 
-/* Hover: the sun turns, the moon tilts. */
-.color-mode-toggle[aria-pressed='false']:hover .color-mode-toggle__sun {
-  transform: rotate(45deg);
-}
+/* Hover: the sun turns, the moon tilts. Only where there's a real pointer: on
+   a touch screen hover stays on after a tap, and would leave the icon tilted. */
+@media (hover: hover) {
+  .color-mode-toggle[aria-pressed='false']:hover .color-mode-toggle__sun {
+    transform: rotate(45deg);
+  }
 
-.color-mode-toggle[aria-pressed='true']:hover .color-mode-toggle__moon {
-  transform: rotate(-15deg) scale(1.1);
+  .color-mode-toggle[aria-pressed='true']:hover .color-mode-toggle__moon {
+    transform: rotate(-15deg) scale(1.1);
+  }
 }
 
 /* Reduced motion: the icons still change, but nothing turns or fades. */
