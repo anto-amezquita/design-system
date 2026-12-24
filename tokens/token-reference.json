@@ -3300,7 +3300,9 @@
       },
       "axisAware": true,
       "usedBy": [
+        "SideNav",
         "Table",
+        "TopNav",
         "Button",
         "Citation",
         "CodeBlock",
@@ -4666,7 +4668,6 @@
         "Table",
         "TableOfContents",
         "Tabs",
-        "TopNav",
         "Avatar",
         "Badge",
         "Button",
@@ -5088,7 +5089,6 @@
       "usedBy": [
         "Alert",
         "CommandPalette",
-        "Drawer",
         "Toast",
         "Accordion",
         "FormLayout",
@@ -5127,6 +5127,9 @@
       },
       "axisAware": false,
       "usedBy": [
+        "Dialog",
+        "Drawer",
+        "SideNav",
         "FileUpload",
         "Icon",
         "Image",
@@ -6461,6 +6464,7 @@
       "axisAware": false,
       "usedBy": [
         "Dialog",
+        "Drawer",
         "Blockquote",
         "Heading"
       ],
@@ -7432,7 +7436,6 @@
         "SideNav",
         "Table",
         "Tabs",
-        "TopNav",
         "Combobox",
         "Input",
         "InputGroup",
@@ -7558,7 +7561,9 @@
       "usedBy": [
         "Tooltip",
         "Chart",
+        "SideNav",
         "Tabs",
+        "TopNav",
         "Item",
         "SegmentedControl"
       ],
@@ -9748,7 +9753,7 @@
       "cssVar": "--drawer-close-align-offset",
       "type": "dimension",
       "category": "component",
-      "description": "Nudges a Drawer's close button up to line up with the title.",
+      "description": "Deprecated, removed in 2.0: unused. Drawer works out where its close button sits from size-touch-target and line-height-h4.",
       "rawValue": "2px",
       "resolved": {
         "base-light": "2px",
@@ -9763,9 +9768,7 @@
         "portfolio-dark": "2px"
       },
       "axisAware": false,
-      "usedBy": [
-        "Drawer"
-      ],
+      "usedBy": [],
       "brandSettable": false
     },
     {

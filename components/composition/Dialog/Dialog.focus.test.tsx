@@ -13,12 +13,36 @@ import { afterEach, describe, expect, test } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
 import { userEvent } from 'vitest/browser'
 
+import '../../../styles/brands/base-light.css'
 import { Dialog } from './Dialog'
 import { Drawer } from '../Drawer'
 
 afterEach(cleanup)
 
 const sheets = { Dialog, Drawer } as const
+
+describe.each(Object.keys(sheets) as (keyof typeof sheets)[])('%s focus on open', name => {
+  const Sheet = sheets[name]
+
+  test('from the keyboard: the panel, with no ring; then Tab reaches the close button', async () => {
+    const { getByRole, findByRole } = render(
+      <Sheet trigger={<button type="button">Trigger</button>} title="Sheet"><input aria-label="Name" /></Sheet>,
+    )
+    getByRole('button', { name: 'Trigger' }).focus()
+    await userEvent.keyboard('{Enter}')
+    const panel = await findByRole('dialog', { name: 'Sheet' })
+    await expect.poll(() => document.activeElement).toBe(panel)
+    expect(getComputedStyle(panel).outlineStyle).toBe('none')
+    await userEvent.tab()
+    expect(document.activeElement).toBe(panel.querySelector(`.${name.toLowerCase()}__close`))
+    expect(getComputedStyle(document.activeElement!).outlineStyle).toBe('solid')
+  })
+
+  test('a field with autoFocus keeps the focus', async () => {
+    const { findByRole } = render(<Sheet defaultOpen title="Sheet"><input aria-label="Name" autoFocus /></Sheet>)
+    expect(await findByRole('textbox', { name: 'Name' })).toBe(document.activeElement)
+  })
+})
 
 describe.each(Object.keys(sheets) as (keyof typeof sheets)[])('%s focus on close', name => {
   const Sheet = sheets[name]

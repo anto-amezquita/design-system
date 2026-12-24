@@ -7,7 +7,7 @@ import { Checkbox } from '@/components/primitives/Checkbox'
 import { ColorModeToggle } from '@/components/primitives/ColorModeToggle'
 import { Heading } from '@/components/primitives/Heading'
 import { IconButton } from '@/components/primitives/IconButton'
-import { EnvelopeSimpleIcon, ListIcon } from '@phosphor-icons/react'
+import { EnvelopeSimpleIcon, GithubLogoIcon, LinkedinLogoIcon, ListIcon } from '@phosphor-icons/react'
 import { ThemeScope } from '../ThemeScope'
 
 const meta: Meta<typeof Drawer> = {
@@ -184,9 +184,12 @@ export const Menu: Story = {
       footer={
         <section aria-labelledby="menu-contact">
           <Heading level={5} as="h3" id="menu-contact">Say hello</Heading>
-          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+          {/* The icons, not their touch areas, start and end on the text edge. */}
+          <div style={{ display: 'flex', marginInline: 'calc((var(--size-touch-target) - var(--size-icon-md)) / -2)' }}>
             <IconButton label="Email" icon={<EnvelopeSimpleIcon />} />
-            <ColorModeToggle mode="light" onModeChange={() => {}} />
+            <IconButton label="LinkedIn" icon={<LinkedinLogoIcon />} />
+            <IconButton label="GitHub" icon={<GithubLogoIcon />} />
+            <ColorModeToggle style={{ marginInlineStart: 'auto' }} mode="light" onModeChange={() => {}} />
           </div>
         </section>
       }

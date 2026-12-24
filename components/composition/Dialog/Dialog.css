@@ -144,6 +144,11 @@
   gap: var(--space-inline-gap);
 }
 
+/* The panel takes the focus when it opens; the ring is for its controls. */
+.dialog__content:focus-visible {
+  outline: none;
+}
+
 /* Title */
 
 .dialog__title {
@@ -191,7 +196,14 @@
   transition: color var(--duration-interaction) var(--easing-default);
   outline: none;
   padding: 0;
-  margin-top: -2px;
+  /* The cross is level with the title and ends on the text edge, as Drawer's. */
+  margin-block-start: calc((var(--dialog-close-size) - var(--line-height-h4)) / -2);
+  margin-inline-end: calc((var(--dialog-close-size) - var(--size-icon-lg)) / -2);
+}
+
+.dialog__close svg {
+  inline-size: var(--size-icon-lg);
+  block-size: var(--size-icon-lg);
 }
 
 /* Expand touch target to 44×44px without affecting the visual size */

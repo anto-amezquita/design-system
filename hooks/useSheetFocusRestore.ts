@@ -6,7 +6,8 @@ import { useCallback, useRef } from 'react'
 declare const process: { env: { NODE_ENV?: string } }
 
 /**
- * Shared focus-restore logic for sheet-like overlays (Dialog, Drawer).
+ * Shared focus logic for sheet-like overlays (Dialog, Drawer): the panel takes
+ * the focus on open, and whatever opened it gets it back on close.
  *
  * Two gaps in Radix Dialog's own restore, both closed here:
  *
@@ -33,11 +34,17 @@ export function useSheetFocusRestore(
   const returnTo = useRef<HTMLElement | null>(null)
 
   // Runs as the content mounts, before Radix moves focus into it, so the
-  // active element is still whatever opened the sheet. Doesn't prevent
-  // Radix's own open focus.
-  const onOpenAutoFocus = useCallback(() => {
+  // active element is still whatever opened the sheet.
+  //
+  // Focus then goes to the panel, which reads out its title, and not to the
+  // first control as Radix does: that is always the close button, which then
+  // opened with a focus ring. The first Tab still reaches it (decisions/0033,
+  // amendment). With an autoFocus field inside, Radix never calls this.
+  const onOpenAutoFocus = useCallback((e: Event) => {
     const active = document.activeElement
     returnTo.current = active instanceof HTMLElement && active !== document.body ? active : null
+    e.preventDefault()
+    ;(e.currentTarget as HTMLElement).focus({ preventScroll: true })
   }, [])
 
   const onCloseAutoFocus = useCallback((e: Event) => {

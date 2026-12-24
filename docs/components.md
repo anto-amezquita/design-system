@@ -317,7 +317,7 @@ Sub-components render `<div>` except `CardTitle` (polymorphic heading) and `Card
 
 **Required states**
 - [x] open (enter animation)
-- [x] close dismiss button focused
+- [x] close dismiss button focused (with Tab; opening focuses the panel, or a field with `autoFocus`)
 - [x] with form content
 - [x] without description
 
@@ -2678,7 +2678,7 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 **Accessibility**
 - `title` names the dialog, also when a menu hides it from sight
 - The page behind is dimmed with `--color-backdrop`, and can't be reached while the drawer is modal
-- Focus moves in on open, stays in while it's modal, and goes back to what opened it on close; Escape and a click outside close it
+- Focus moves to the panel on open (or to a field with `autoFocus`), stays in while it's modal, and goes back to what opened it on close; the first Tab reaches the close button; Escape and a click outside close it
 
 **Do**
 - Put the links of a menu in a `<nav aria-label>`.
@@ -3737,7 +3737,7 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 **Accessibility**
 - Semantic elements: `<nav>` landmarks (inline and in the drawer), links, native `<button aria-expanded aria-controls>` for groups
 - The trigger has `aria-expanded` and `aria-controls` pointing at the drawer's `<nav>`
-- Opening the drawer moves focus to its first link; Escape or the close button closes it and returns focus to the trigger (`SideNav.drawer.test.tsx`)
+- Opening the drawer moves focus to its panel, and the first Tab to the close button; Escape or the close button closes it and returns focus to the trigger (`SideNav.drawer.test.tsx`)
 - Choosing a link in the drawer closes it
 - Every link and toggle is at least 44px tall; in the collapsed rail each label stays in the DOM as the accessible name
 

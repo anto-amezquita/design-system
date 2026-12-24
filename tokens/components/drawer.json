@@ -51,6 +51,6 @@
   "drawer-close-align-offset": {
     "$value": "2px",
     "$type": "dimension",
-    "$description": "Nudges a Drawer's close button up to line up with the title."
+    "$description": "Deprecated, removed in 2.0: unused. Drawer works out where its close button sits from size-touch-target and line-height-h4."
   }
 }
