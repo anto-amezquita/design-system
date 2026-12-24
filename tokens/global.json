@@ -8,6 +8,11 @@
       "$value": "#FFFFFF",
       "$type": "color"
     },
+    "black-alpha-50": {
+      "$value": "#00000080",
+      "$type": "color",
+      "$description": "Black at 50%."
+    },
     "warm-50": {
       "$value": "#FAFAF9",
       "$type": "color"

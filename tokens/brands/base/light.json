@@ -207,6 +207,14 @@
       "amezquita.brand": "settable"
     }
   },
+  "color-backdrop": {
+    "$value": "{color.black-alpha-50}",
+    "$type": "color",
+    "$description": "What dims the page behind a Dialog, AlertDialog, CommandPalette or Drawer. See-through: the strength is in the colour's own alpha, and it stays dark in both modes.",
+    "$extensions": {
+      "amezquita.brand": "settable"
+    }
+  },
   "color-curtain": {
     "$value": "{color-neutral-300}",
     "$type": "color",
@@ -909,7 +917,7 @@
   "opacity-overlay": {
     "$value": "{opacity.medium}",
     "$type": "number",
-    "$description": "Deprecated, removed in 2.0: unused; Dialog's backdrop takes its colour from color-surface-tertiary."
+    "$description": "Deprecated, removed in 2.0: unused. For what dims the page behind an overlay, use color-backdrop, which has its strength in the colour (decisions/0034)."
   },
   "opacity-disabled": {
     "$value": "{opacity.low}",

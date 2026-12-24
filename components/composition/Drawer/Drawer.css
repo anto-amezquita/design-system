@@ -14,7 +14,7 @@
 
   Passthrough tokens collapsed 2026-09 (decisions/0005) — referenced directly:
   --color-border-default, --border-width-default, --color-surface-primary, --color-surface-secondary
-  --shadow-dialog, --space-container-padding-lg, --space-component-gap, --color-surface-tertiary
+  --shadow-dialog, --space-container-padding-lg, --space-component-gap, --color-backdrop
 */
 
 /* Overlay */
@@ -22,7 +22,7 @@
 .drawer__overlay {
   position: fixed;
   inset: 0;
-  background: var(--color-surface-tertiary);
+  background: var(--color-backdrop);
   /* One shared layer above the page (decisions/0027). */
   z-index: var(--z-overlay);
   animation: drawer-overlay-in var(--duration-transition) var(--easing-out);

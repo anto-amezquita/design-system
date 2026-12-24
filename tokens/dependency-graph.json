@@ -1,7 +1,7 @@
 {
   "meta": {
     "filesScanned": 96,
-    "tokenCount": 285
+    "tokenCount": 286
   },
   "byToken": {
     "accordion-content-padding-bottom": [
@@ -381,6 +381,10 @@
       "components/primitives/Collapsible/Collapsible.css",
       "components/primitives/Link/Link.css"
     ],
+    "color-backdrop": [
+      "components/composition/Dialog/Dialog.css",
+      "components/composition/Drawer/Drawer.css"
+    ],
     "color-border-default": [
       "components/composition/Card/Card.css",
       "components/composition/CommandPalette/CommandPalette.css",
@@ -691,8 +695,6 @@
       "components/primitives/ToggleButton/ToggleButton.css"
     ],
     "color-surface-tertiary": [
-      "components/composition/Dialog/Dialog.css",
-      "components/composition/Drawer/Drawer.css",
       "components/patterns/Table/Table.css",
       "components/primitives/Button/Button.css",
       "components/primitives/Citation/Citation.css",

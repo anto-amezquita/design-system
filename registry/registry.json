@@ -8,7 +8,7 @@
       "name": "theme",
       "type": "registry:theme",
       "title": "Design tokens",
-      "description": "157 resolved semantic tokens (color, spacing, typography, motion, and more) every component in this registry depends on for theming.",
+      "description": "158 resolved semantic tokens (color, spacing, typography, motion, and more) every component in this registry depends on for theming.",
       "cssVars": {
         "light": {
           "color-neutral-50": "#FAFAFA",
@@ -37,6 +37,7 @@
           "color-border-default": "#E5E5E5",
           "color-border-strong": "#737373",
           "color-border-focus": "#0A0A0A",
+          "color-backdrop": "#00000080",
           "color-curtain": "#D4D4D4",
           "color-feedback-error": "#c0392b",
           "color-feedback-error-background": "#FEF2F2",
@@ -196,6 +197,7 @@
           "color-border-default": "#404040",
           "color-border-strong": "#737373",
           "color-border-focus": "#FAFAFA",
+          "color-backdrop": "#00000080",
           "color-curtain": "#525252",
           "color-feedback-error": "#f87171",
           "color-feedback-error-background": "#262626",
