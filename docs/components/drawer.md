@@ -22,8 +22,8 @@
 | `onPointerDownOutside?` | `(e: Event) => void` | Call e.preventDefault() to prevent the drawer from closing on outside click. |
 | `onEscapeKeyDown?` | `(e: KeyboardEvent) => void` | Call e.preventDefault() to prevent the drawer from closing on Escape key. |
 | `variant?` | `'panel' \| 'menu'` | `'panel'` (default) has a visible title and the width `size` gives it. `'menu'` is for a site's menu: it fills a phone and is a 384px panel from tablet up, hides the title from sight (screen readers still get it), sets the content half way down, and leaves the footer's layout to you. See decisions/0033. |
-| `side?` | `'right' \| 'left' \| 'bottom' \| 'right' \| 'left'` |  |
-| `size?` | `'sm' \| 'md' \| 'lg' \| 'full'` | A menu has its own width. |
+| `side?` | `'right' \| 'left' \| 'bottom'` | The edge it comes from. A menu takes `'right'` or `'left'`, and its close button sits on that side. |
+| `size?` | `'sm' \| 'md' \| 'lg' \| 'full'` | The width (or height, from the bottom) of a panel. A menu has its own and doesn't take this. |
 
 ## Tokens
 

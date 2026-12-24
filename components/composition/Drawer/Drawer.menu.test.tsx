@@ -73,6 +73,22 @@ describe('Drawer menu', () => {
     expect(part('close').getBoundingClientRect().width).toBeGreaterThanOrEqual(44)
   })
 
+  test('from the left, the close button is at the left', async () => {
+    await page.viewport(768, 1024)
+    render(<Drawer open variant="menu" side="left" title="Menu"><p>Links</p></Drawer>)
+    const dialog = await settled()
+    expect(dialog.getBoundingClientRect().left).toBe(0)
+    expect(part('close').querySelector('svg')!.getBoundingClientRect().left).toBe(24)
+  })
+
+  test('the close button answers the pointer', async () => {
+    render(<Drawer open variant="menu" title="Menu"><p>Links</p></Drawer>)
+    await settled()
+    const before = getComputedStyle(part('close')).backgroundColor
+    await userEvent.hover(part('close'))
+    expect(getComputedStyle(part('close')).backgroundColor).not.toBe(before)
+  })
+
   test('focus goes in, stays in, and comes back to the menu button on Escape', async () => {
     render(<SiteMenu />)
     const opener = screen.getByRole('button', { name: 'Open menu' })

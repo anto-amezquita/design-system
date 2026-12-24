@@ -13,7 +13,7 @@
   --size-touch-target, --size-icon-md
 
   Passthrough tokens collapsed 2026-09 (decisions/0005) — referenced directly:
-  --color-border-default, --border-width-default, --color-surface-primary
+  --color-border-default, --border-width-default, --color-surface-primary, --color-surface-secondary
   --shadow-dialog, --space-container-padding-lg, --space-component-gap, --color-surface-tertiary
 */
 
@@ -239,6 +239,21 @@
   margin-block-start: 0;
   margin-inline-end: calc((var(--size-touch-target) - var(--size-icon-md)) / -2);
   color: var(--color-text-primary);
+}
+
+/* As an IconButton: it is already in the darkest text colour, so the pointer
+   gets a background instead. */
+.drawer__content--menu .drawer__close:hover {
+  background: var(--color-surface-secondary);
+}
+
+/* A menu from the left has its menu button at the left too. */
+.drawer__content--menu.drawer__content--left .drawer__header {
+  justify-content: flex-start;
+}
+
+.drawer__content--menu.drawer__content--left .drawer__close {
+  margin-inline: calc((var(--size-touch-target) - var(--size-icon-md)) / -2) 0;
 }
 
 .drawer__content--menu .drawer__close svg {

@@ -647,6 +647,7 @@
     ],
     "color-surface-secondary": [
       "components/composition/Card/Card.css",
+      "components/composition/Drawer/Drawer.css",
       "components/composition/Menu/Menu.css",
       "components/composition/NavigationMenu/NavigationMenu.css",
       "components/patterns/Accordion/Accordion.css",

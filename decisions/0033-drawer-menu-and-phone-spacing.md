@@ -14,7 +14,7 @@ That last one isn't only about the menu. On a 375px phone it leaves 279px for th
 
 1. **`variant="menu"`, one word for the whole look.** It fills a phone and is 384px wide from 768px up. The title is hidden from sight but still names the dialog. The content sits half way down, and scrolls from the top if it doesn't fit. The footer has no line, and the page lays it out.
 
-2. **The close button sits where the menu button was.** The menu's header is as tall as TopNav's bar, and the icon ends on the text edge.
+2. **The close button sits where the menu button was.** The menu's header is as tall as TopNav's bar, and the icon ends on the text edge. A menu from the left has it at the left.
 
 3. **Every drawer gets 16px of side space on phones, not only a menu.** From tablet up a panel keeps its 48px, and a menu has 24px, since it's narrower. `TopNav` and `SideNav` get this without a change.
 

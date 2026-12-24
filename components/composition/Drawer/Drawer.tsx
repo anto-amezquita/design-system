@@ -34,7 +34,9 @@ type DrawerPanelProps = {
    * decisions/0033.
    */
   variant?: 'panel'
+  /** The edge it comes from. A menu takes `'right'` or `'left'`, and its close button sits on that side. */
   side?: DrawerSide
+  /** The width (or height, from the bottom) of a panel. A menu has its own and doesn't take this. */
   size?: DrawerSize
 }
 
