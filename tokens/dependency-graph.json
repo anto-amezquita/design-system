@@ -1,7 +1,7 @@
 {
   "meta": {
     "filesScanned": 96,
-    "tokenCount": 286
+    "tokenCount": 285
   },
   "byToken": {
     "accordion-content-padding-bottom": [
@@ -857,9 +857,6 @@
     "dialog-max-width-xl": [
       "components/composition/Dialog/Dialog.css"
     ],
-    "drawer-close-align-offset": [
-      "components/composition/Drawer/Drawer.css"
-    ],
     "drawer-close-size": [
       "components/composition/Drawer/Drawer.css"
     ],
@@ -1528,6 +1525,7 @@
     ],
     "line-height-h4": [
       "components/composition/Dialog/Dialog.css",
+      "components/composition/Drawer/Drawer.css",
       "components/primitives/Blockquote/Blockquote.css",
       "components/primitives/Heading/Heading.css"
     ],

@@ -142,6 +142,17 @@ describe('Drawer close button', () => {
     const cross = part('close').querySelector('svg')!.getBoundingClientRect()
     expect([cross.width, cross.right]).toEqual([24, 390 - 16])
   })
+
+  test('the cross stays level with the title when a brand changes its line height', async () => {
+    const centre = (el: Element) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 }
+    render(<Drawer open title="Settings"><p>Body</p></Drawer>)
+    const dialog = await settled()
+    const cross = part('close').querySelector('svg')!
+    expect(centre(cross)).toBeCloseTo(centre(part('title')), 0)
+    dialog.style.setProperty('--line-height-h4', '40px')
+    expect(part('title').getBoundingClientRect().height).toBe(40)
+    expect(centre(cross)).toBeCloseTo(centre(part('title')), 0)
+  })
 })
 
 describe('Drawer side space', () => {

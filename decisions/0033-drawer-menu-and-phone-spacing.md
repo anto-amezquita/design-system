@@ -48,7 +48,7 @@ That last one isn't only about the menu. On a 375px phone it leaves 279px for th
 
 Seen in Chromatic, before any of this was released:
 
-- **The cross is 24px in every `Drawer` and `Dialog`,** level with the title, and ends on the text edge. It was 16px, and 20px in a menu, small for the one way out that everybody can see. The other icons in a drawer follow it: a menu's footer icons and `SideNav`'s, which were 20px and 16px.
+- **The cross is 24px in every `Drawer` and `Dialog`,** level with the title, and ends on the text edge. It was 16px, and 20px in a menu, small for the one way out that everybody can see. The other icons in a drawer follow it: a menu's footer icons, and `SideNav`'s item icons and group arrows, which were 20px and 16px.
 - **Opening moves focus to the panel, not to the close button.** The button is always the first control, so every drawer and dialog opened from the keyboard started with a ring around the cross. `SideNav` moved focus to its first link instead, with the same ring there; it now does what the others do. Focus on the panel still reads out the title, stays inside, and the first Tab goes to the button, now with its ring. A field with `autoFocus` keeps the focus.
 - **Links in TopNav's and SideNav's drawers line up with the title.** They were 16px further in. Their hover and current-page background now reaches out past the text instead.
 - **The current page has a darker background,** `color-surface-tertiary`, in `SideNav` and in TopNav's drawer. It had the same colour as hover, so two rows could look current at once.

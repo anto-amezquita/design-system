@@ -29,7 +29,7 @@
 
 | Token | Type | Value |
 |---|---|---|
-| `--drawer-close-align-offset` | dimension | `6px` |
+| `--drawer-close-align-offset` | dimension | `2px` |
 | `--drawer-close-size` | dimension | `28px` |
 | `--drawer-max-height-full` | dimension | `100vh` |
 | `--drawer-max-height-lg` | dimension | `75vh` |

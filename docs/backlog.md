@@ -49,7 +49,15 @@ Opened 2026-10-05. Breaking removals, held for the next major, together with wha
 
 **3. `font-size-display`.** Deprecated with `decisions/0030`: `font-size-h1-large` is the top of the scale now. No component uses it. Three places outside this repo do: the docs site's type page shows it, and the portfolio's `experiment/baseline/baseline.css` sets two headings with it (and `app/page.css` names it in its header comment).
 
+**4. `drawer-close-align-offset`.** Deprecated with `decisions/0033`'s amendment: Drawer works the offset out from `size-touch-target` and `line-height-h4`, so its cross stays level with the title in every brand.
+
 Status: waiting for the next major.
+
+## Focus after closing a sheet with an `autoFocus` field and no trigger (backlog)
+
+Opened 2026-12-24, found in the review of `decisions/0033`'s amendment; older than it. When a controlled `Dialog` or `Drawer` has no `trigger` and a field inside has `autoFocus`, Radix never calls `onOpenAutoFocus`, so `useSheetFocusRestore` doesn't remember what opened the sheet and focus falls to the page on close.
+
+Status: not started.
 
 ## Baseline grid: sizes `decisions/0012`'s table doesn't cover (backlog)
 

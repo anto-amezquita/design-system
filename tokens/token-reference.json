@@ -6464,6 +6464,7 @@
       "axisAware": false,
       "usedBy": [
         "Dialog",
+        "Drawer",
         "Blockquote",
         "Heading"
       ],
@@ -9752,24 +9753,22 @@
       "cssVar": "--drawer-close-align-offset",
       "type": "dimension",
       "category": "component",
-      "description": "Nudges a Drawer's close button up so its cross is level with the title: half of 44px (the button) minus 32px (the title's line).",
-      "rawValue": "6px",
+      "description": "Deprecated, removed in 2.0: unused. Drawer works out where its close button sits from size-touch-target and line-height-h4.",
+      "rawValue": "2px",
       "resolved": {
-        "base-light": "6px",
-        "base-dark": "6px",
-        "demo-cool-light": "6px",
-        "demo-cool-dark": "6px",
-        "demo-soft-light": "6px",
-        "demo-soft-dark": "6px",
-        "demo-warm-light": "6px",
-        "demo-warm-dark": "6px",
-        "portfolio-light": "6px",
-        "portfolio-dark": "6px"
+        "base-light": "2px",
+        "base-dark": "2px",
+        "demo-cool-light": "2px",
+        "demo-cool-dark": "2px",
+        "demo-soft-light": "2px",
+        "demo-soft-dark": "2px",
+        "demo-warm-light": "2px",
+        "demo-warm-dark": "2px",
+        "portfolio-light": "2px",
+        "portfolio-dark": "2px"
       },
       "axisAware": false,
-      "usedBy": [
-        "Drawer"
-      ],
+      "usedBy": [],
       "brandSettable": false
     },
     {

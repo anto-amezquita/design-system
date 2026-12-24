@@ -4,11 +4,10 @@
   --drawer-close-size
   --drawer-max-width-sm, --drawer-max-width-md, --drawer-max-width-lg, --drawer-max-width-menu
   --drawer-max-height-sm, --drawer-max-height-md, --drawer-max-height-lg, --drawer-max-height-full
-  --drawer-close-align-offset
   --font-family-base, --color-text-secondary
   --border-radius-interactive, --duration-transition, --duration-interaction
   --easing-default, --easing-out, --color-border-focus
-  --font-size-body, --line-height-body
+  --font-size-body, --line-height-body, --line-height-h4
   --space-inline-gap, --space-element-gap
   --size-touch-target, --size-icon-lg
 
@@ -191,7 +190,8 @@
   transition: color var(--duration-interaction) var(--easing-default);
   outline: none;
   padding: 0;
-  margin-top: calc(-1 * var(--drawer-close-align-offset));
+  /* Level with the title, also when a brand sets its line height. */
+  margin-block-start: calc((var(--size-touch-target) - var(--line-height-h4)) / -2);
   /* The icon, not its touch area, ends on the text edge. */
   margin-inline-end: calc((var(--size-touch-target) - var(--size-icon-lg)) / -2);
 }
