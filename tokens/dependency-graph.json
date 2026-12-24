@@ -1,7 +1,7 @@
 {
   "meta": {
     "filesScanned": 96,
-    "tokenCount": 284
+    "tokenCount": 285
   },
   "byToken": {
     "accordion-content-padding-bottom": [
@@ -647,6 +647,7 @@
     ],
     "color-surface-secondary": [
       "components/composition/Card/Card.css",
+      "components/composition/Drawer/Drawer.css",
       "components/composition/Menu/Menu.css",
       "components/composition/NavigationMenu/NavigationMenu.css",
       "components/patterns/Accordion/Accordion.css",
@@ -874,6 +875,9 @@
       "components/composition/Drawer/Drawer.css"
     ],
     "drawer-max-width-md": [
+      "components/composition/Drawer/Drawer.css"
+    ],
+    "drawer-max-width-menu": [
       "components/composition/Drawer/Drawer.css"
     ],
     "drawer-max-width-sm": [
@@ -1698,6 +1702,7 @@
     "size-icon-md": [
       "components/composition/Alert/Alert.css",
       "components/composition/CommandPalette/CommandPalette.css",
+      "components/composition/Drawer/Drawer.css",
       "components/composition/Toast/Toast.css",
       "components/patterns/Accordion/Accordion.css",
       "components/patterns/FormLayout/FormLayout.css",
@@ -1871,6 +1876,7 @@
       "components/composition/CommandPalette/CommandPalette.css",
       "components/composition/ContextMenu/ContextMenu.css",
       "components/composition/Dialog/Dialog.css",
+      "components/composition/Drawer/Drawer.css",
       "components/composition/Lightbox/Lightbox.css",
       "components/composition/Popover/Popover.css",
       "components/patterns/Carousel/Carousel.css",

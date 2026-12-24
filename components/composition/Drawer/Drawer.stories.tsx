@@ -4,6 +4,10 @@ import { useState } from 'react'
 import { Drawer } from './Drawer'
 import { Button } from '@/components/primitives/Button'
 import { Checkbox } from '@/components/primitives/Checkbox'
+import { ColorModeToggle } from '@/components/primitives/ColorModeToggle'
+import { Heading } from '@/components/primitives/Heading'
+import { IconButton } from '@/components/primitives/IconButton'
+import { EnvelopeSimpleIcon, ListIcon } from '@phosphor-icons/react'
 import { ThemeScope } from '../ThemeScope'
 
 const meta: Meta<typeof Drawer> = {
@@ -156,6 +160,50 @@ export const Sizes: Story = {
       </div>
     )
   },
+}
+
+// A site's menu: links half way down, contact and the theme switch at the foot.
+// Open from the start, like `Open` below, at phone and tablet width.
+export const Menu: Story = {
+  name: 'Menu',
+  tags: ['!autodocs'],
+  parameters: {
+    chromatic: { viewports: [375, 768] },
+    a11y: { config: { rules: [{ id: 'color-contrast', selector: '[role="dialog"], [role="dialog"] *' }] } },
+  },
+  play: async () => {
+    const menu = await within(document.body).findByRole('dialog', { name: 'Menu' })
+    await waitFor(() => expect(menu).toBeVisible())
+  },
+  render: () => (
+    <Drawer
+      defaultOpen
+      variant="menu"
+      title="Menu"
+      trigger={<IconButton label="Menu" icon={<ListIcon />} />}
+      footer={
+        <section aria-labelledby="menu-contact">
+          <Heading level={5} as="h3" id="menu-contact">Say hello</Heading>
+          <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+            <IconButton label="Email" icon={<EnvelopeSimpleIcon />} />
+            <ColorModeToggle mode="light" onModeChange={() => {}} />
+          </div>
+        </section>
+      }
+    >
+      <nav aria-label="Main">
+        <ul style={{ display: 'grid', gap: 'var(--space-element-gap)', margin: 0, padding: 0, listStyle: 'none' }}>
+          {['Work', 'About', 'Resources'].map(label => (
+            <li key={label}>
+              <a href="#menu" style={{ color: 'var(--color-text-primary)', fontFamily: 'var(--font-family-base)', fontSize: 'var(--font-size-xl)', fontWeight: 'var(--font-weight-title)', textDecoration: 'none' }}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </Drawer>
+  ),
 }
 
 export const DarkMode: Story = {

@@ -469,8 +469,17 @@ function mergeEntries(blockEntryLists) {
   // that the prop is optional overall, which `optional` above already keeps.
   return [...map.values()].map(e => {
     const types = e.types.filter(t => t !== 'never')
-    return { ...e, type: (types.length ? types : e.types).join(' | ') }
+    return { ...e, type: joinUnion(types.length ? types : e.types) }
   })
+}
+
+// Two branches can allow overlapping literals ('right' | 'left' | 'bottom' and
+// 'right' | 'left'); each is listed once. Anything but plain string literals
+// is joined as it is.
+const LITERAL_UNION = /^'[^']*'(?: \| '[^']*')*$/
+function joinUnion(types) {
+  const joined = types.join(' | ')
+  return LITERAL_UNION.test(joined) ? [...new Set(joined.split(' | '))].join(' | ') : joined
 }
 
 function buildPropsSection(source, filePath, propsTypeName) {

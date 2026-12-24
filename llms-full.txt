@@ -42,10 +42,10 @@ The package ships no font files. Load the fonts a brand names from Google Fonts;
 
 ## Tokens
 
-410 tokens total, resolved across base/portfolio × light/dark. Full values: https://design.amezquita.dk/tokens.json
+411 tokens total, resolved across base/portfolio × light/dark. Full values: https://design.amezquita.dk/tokens.json
 
 - primitive: 126
-- component: 123
+- component: 124
 - color: 52
 - typography: 50
 - spacing: 19
@@ -633,9 +633,9 @@ Overlay for tasks or information requiring focused attention
 Side-anchored slide-in panel for supplemental content or secondary navigation
 
 - Import: `import { Drawer } from '@amezquita/design-system/components/composition/Drawer'`
-- Token prefix: `drawer-*` (9 tokens)
+- Token prefix: `drawer-*` (10 tokens)
 - Storybook: Components/Drawer
-- Stories: Default, FilterPanel, AllSides, Sizes, DarkMode, Open
+- Stories: Default, FilterPanel, AllSides, Sizes, Menu, DarkMode, Open
 
 ### HoverCard
 

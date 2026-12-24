@@ -18,11 +18,12 @@
 | `description?` | `string` |  |
 | `children` | `React.ReactNode` |  |
 | `footer?` | `React.ReactNode` |  |
-| `side?` | `'right' \| 'left' \| 'bottom'` |  |
-| `size?` | `'sm' \| 'md' \| 'lg' \| 'full'` |  |
 | `modal?` | `boolean` |  |
 | `onPointerDownOutside?` | `(e: Event) => void` | Call e.preventDefault() to prevent the drawer from closing on outside click. |
 | `onEscapeKeyDown?` | `(e: KeyboardEvent) => void` | Call e.preventDefault() to prevent the drawer from closing on Escape key. |
+| `variant?` | `'panel' \| 'menu'` | `'panel'` (default) has a visible title and the width `size` gives it. `'menu'` is for a site's menu: it fills a phone and is a 384px panel from tablet up, hides the title from sight (screen readers still get it), sets the content half way down, and leaves the footer's layout to you. See decisions/0033. |
+| `side?` | `'right' \| 'left' \| 'bottom'` | The edge it comes from. A menu takes `'right'` or `'left'`, and its close button sits on that side. |
+| `size?` | `'sm' \| 'md' \| 'lg' \| 'full'` | The width (or height, from the bottom) of a panel. A menu has its own and doesn't take this. |
 
 ## Tokens
 
@@ -36,6 +37,7 @@
 | `--drawer-max-height-sm` | dimension | `40vh` |
 | `--drawer-max-width-lg` | dimension | `640px` |
 | `--drawer-max-width-md` | dimension | `480px` |
+| `--drawer-max-width-menu` | dimension | `384px` |
 | `--drawer-max-width-sm` | dimension | `320px` |
 
 ## Usage example
@@ -64,3 +66,15 @@
   )
 }
 ```
+
+## Best practices
+
+### Do
+
+- Put the links of a menu in a `<nav aria-label>`.
+- Close a menu yourself when a link is followed without a page load, and when the window grows past the width where the menu button disappears.
+
+## Accessibility
+
+- `title` names the dialog, also when a menu hides it from sight
+- Focus moves in on open, stays in while it's modal, and goes back to what opened it on close; Escape and a click outside close it
