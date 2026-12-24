@@ -42,11 +42,11 @@ The package ships no font files. Load the fonts a brand names from Google Fonts;
 
 ## Tokens
 
-411 tokens total, resolved across base/portfolio × light/dark. Full values: https://design.amezquita.dk/tokens.json
+413 tokens total, resolved across base/portfolio × light/dark. Full values: https://design.amezquita.dk/tokens.json
 
-- primitive: 126
+- primitive: 127
 - component: 124
-- color: 52
+- color: 53
 - typography: 50
 - spacing: 19
 - size: 13
@@ -626,7 +626,7 @@ Overlay for tasks or information requiring focused attention
 - Import: `import { Dialog } from '@amezquita/design-system/components/composition/Dialog'`
 - Token prefix: `dialog-*` (6 tokens)
 - Storybook: Components/Dialog
-- Stories: Default, Small, Large, Scrollable, WithForm, NoDescription, AllSizes, DarkMode, Open
+- Stories: Default, Small, Large, Scrollable, WithForm, NoDescription, AllSizes, DarkMode, Open, OverAPage, OverADarkPage
 
 ### Drawer
 

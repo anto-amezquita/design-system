@@ -324,7 +324,7 @@ Sub-components render `<div>` except `CardTitle` (polymorphic heading) and `Card
 **Tokens consumed**
 - `--dialog-background`, `--dialog-border`, `--dialog-border-width`, `--dialog-border-radius`
 - `--dialog-padding`, `--dialog-gap`, `--dialog-max-width`
-- `--dialog-overlay-color`
+- `--color-backdrop`
 - `--dialog-title-size`, `--dialog-title-weight`
 - `--dialog-close-size`, `--dialog-close-color`, `--dialog-close-hover`
 - `--font-family-base`, `--font-family-heading`, `--color-text-primary`, `--color-text-secondary`
@@ -337,11 +337,12 @@ Sub-components render `<div>` except `CardTitle` (polymorphic heading) and `Card
 - Built on `@radix-ui/react-dialog` — do not replace the Radix primitive
 - Focus trap: Radix handles this; do not disable it
 - `Escape` closes the dialog; do not override
+- The page behind is dimmed with `--color-backdrop`, and can't be reached while the dialog is modal
 - `RadixDialog.Title` provides the accessible name automatically — always pass `title` prop
 - Return focus on close: to the trigger, or, for a controlled Dialog with no `trigger` (opened from an Item row, a menu item, a shortcut), to whatever had focus when it opened. Modal or not. Drawer does the same
 
 **Chromatic stories**
-- `Default`, `WithForm`, `NoDescription`
+- `Default`, `WithForm`, `NoDescription`, `Open`, `OverAPage`, `OverADarkPage`
 
 ---
 
@@ -376,6 +377,7 @@ Built on `@radix-ui/react-alert-dialog` — do not replace the Radix primitive. 
 - Focus trap: Radix handles this; do not disable it
 - Radix auto-focuses `cancel` on open — the least-destructive choice gets focus by default
 - `Escape` closes via Cancel's path; do not override
+- The page behind is dimmed with `--color-backdrop`, and can't be reached while it's open
 - No close button in the header — the user must choose Cancel or Action, never dismiss silently
 
 **Chromatic stories**
@@ -2675,6 +2677,7 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 
 **Accessibility**
 - `title` names the dialog, also when a menu hides it from sight
+- The page behind is dimmed with `--color-backdrop`, and can't be reached while the drawer is modal
 - Focus moves in on open, stays in while it's modal, and goes back to what opened it on close; Escape and a click outside close it
 
 **Do**
@@ -2915,6 +2918,7 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 
 **Accessibility**
 - A modal dialog named by a hidden title; focus starts in the search field, which is a combobox over a listbox with labelled groups
+- The page behind is dimmed with `--color-backdrop`, and can't be reached while it's open
 - The top match is active, so Enter runs it; Up and Down move, wrap and skip disabled commands; the count ("4 commands", "No commands match …") is announced
 - Enter closes the palette, returns focus to what was focused before, then runs the command; Escape closes it the same way
 - Matching ignores case and accents and also searches `keywords` and descriptions

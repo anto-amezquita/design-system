@@ -49,4 +49,5 @@
 - Focus trap: Radix handles this; do not disable it
 - Radix auto-focuses `cancel` on open — the least-destructive choice gets focus by default
 - `Escape` closes via Cancel's path; do not override
+- The page behind is dimmed with `--color-backdrop`, and can't be reached while it's open
 - No close button in the header — the user must choose Cancel or Action, never dismiss silently

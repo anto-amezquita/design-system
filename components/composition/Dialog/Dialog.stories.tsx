@@ -3,6 +3,9 @@ import { expect, waitFor, within } from 'storybook/test'
 import { Dialog } from './Dialog'
 import { Button } from '@/components/primitives/Button/Button'
 import { Input } from '@/components/primitives/Input/Input'
+import { Heading } from '@/components/primitives/Heading'
+import { Text } from '@/components/primitives/Text'
+import { ThemeScope } from '@/components/composition/ThemeScope'
 import { darkModeDecorator } from '@/lib/storybook'
 
 const meta: Meta<typeof Dialog> = {
@@ -215,4 +218,34 @@ export const Open: Story = {
       </p>
     </Dialog>
   ),
+}
+
+// The see-through backdrop over a page with something on it (decisions/0034).
+function OverPage({ mode }: { mode: 'light' | 'dark' }) {
+  return (
+    <ThemeScope mode={mode} style={{ background: 'var(--color-surface-primary)', padding: 'var(--space-container-padding)', minBlockSize: '100vh', boxSizing: 'border-box' }}>
+      <div style={{ display: 'grid', gap: 'var(--space-element-gap)', maxInlineSize: 'var(--size-container-text)' }}>
+        <Heading level={1}>The page behind</Heading>
+        <Text>It stays visible while the dialog is open, a step back, so it is clear where you are and what you return to.</Text>
+        <div style={{ blockSize: '12rem', background: 'var(--color-accent-default)' }} />
+        <Text>Text, headings and blocks of colour all dim the same way.</Text>
+      </div>
+      <Dialog defaultOpen title="Confirm action" description="This action cannot be undone.">
+        <Text tone="secondary">The selected items will be deleted.</Text>
+      </Dialog>
+    </ThemeScope>
+  )
+}
+
+export const OverAPage: Story = {
+  ...Open,
+  name: 'Over a page',
+  parameters: { ...Open.parameters, layout: 'fullscreen' },
+  render: () => <OverPage mode="light" />,
+}
+
+export const OverADarkPage: Story = {
+  ...OverAPage,
+  name: 'Over a dark page',
+  render: () => <OverPage mode="dark" />,
 }

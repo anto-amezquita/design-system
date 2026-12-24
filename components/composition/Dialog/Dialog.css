@@ -15,7 +15,7 @@
   Passthrough tokens collapsed 2026-09 (decisions/0005) — referenced directly:
   --color-border-default, --border-width-default, --color-surface-primary
   --border-radius-component, --space-element-gap
-  --color-surface-tertiary, --font-size-h4, --font-weight-title
+  --color-backdrop, --font-size-h4, --font-weight-title
 
   --space-dialog-padding-mobile, --space-dialog-padding-tablet,
   --space-dialog-padding-desktop — responsive .dialog__content padding,
@@ -27,7 +27,7 @@
 .dialog__overlay {
   position: fixed;
   inset: 0;
-  background: var(--color-surface-tertiary);
+  background: var(--color-backdrop);
   /* One shared layer above the page (decisions/0027). */
   z-index: var(--z-overlay);
   animation: dialog-overlay-in var(--duration-transition) var(--easing-out);
