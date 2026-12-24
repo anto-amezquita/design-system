@@ -2,12 +2,12 @@
   Tokens consumed:
 
   --side-nav-width
-  --color-surface-secondary, --color-border-default
+  --color-surface-secondary, --color-surface-tertiary, --color-border-default
   --color-text-primary, --color-text-secondary, --color-border-focus
   --border-width-default, --border-radius-interactive
   --font-family-base, --font-size-control, --line-height-control, --font-weight-label
-  --space-tight-gap, --space-inline-gap, --space-control-padding-x
-  --size-touch-target, --size-icon-sm
+  --space-tight-gap, --space-inline-gap, --space-control-padding-x, --space-compact-padding-x
+  --size-touch-target, --size-icon-sm, --size-icon-lg
   --focus-ring-width, --focus-ring-offset
   --duration-interaction, --easing-default
 */
@@ -97,9 +97,11 @@
   background: var(--color-surface-secondary);
 }
 
+/* A step darker than hover, so the page you are on stands out from the row
+   under the pointer. */
 .side-nav__link[aria-current='page'] {
   color: var(--color-text-primary);
-  background: var(--color-surface-secondary);
+  background: var(--color-surface-tertiary);
   font-weight: var(--font-weight-label);
 }
 
@@ -146,6 +148,33 @@
   margin: var(--space-tight-gap) 0;
   background: var(--color-border-default);
   border: none;
+}
+
+/* The drawer's icons are as large as its cross. */
+.side-nav--drawer {
+  --size-icon-sm: var(--size-icon-lg);
+}
+
+/* An icon passed to an item has its own size, so it's told to fill its box. */
+.side-nav--drawer .side-nav__icon svg {
+  inline-size: 100%;
+  block-size: 100%;
+}
+
+/* In the drawer the words (or icons) line up with its title, and the hover and
+   current-page background reaches out past them, as in TopNav's drawer. */
+
+.side-nav--drawer .side-nav__link,
+.side-nav--drawer .side-nav__toggle {
+  width: calc(100% + var(--space-compact-padding-x) * 2);
+  margin-inline: calc(-1 * var(--space-compact-padding-x));
+  padding-inline: var(--space-compact-padding-x);
+}
+
+/* Inside the row: outside it, the ring would touch the panel's edge. */
+.side-nav--drawer .side-nav__link:focus-visible,
+.side-nav--drawer .side-nav__toggle:focus-visible {
+  outline-offset: calc(-1 * var(--focus-ring-width));
 }
 
 /* Collapsed rail: icons only, square touch targets, labels kept for

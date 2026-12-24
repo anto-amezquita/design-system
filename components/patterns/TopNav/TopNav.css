@@ -3,11 +3,11 @@
 
   --color-surface-primary, --color-border-default, --border-width-default,
   --size-touch-target, --space-tight-gap, --space-inline-gap,
-  --space-element-gap, --space-control-padding-x, --z-sticky,
-  --color-text-primary, --color-text-secondary, --color-surface-secondary,
-  --font-family-base, --font-size-control, --font-size-small,
+  --space-element-gap, --z-sticky,
+  --color-text-primary, --color-text-secondary, --color-surface-secondary, --color-surface-tertiary,
+  --space-compact-padding-x, --font-family-base, --font-size-control, --font-size-small,
   --line-height-control, --font-weight-label, --border-radius-interactive,
-  --focus-ring-width, --focus-ring-offset, --color-border-focus
+  --focus-ring-width, --color-border-focus
 
   The navigation is NavigationMenu; the small-screen menu is a Drawer.
 */
@@ -118,7 +118,6 @@
 }
 
 .top-nav__drawer-group-label {
-  padding-inline: var(--space-control-padding-x);
   color: var(--color-text-secondary);
   font-size: var(--font-size-small);
   font-weight: var(--font-weight-label);
@@ -128,7 +127,10 @@
   display: flex;
   align-items: center;
   min-block-size: var(--size-touch-target);
-  padding-inline: var(--space-control-padding-x);
+  /* The words line up with the drawer's title; the hover and current-page
+     background reaches out past them, inside a phone's 16px of side space. */
+  margin-inline: calc(-1 * var(--space-compact-padding-x));
+  padding-inline: var(--space-compact-padding-x);
   border-radius: var(--border-radius-interactive);
   color: var(--color-text-secondary);
   font-size: var(--font-size-control);
@@ -141,13 +143,16 @@
   color: var(--color-text-primary);
 }
 
+/* A step darker than hover, so the page you are on stands out from the row
+   under the pointer. */
 .top-nav__drawer-link[aria-current='page'] {
-  background: var(--color-surface-secondary);
+  background: var(--color-surface-tertiary);
   color: var(--color-text-primary);
   font-weight: var(--font-weight-label);
 }
 
 .top-nav__drawer-link:focus-visible {
   outline: var(--focus-ring-width) solid var(--color-border-focus);
-  outline-offset: var(--focus-ring-offset);
+  /* Inside the row: outside it, the ring would touch the panel's edge. */
+  outline-offset: calc(-1 * var(--focus-ring-width));
 }

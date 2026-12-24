@@ -74,6 +74,6 @@ Also accepts all props of: `Omit<React.HTMLAttributes<HTMLElement>, 'children'>`
 
 - Semantic elements: `<nav>` landmarks (inline and in the drawer), links, native `<button aria-expanded aria-controls>` for groups
 - The trigger has `aria-expanded` and `aria-controls` pointing at the drawer's `<nav>`
-- Opening the drawer moves focus to its first link; Escape or the close button closes it and returns focus to the trigger (`SideNav.drawer.test.tsx`)
+- Opening the drawer moves focus to its panel, and the first Tab to the close button; Escape or the close button closes it and returns focus to the trigger (`SideNav.drawer.test.tsx`)
 - Choosing a link in the drawer closes it
 - Every link and toggle is at least 44px tall; in the collapsed rail each label stays in the DOM as the accessible name

@@ -49,8 +49,8 @@
     "$description": "Height of a full-screen bottom Drawer."
   },
   "drawer-close-align-offset": {
-    "$value": "2px",
+    "$value": "6px",
     "$type": "dimension",
-    "$description": "Nudges a Drawer's close button up to line up with the title."
+    "$description": "Nudges a Drawer's close button up so its cross is level with the title: half of 44px (the button) minus 32px (the title's line)."
   }
 }

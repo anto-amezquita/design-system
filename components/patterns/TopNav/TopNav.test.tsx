@@ -31,7 +31,25 @@ const items: NavItem[] = [
 const ui = () => <TopNav brand={<a href="#home">Brand</a>} items={items} currentHref="#inputs" actions={<button>Search</button>} />
 const visibleNavs = () => [...document.querySelectorAll('nav')].filter(n => n.checkVisibility())
 
+/** Where an element's words start. */
+function textStart(el: Element) {
+  const range = document.createRange()
+  range.selectNodeContents(el)
+  return Math.round(range.getBoundingClientRect().left)
+}
+
 describe('TopNav', () => {
+  test('in the drawer every link and group label starts under the title', async () => {
+    await page.viewport(375, 700)
+    const { getByRole, findByRole } = render(ui())
+    await userEvent.click(getByRole('button', { name: 'Menu' }))
+    const drawer = await findByRole('dialog', { name: 'Main' })
+    await Promise.all(drawer.getAnimations().map(a => a.finished))
+    const words = drawer.querySelectorAll('h2, .top-nav__drawer-link, .top-nav__drawer-group-label')
+    expect(words).toHaveLength(6)
+    expect(new Set([...words].map(textStart))).toEqual(new Set([16]))
+  })
+
   test('wide: a header with the brand, one visible Main navigation and the actions; no Menu button', async () => {
     await page.viewport(1200, 600)
     const { getByRole, queryByRole } = render(ui())

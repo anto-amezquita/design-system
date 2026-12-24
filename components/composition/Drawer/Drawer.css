@@ -10,7 +10,7 @@
   --easing-default, --easing-out, --color-border-focus
   --font-size-body, --line-height-body
   --space-inline-gap, --space-element-gap
-  --size-touch-target, --size-icon-md
+  --size-touch-target, --size-icon-lg
 
   Passthrough tokens collapsed 2026-09 (decisions/0005) — referenced directly:
   --color-border-default, --border-width-default, --color-surface-primary, --color-surface-secondary
@@ -118,6 +118,11 @@
 .drawer__content--bottom.drawer__content--lg   { max-height: var(--drawer-max-height-lg); }
 .drawer__content--bottom.drawer__content--full { max-height: var(--drawer-max-height-full); }
 
+/* The panel takes the focus when it opens; the ring is for its controls. */
+.drawer__content:focus-visible {
+  outline: none;
+}
+
 /* Side space: 16px on a phone, where 48px on each side would take a quarter of
    the screen, and 48px from tablet up (decisions/0033). The rules are at the
    end of the file, after the parts they widen. */
@@ -187,6 +192,13 @@
   outline: none;
   padding: 0;
   margin-top: calc(-1 * var(--drawer-close-align-offset));
+  /* The icon, not its touch area, ends on the text edge. */
+  margin-inline-end: calc((var(--size-touch-target) - var(--size-icon-lg)) / -2);
+}
+
+.drawer__close svg {
+  inline-size: var(--size-icon-lg);
+  block-size: var(--size-icon-lg);
 }
 
 .drawer__close:hover {
@@ -226,8 +238,7 @@
   border: none;
 }
 
-/* As tall as TopNav's bar, with the close button where the menu button was: its
-   icon, not its touch area, ends on the text edge. */
+/* As tall as TopNav's bar, with the close button where the menu button was. */
 .drawer__content--menu .drawer__header {
   align-items: center;
   justify-content: flex-end;
@@ -237,7 +248,6 @@
 
 .drawer__content--menu .drawer__close {
   margin-block-start: 0;
-  margin-inline-end: calc((var(--size-touch-target) - var(--size-icon-md)) / -2);
   color: var(--color-text-primary);
 }
 
@@ -253,12 +263,7 @@
 }
 
 .drawer__content--menu.drawer__content--left .drawer__close {
-  margin-inline: calc((var(--size-touch-target) - var(--size-icon-md)) / -2) 0;
-}
-
-.drawer__content--menu .drawer__close svg {
-  inline-size: var(--size-icon-md);
-  block-size: var(--size-icon-md);
+  margin-inline: calc((var(--size-touch-target) - var(--size-icon-lg)) / -2) 0;
 }
 
 /* Half way down, or from the top and scrolling when it doesn't fit. */
@@ -266,7 +271,11 @@
   justify-content: safe center;
 }
 
+/* The icon buttons at the foot are as large as the cross at the top. Setting
+   the token here reaches every IconButton in it, and any alignment a page
+   works out from the same token. */
 .drawer__content--menu .drawer__footer {
+  --size-icon-md: var(--size-icon-lg);
   display: block;
   padding-block-start: 0;
   border-top: none;

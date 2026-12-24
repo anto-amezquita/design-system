@@ -695,7 +695,9 @@
       "components/primitives/ToggleButton/ToggleButton.css"
     ],
     "color-surface-tertiary": [
+      "components/patterns/SideNav/SideNav.css",
       "components/patterns/Table/Table.css",
+      "components/patterns/TopNav/TopNav.css",
       "components/primitives/Button/Button.css",
       "components/primitives/Citation/Citation.css",
       "components/primitives/CodeBlock/CodeBlock.css",
@@ -1026,7 +1028,6 @@
       "components/patterns/Table/Table.css",
       "components/patterns/TableOfContents/TableOfContents.css",
       "components/patterns/Tabs/Tabs.css",
-      "components/patterns/TopNav/TopNav.css",
       "components/primitives/Avatar/Avatar.css",
       "components/primitives/Badge/Badge.css",
       "components/primitives/Button/Button.css",
@@ -1696,6 +1697,9 @@
       "components/primitives/IconButton/IconButton.css"
     ],
     "size-icon-lg": [
+      "components/composition/Dialog/Dialog.css",
+      "components/composition/Drawer/Drawer.css",
+      "components/patterns/SideNav/SideNav.css",
       "components/primitives/FileUpload/FileUpload.css",
       "components/primitives/Icon/Icon.css",
       "components/primitives/Image/Image.css",
@@ -1704,7 +1708,6 @@
     "size-icon-md": [
       "components/composition/Alert/Alert.css",
       "components/composition/CommandPalette/CommandPalette.css",
-      "components/composition/Drawer/Drawer.css",
       "components/composition/Toast/Toast.css",
       "components/patterns/Accordion/Accordion.css",
       "components/patterns/FormLayout/FormLayout.css",
@@ -1793,7 +1796,9 @@
     "space-compact-padding-x": [
       "components/composition/Tooltip/Tooltip.css",
       "components/patterns/Chart/Chart.css",
+      "components/patterns/SideNav/SideNav.css",
       "components/patterns/Tabs/Tabs.css",
+      "components/patterns/TopNav/TopNav.css",
       "components/primitives/Item/Item.css",
       "components/primitives/SegmentedControl/SegmentedControl.css"
     ],
@@ -1843,7 +1848,6 @@
       "components/patterns/SideNav/SideNav.css",
       "components/patterns/Table/Table.css",
       "components/patterns/Tabs/Tabs.css",
-      "components/patterns/TopNav/TopNav.css",
       "components/primitives/Combobox/Combobox.css",
       "components/primitives/Input/Input.css",
       "components/primitives/InputGroup/InputGroup.css",

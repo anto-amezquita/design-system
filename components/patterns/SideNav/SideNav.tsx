@@ -198,22 +198,6 @@ function everyItemHasIcon(items: NavItem[]): boolean {
   return items.every(item => item.icon && (!isNavGroup(item) || item.items.every(link => link.icon)))
 }
 
-// Drawer (via Radix Dialog) focuses its close button on open; SideNav wants
-// the first link instead, without changing Drawer. This child's effect runs
-// before the dialog's focus scope mounts, and the scope leaves focus alone
-// when it's already inside, so focusing here wins.
-function DrawerNav({ id, label, children }: { id: string; label: string; children: React.ReactNode }) {
-  const ref = useRef<HTMLElement>(null)
-  useEffect(() => {
-    ref.current?.querySelector<HTMLElement>('a[href], button')?.focus()
-  }, [])
-  return (
-    <nav ref={ref} id={id} aria-label={label} className="side-nav side-nav--drawer">
-      {children}
-    </nav>
-  )
-}
-
 // ── SideNav ──────────────────────────────────────────────────────────
 
 type SideNavLayout = 'sidebar' | 'drawer-only'
@@ -291,11 +275,11 @@ export const SideNav = forwardRef<HTMLElement, SideNavProps>(function SideNav(
         </nav>
       )}
       <Drawer open={open} onOpenChange={setOpen} side="left" size="sm" title={drawerTitle}>
-        <DrawerNav id={drawerNavId} label={drawerTitle}>
+        <nav id={drawerNavId} aria-label={drawerTitle} className="side-nav side-nav--drawer">
           {headerItems && headerItems.length > 0 && <NavList items={headerItems} ctx={drawerContext} />}
           {headerItems && headerItems.length > 0 && items.length > 0 && <hr className="side-nav__separator" />}
           {items.length > 0 && <NavList items={items} ctx={drawerContext} />}
-        </DrawerNav>
+        </nav>
       </Drawer>
     </>
   )

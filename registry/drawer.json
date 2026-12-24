@@ -23,7 +23,7 @@
       "drawer-max-height-md": "90vh",
       "drawer-max-height-lg": "75vh",
       "drawer-max-height-full": "100vh",
-      "drawer-close-align-offset": "2px"
+      "drawer-close-align-offset": "6px"
     },
     "dark": {
       "drawer-close-size": "28px",
@@ -35,7 +35,7 @@
       "drawer-max-height-md": "90vh",
       "drawer-max-height-lg": "75vh",
       "drawer-max-height-full": "100vh",
-      "drawer-close-align-offset": "2px"
+      "drawer-close-align-offset": "6px"
     }
   }
 }

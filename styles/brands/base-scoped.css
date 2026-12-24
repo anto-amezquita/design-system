@@ -198,7 +198,7 @@
   --drawer-max-height-md: 90vh;
   --drawer-max-height-lg: 75vh;
   --drawer-max-height-full: 100vh;
-  --drawer-close-align-offset: 2px;
+  --drawer-close-align-offset: 6px;
   --emptystate-padding-y: 96px;
   --emptystate-padding-x: 64px;
   --grid-min-item-sm: 192px;
@@ -617,7 +617,7 @@
   --drawer-max-height-md: 90vh;
   --drawer-max-height-lg: 75vh;
   --drawer-max-height-full: 100vh;
-  --drawer-close-align-offset: 2px;
+  --drawer-close-align-offset: 6px;
   --emptystate-padding-y: 96px;
   --emptystate-padding-x: 64px;
   --grid-min-item-sm: 192px;

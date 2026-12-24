@@ -50,7 +50,7 @@ describe('SideNav below desktop width (drawer)', () => {
     await page.viewport(1280, 800)
   })
 
-  test('the trigger opens the drawer and focus lands on the first link', async () => {
+  test('the trigger opens the drawer and focus lands on its panel', async () => {
     render(<Shell />)
     const trigger = page.getByRole('button', { name: 'Open navigation' })
     await expect.element(trigger).toHaveAttribute('aria-expanded', 'false')
@@ -63,8 +63,7 @@ describe('SideNav below desktop width (drawer)', () => {
     await trigger.click()
     await expect.element(page.getByRole('dialog', { name: 'Navigation' })).toBeVisible()
     expect(triggerEl).toHaveAttribute('aria-expanded', 'true')
-    // headerItems come first in the drawer, so the first link is a header link.
-    await expect.element(page.getByRole('link', { name: 'Work' })).toHaveFocus()
+    await expect.element(page.getByRole('dialog', { name: 'Navigation' })).toHaveFocus()
     // aria-controls points at the <nav> inside the drawer.
     const controls = triggerEl.getAttribute('aria-controls')!
     expect(document.getElementById(controls)?.tagName).toBe('NAV')
@@ -86,6 +85,11 @@ describe('SideNav below desktop width (drawer)', () => {
     render(<Shell />)
     ;(page.getByRole('button', { name: 'Open navigation' }).element() as HTMLElement).focus()
     await userEvent.keyboard('{Enter}')
+    // The panel has the focus on open, so no row starts with a ring around it.
+    await expect.element(page.getByRole('dialog', { name: 'Navigation' })).toHaveFocus()
+    await userEvent.keyboard('{Tab}')
+    await expect.element(page.getByRole('button', { name: 'Close drawer' })).toHaveFocus()
+    await userEvent.keyboard('{Tab}')
     await expect.element(page.getByRole('link', { name: 'Work' })).toHaveFocus()
     await userEvent.keyboard('{Tab}')
     await expect.element(page.getByRole('link', { name: 'About' })).toHaveFocus()
