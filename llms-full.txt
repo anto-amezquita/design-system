@@ -626,7 +626,7 @@ Overlay for tasks or information requiring focused attention
 - Import: `import { Dialog } from '@amezquita/design-system/components/composition/Dialog'`
 - Token prefix: `dialog-*` (6 tokens)
 - Storybook: Components/Dialog
-- Stories: Default, Small, Large, Scrollable, WithForm, NoDescription, AllSizes, DarkMode, Open
+- Stories: Default, Small, Large, Scrollable, WithForm, NoDescription, AllSizes, DarkMode, Open, OverAPage, OverADarkPage
 
 ### Drawer
 

@@ -4,15 +4,23 @@
  * would hide the page, and two different ones would dim it unevenly.
  */
 
-import { afterEach, describe, expect, test } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
-import '../../../styles/brands/base-light.css'
+import baseDark from '../../../styles/brands/base-dark.css?raw'
+import baseLight from '../../../styles/brands/base-light.css?raw'
 import { AlertDialog } from '../AlertDialog'
 import { CommandPalette } from '../CommandPalette'
 import { Drawer } from '../Drawer'
 import { ThemeScope } from '../ThemeScope'
 import { Dialog } from './Dialog'
 
+// Both modes' tokens, so a dark value for the backdrop would show up here.
+const style = document.createElement('style')
+beforeAll(() => {
+  style.textContent = baseLight + baseDark
+  document.head.append(style)
+})
+afterAll(() => style.remove())
 afterEach(cleanup)
 
 const OVERLAYS: [string, React.ReactElement, string][] = [
@@ -39,6 +47,8 @@ describe('overlay backdrops', () => {
 
   test.each(OVERLAYS)('%s: the same in dark', async (_name, overlay, selector) => {
     render(<ThemeScope mode="dark">{overlay}</ThemeScope>)
+    await expect.poll(() => document.querySelector(selector)).not.toBeNull()
+    expect(document.querySelector(selector)!.closest('[data-mode="dark"]')).not.toBeNull()
     expect(await backdropOf(selector)).toEqual({ backgroundColor: 'rgba(0, 0, 0, 0.5)', opacity: '1' })
   })
 })

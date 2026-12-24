@@ -61,5 +61,6 @@
 - Built on `@radix-ui/react-dialog` — do not replace the Radix primitive
 - Focus trap: Radix handles this; do not disable it
 - `Escape` closes the dialog; do not override
+- The page behind is dimmed with `--color-backdrop`, and can't be reached while the dialog is modal
 - `RadixDialog.Title` provides the accessible name automatically — always pass `title` prop
 - Return focus on close: to the trigger, or, for a controlled Dialog with no `trigger` (opened from an Item row, a menu item, a shortcut), to whatever had focus when it opened. Modal or not. Drawer does the same

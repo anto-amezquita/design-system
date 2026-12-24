@@ -12,7 +12,7 @@ The system had `opacity-overlay` (0.3), deprecated and unused.
 
 ## Decision
 
-1. **A new token, `color-backdrop`: black at 50%.** All four overlays paint their backdrop with it, so the page dims the same way everywhere.
+1. **A new token, `color-backdrop`: black at 50%.** All four overlays paint their backdrop with it, so the page dims the same way everywhere. `Lightbox` isn't one of them: it fills the screen with `color-surface-primary` on purpose, so nothing competes with the image and its caption keeps the brand's tested contrast.
 
 2. **The strength is in the colour, not in a separate opacity.** One token can't be used half. The fade-in runs from 0 to 1 as before, with no jump at the end.
 

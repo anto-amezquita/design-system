@@ -1425,7 +1425,9 @@
         "NoDescription",
         "AllSizes",
         "DarkMode",
-        "Open"
+        "Open",
+        "OverAPage",
+        "OverADarkPage"
       ],
       "tokenCount": 6,
       "internal": false

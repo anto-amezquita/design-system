@@ -40,6 +40,7 @@
 ## Accessibility
 
 - A modal dialog named by a hidden title; focus starts in the search field, which is a combobox over a listbox with labelled groups
+- The page behind is dimmed with `--color-backdrop`, and can't be reached while it's open
 - The top match is active, so Enter runs it; Up and Down move, wrap and skip disabled commands; the count ("4 commands", "No commands match …") is announced
 - Enter closes the palette, returns focus to what was focused before, then runs the command; Escape closes it the same way
 - Matching ignores case and accents and also searches `keywords` and descriptions
