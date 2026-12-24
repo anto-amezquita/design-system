@@ -1444,10 +1444,11 @@
         "FilterPanel",
         "AllSides",
         "Sizes",
+        "Menu",
         "DarkMode",
         "Open"
       ],
-      "tokenCount": 9,
+      "tokenCount": 10,
       "internal": false
     },
     {

@@ -1605,7 +1605,8 @@
       ],
       "registryDependencies": [
         "https://design.amezquita.dk/r/theme.json",
-        "https://design.amezquita.dk/r/heading.json"
+        "https://design.amezquita.dk/r/heading.json",
+        "https://design.amezquita.dk/r/visually-hidden.json"
       ],
       "cssVars": {
         "light": {
@@ -1637,7 +1638,8 @@
       ],
       "registryDependencies": [
         "https://design.amezquita.dk/r/theme.json",
-        "https://design.amezquita.dk/r/heading.json"
+        "https://design.amezquita.dk/r/heading.json",
+        "https://design.amezquita.dk/r/visually-hidden.json"
       ],
       "cssVars": {
         "light": {
@@ -1645,6 +1647,7 @@
           "drawer-max-width-sm": "320px",
           "drawer-max-width-md": "480px",
           "drawer-max-width-lg": "640px",
+          "drawer-max-width-menu": "384px",
           "drawer-max-height-sm": "40vh",
           "drawer-max-height-md": "90vh",
           "drawer-max-height-lg": "75vh",
@@ -1656,6 +1659,7 @@
           "drawer-max-width-sm": "320px",
           "drawer-max-width-md": "480px",
           "drawer-max-width-lg": "640px",
+          "drawer-max-width-menu": "384px",
           "drawer-max-height-sm": "40vh",
           "drawer-max-height-md": "90vh",
           "drawer-max-height-lg": "75vh",

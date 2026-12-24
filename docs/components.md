@@ -2662,6 +2662,28 @@ Marked internal: it ships in the package because Drawer imports it, but it is ex
 | **Code name** | `Drawer` |
 | **Storybook path** | `Components/Drawer` |
 
+**Props / variants**
+- `title` (required), `description`, `footer`, `trigger`
+- `open` + `onOpenChange`, or `defaultOpen`; `modal` (default `true`)
+- `variant`: `panel` (default), or `menu` for a site's menu — see decisions/0033. A menu fills a phone and is 384px wide from tablet up, hides its title from sight, sets the content half way down, and has no line over the footer, whose layout is yours
+- `side`: `right` (default), `left` or `bottom`; a menu takes `right` or `left`
+- `size`: `sm` (320px), `md` (480px, default), `lg` (640px) or `full`; not for a menu, which has its own width
+
+**Required states**
+- [x] closed, open (slides in; no movement under reduced motion)
+- [x] menu, on a phone and from tablet up
+
+**Accessibility**
+- `title` names the dialog, also when a menu hides it from sight
+- Focus moves in on open, stays in while it's modal, and goes back to what opened it on close; Escape and a click outside close it
+
+**Do**
+- Put the links of a menu in a `<nav aria-label>`.
+- Close a menu yourself when a link is followed without a page load, and when the window grows past the width where the menu button disappears.
+
+**Chromatic stories**
+- `Default`, `FilterPanel`, `AllSides`, `Sizes`, `Menu`, `Open`, `DarkMode`
+
 ---
 
 ### Popover

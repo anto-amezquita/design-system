@@ -23,6 +23,11 @@
     "$type": "dimension",
     "$description": "Width of a large side Drawer."
   },
+  "drawer-max-width-menu": {
+    "$value": "384px",
+    "$type": "dimension",
+    "$description": "Width of a menu Drawer (variant=\"menu\") from tablet up. On a phone it fills the screen."
+  },
   "drawer-max-height-sm": {
     "$value": "40vh",
     "$type": "dimension",

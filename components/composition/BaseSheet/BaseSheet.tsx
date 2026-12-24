@@ -3,6 +3,7 @@
 import * as RadixDialog from '@radix-ui/react-dialog'
 import { XIcon } from '@phosphor-icons/react'
 import { Heading } from '../../primitives/Heading'
+import { VisuallyHidden } from '../../primitives/VisuallyHidden'
 import { useThemeScopeAttributes } from '../../../lib/theme-scope'
 
 export type BaseSheetProps = {
@@ -27,6 +28,8 @@ export type BaseSheetProps = {
   blockName: string
   closeLabel: string
   title: string
+  /** Hide the title from sight. It still names the sheet for screen readers. */
+  hideTitle?: boolean
   description?: string
   children: React.ReactNode
   footer?: React.ReactNode
@@ -48,6 +51,7 @@ export function BaseSheet({
   blockName,
   closeLabel,
   title,
+  hideTitle = false,
   description,
   children,
   footer,
@@ -56,6 +60,19 @@ export function BaseSheet({
 
   // Content portals to <body>; this keeps a ThemeScope's brand and mode on it (decisions/0021).
   const scope = useThemeScopeAttributes()
+
+  // Radix's Title renders <h2> by default and wires up aria-labelledby via
+  // context — asChild preserves both while composing Heading for the visual
+  // styling (docs/backlog.md migration). level=4 matches this title's static
+  // H4 size (the same as AlertDialog's .dialog__title); as="h2" keeps the real
+  // DOM tag unchanged. weight="title" is the bold weight both Dialog and
+  // Drawer titles use (decisions/0010).
+  const heading = (
+    <RadixDialog.Title asChild>
+      <Heading level={4} as="h2" weight="title" className={b('title')}>{title}</Heading>
+    </RadixDialog.Title>
+  )
+
   return (
     <RadixDialog.Root open={open} onOpenChange={onOpenChange} defaultOpen={defaultOpen} modal={modal}>
       {trigger && (
@@ -76,16 +93,7 @@ export function BaseSheet({
           onEscapeKeyDown={onEscapeKeyDown}
         >
           <div className={b('header')}>
-            <RadixDialog.Title asChild>
-              {/* Radix's Title renders <h2> by default and wires up
-                  aria-labelledby via context — asChild preserves both while
-                  composing Heading for the visual styling (docs/backlog.md
-                  migration). level=4 matches this title's static H4 size
-                  (the same as AlertDialog's .dialog__title); as="h2" keeps the
-                  real DOM tag unchanged. weight="title" is the bold weight
-                  both Dialog and Drawer titles use (decisions/0010). */}
-              <Heading level={4} as="h2" weight="title" className={b('title')}>{title}</Heading>
-            </RadixDialog.Title>
+            {hideTitle ? <VisuallyHidden as="div">{heading}</VisuallyHidden> : heading}
             <RadixDialog.Close className={b('close')} aria-label={closeLabel}>
               <XIcon size={16} weight="regular" aria-hidden="true" />
             </RadixDialog.Close>

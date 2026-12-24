@@ -9,7 +9,8 @@
   ],
   "registryDependencies": [
     "https://design.amezquita.dk/r/theme.json",
-    "https://design.amezquita.dk/r/heading.json"
+    "https://design.amezquita.dk/r/heading.json",
+    "https://design.amezquita.dk/r/visually-hidden.json"
   ],
   "cssVars": {
     "light": {

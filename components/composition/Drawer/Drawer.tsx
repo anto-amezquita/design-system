@@ -8,7 +8,7 @@ import './Drawer.css'
 type DrawerSide = 'right' | 'left' | 'bottom'
 type DrawerSize = 'sm' | 'md' | 'lg' | 'full'
 
-type DrawerProps = {
+type DrawerOwnProps = {
   open?: boolean
   onOpenChange?: (open: boolean) => void
   defaultOpen?: boolean
@@ -18,14 +18,34 @@ type DrawerProps = {
   description?: string
   children: React.ReactNode
   footer?: React.ReactNode
-  side?: DrawerSide
-  size?: DrawerSize
   modal?: boolean
   /** Call e.preventDefault() to prevent the drawer from closing on outside click. */
   onPointerDownOutside?: (e: Event) => void
   /** Call e.preventDefault() to prevent the drawer from closing on Escape key. */
   onEscapeKeyDown?: (e: KeyboardEvent) => void
 }
+
+type DrawerPanelProps = {
+  /**
+   * `'panel'` (default) has a visible title and the width `size` gives it.
+   * `'menu'` is for a site's menu: it fills a phone and is a 384px panel from
+   * tablet up, hides the title from sight (screen readers still get it), sets
+   * the content half way down, and leaves the footer's layout to you. See
+   * decisions/0033.
+   */
+  variant?: 'panel'
+  side?: DrawerSide
+  size?: DrawerSize
+}
+
+type DrawerMenuProps = {
+  variant: 'menu'
+  side?: 'right' | 'left'
+  /** A menu has its own width. */
+  size?: never
+}
+
+type DrawerProps = DrawerOwnProps & (DrawerPanelProps | DrawerMenuProps)
 
 export function Drawer({
   open,
@@ -36,6 +56,7 @@ export function Drawer({
   description,
   children,
   footer,
+  variant = 'panel',
   side = 'right',
   size = 'md',
   modal = true,
@@ -47,7 +68,7 @@ export function Drawer({
   const contentClass = cn(
     'drawer__content',
     side !== 'right' && `drawer__content--${side}`,
-    size !== 'md' && `drawer__content--${size}`,
+    variant === 'menu' ? 'drawer__content--menu' : size !== 'md' && `drawer__content--${size}`,
   )
 
   return (
@@ -63,6 +84,7 @@ export function Drawer({
       blockName="drawer"
       closeLabel="Close drawer"
       title={title}
+      hideTitle={variant === 'menu'}
       description={description}
       footer={footer}
       onPointerDownOutside={onPointerDownOutside}
