@@ -34,7 +34,14 @@ describe.each(Object.keys(sheets) as (keyof typeof sheets)[])('%s focus on open'
     await expect.poll(() => document.activeElement).toBe(panel)
     expect(getComputedStyle(panel).outlineStyle).toBe('none')
     await userEvent.tab()
-    expect(document.activeElement).toBe(panel.querySelector(`.${name.toLowerCase()}__close`))
+    const close = panel.querySelector(`.${name.toLowerCase()}__close`)!
+    expect(document.activeElement).toBe(close)
+    // Its ring has an icon button's shape, not a link's.
+    const probe = document.body.appendChild(document.createElement('i'))
+    probe.style.borderRadius = 'var(--button-border-radius)'
+    expect(getComputedStyle(close).borderRadius).toBe(getComputedStyle(probe).borderRadius)
+    expect(getComputedStyle(close).borderRadius).not.toBe('0px')
+    probe.remove()
     expect(getComputedStyle(document.activeElement!).outlineStyle).toBe('solid')
   })
 

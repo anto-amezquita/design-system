@@ -7029,8 +7029,6 @@
       "axisAware": true,
       "usedBy": [
         "Alert",
-        "Dialog",
-        "Drawer",
         "Menu",
         "NavigationMenu",
         "Toast",
@@ -7107,6 +7105,8 @@
       },
       "axisAware": false,
       "usedBy": [
+        "Dialog",
+        "Drawer",
         "MobileNav",
         "Stepper",
         "Avatar",
@@ -8027,6 +8027,8 @@
       },
       "axisAware": true,
       "usedBy": [
+        "Dialog",
+        "Drawer",
         "Button",
         "Calendar",
         "FileUpload",

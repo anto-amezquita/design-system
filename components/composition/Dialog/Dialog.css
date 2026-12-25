@@ -8,7 +8,7 @@
   --dialog-close-size
   --font-family-base, --font-family-heading, --font-variation-heading, --color-text-primary, --color-text-secondary
   --line-height-h4, --line-height-body, --letter-spacing-heading
-  --border-radius-interactive, --space-component-gap, --space-inline-gap, --space-element-gap
+  --button-border-radius, --space-component-gap, --space-inline-gap, --space-element-gap
   --duration-interaction, --duration-transition, --easing-default, --easing-out
   --color-border-focus, --font-size-body
 
@@ -190,7 +190,8 @@
   flex-shrink: 0;
   background: none;
   border: none;
-  border-radius: var(--border-radius-interactive);
+  /* An icon button's shape, as Drawer's: the brand's Button corners. */
+  border-radius: var(--button-border-radius);
   color: var(--color-text-secondary);
   cursor: pointer;
   transition: color var(--duration-interaction) var(--easing-default);

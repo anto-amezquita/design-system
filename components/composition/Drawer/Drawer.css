@@ -5,7 +5,7 @@
   --drawer-max-width-sm, --drawer-max-width-md, --drawer-max-width-lg, --drawer-max-width-menu
   --drawer-max-height-sm, --drawer-max-height-md, --drawer-max-height-lg, --drawer-max-height-full
   --font-family-base, --color-text-secondary
-  --border-radius-interactive, --duration-transition, --duration-interaction
+  --button-border-radius, --duration-transition, --duration-interaction
   --easing-default, --easing-out, --color-border-focus
   --font-size-body, --line-height-body, --line-height-h4
   --space-inline-gap, --space-element-gap
@@ -184,7 +184,8 @@
   flex-shrink: 0;
   background: none;
   border: none;
-  border-radius: var(--border-radius-interactive);
+  /* An icon button's shape: the brand's Button corners. */
+  border-radius: var(--button-border-radius);
   color: var(--color-text-secondary);
   cursor: pointer;
   transition: color var(--duration-interaction) var(--easing-default);

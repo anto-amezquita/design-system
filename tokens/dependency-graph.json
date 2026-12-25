@@ -119,8 +119,6 @@
     ],
     "border-radius-interactive": [
       "components/composition/Alert/Alert.css",
-      "components/composition/Dialog/Dialog.css",
-      "components/composition/Drawer/Drawer.css",
       "components/composition/Menu/Menu.css",
       "components/composition/NavigationMenu/NavigationMenu.css",
       "components/composition/Toast/Toast.css",
@@ -148,6 +146,8 @@
       "components/primitives/TimePicker/TimePicker.css"
     ],
     "border-radius-pill": [
+      "components/composition/Dialog/Dialog.css",
+      "components/composition/Drawer/Drawer.css",
       "components/patterns/MobileNav/MobileNav.css",
       "components/patterns/Stepper/Stepper.css",
       "components/primitives/Avatar/Avatar.css",
@@ -250,6 +250,8 @@
       "components/primitives/Button/Button.css"
     ],
     "button-border-radius": [
+      "components/composition/Dialog/Dialog.css",
+      "components/composition/Drawer/Drawer.css",
       "components/primitives/Button/Button.css",
       "components/primitives/Calendar/Calendar.css",
       "components/primitives/FileUpload/FileUpload.css",
