@@ -7,7 +7,7 @@
 
 
   --font-family-base, --line-height-control
-  --border-radius-interactive, --duration-interaction, --easing-default, --color-border-focus
+  --button-border-radius, --duration-interaction, --easing-default, --color-border-focus
 
   Passthrough tokens collapsed 2026-09 (decisions/0005) — referenced directly:
   --border-width-default, --font-size-control
@@ -114,7 +114,8 @@
   margin-inline-end: calc(-1 * var(--alert-close-offset));
   background: none;
   border: none;
-  border-radius: var(--border-radius-interactive);
+  /* An icon button's shape, as Drawer's and Dialog's. */
+  border-radius: var(--button-border-radius);
   color: currentColor;
   opacity: var(--opacity-high);
   cursor: pointer;

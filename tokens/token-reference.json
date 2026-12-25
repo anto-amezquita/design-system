@@ -7012,7 +7012,7 @@
       "cssVar": "--border-radius-interactive",
       "type": "dimension",
       "category": "radius",
-      "description": "Corners of controls: inputs, menu items, tab triggers, close buttons.",
+      "description": "Corners of controls: inputs, menu items, tab triggers.",
       "rawValue": "2px",
       "resolved": {
         "base-light": "4px",
@@ -7028,12 +7028,8 @@
       },
       "axisAware": true,
       "usedBy": [
-        "Alert",
-        "Dialog",
-        "Drawer",
         "Menu",
         "NavigationMenu",
-        "Toast",
         "Chart",
         "Markdown",
         "Pagination",
@@ -7107,6 +7103,10 @@
       },
       "axisAware": false,
       "usedBy": [
+        "Alert",
+        "Dialog",
+        "Drawer",
+        "Toast",
         "MobileNav",
         "Stepper",
         "Avatar",
@@ -8011,7 +8011,7 @@
       "cssVar": "--button-border-radius",
       "type": "dimension",
       "category": "component",
-      "description": "Corner radius of every Button variant. A pill in base; a brand can set its own shape here without changing other pill-shaped components (Badge, Tag, Avatar).",
+      "description": "Corner radius of every Button variant, and of the close button in Dialog, Drawer, Alert and Toast. A pill in base; a brand can set its own shape here without changing other pill-shaped components (Badge, Tag, Avatar).",
       "rawValue": "{border-radius-pill}",
       "resolved": {
         "base-light": "9999px",
@@ -8027,6 +8027,10 @@
       },
       "axisAware": true,
       "usedBy": [
+        "Alert",
+        "Dialog",
+        "Drawer",
+        "Toast",
         "Button",
         "Calendar",
         "FileUpload",

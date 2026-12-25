@@ -871,7 +871,7 @@
   "border-radius-interactive": {
     "$value": "{border-radius.sm}",
     "$type": "dimension",
-    "$description": "Corners of controls: inputs, menu items, tab triggers, close buttons.",
+    "$description": "Corners of controls: inputs, menu items, tab triggers.",
     "$extensions": {
       "amezquita.brand": "settable"
     }
