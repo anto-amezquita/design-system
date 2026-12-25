@@ -9,7 +9,7 @@
   --color-feedback-success-foreground, --color-feedback-warning-foreground
   --color-feedback-error-foreground, --color-feedback-info-foreground
   --font-family-base, --line-height-small
-  --border-radius-interactive, --duration-interaction, --duration-transition, --easing-default
+  --button-border-radius, --duration-interaction, --duration-transition, --easing-default
   --color-border-focus, --color-text-secondary, --color-text-primary
   --size-touch-target
 
@@ -167,7 +167,8 @@
   margin-inline-end: calc(-1 * var(--toast-close-offset));
   background: none;
   border: none;
-  border-radius: var(--border-radius-interactive);
+  /* An icon button's shape, as Drawer's and Dialog's. */
+  border-radius: var(--button-border-radius);
   color: var(--color-text-secondary);
   cursor: pointer;
   padding: 0;

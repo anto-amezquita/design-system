@@ -20,7 +20,7 @@
   "button-border-radius": {
     "$value": "{border-radius-pill}",
     "$type": "dimension",
-    "$description": "Corner radius of every Button variant. A pill in base; a brand can set its own shape here without changing other pill-shaped components (Badge, Tag, Avatar).",
+    "$description": "Corner radius of every Button variant, and of the close button in Dialog, Drawer, Alert and Toast. A pill in base; a brand can set its own shape here without changing other pill-shaped components (Badge, Tag, Avatar).",
     "$extensions": {
       "amezquita.brand": "settable"
     }

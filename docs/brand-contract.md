@@ -113,7 +113,7 @@ npx amezquita-brand build <brand-folder> --out <dir> [--pairs <file>]
 | Token | Type | Base light | Base dark | Description |
 |---|---|---|---|---|
 | `border-radius-component` | dimension | `8px` | `8px` | Corners of containers: cards, dialogs, menus, alerts, tables. |
-| `border-radius-interactive` | dimension | `4px` | `4px` | Corners of controls: inputs, menu items, tab triggers, close buttons. |
+| `border-radius-interactive` | dimension | `4px` | `4px` | Corners of controls: inputs, menu items, tab triggers. |
 | `border-radius-image` | dimension | `0.75rem` | `0.75rem` | Corners of images inside a Card. |
 | `border-width-interactive` | dimension | `1px` | `1px` | Border on form controls and menus. |
 | `border-width-default` | dimension | `1px` | `1px` | Static, non-interactive borders (cards, dialogs, dividers, badges). See decisions/0004. |
@@ -132,7 +132,7 @@ npx amezquita-brand build <brand-folder> --out <dir> [--pairs <file>]
 
 | Token | Type | Base light | Base dark | Description |
 |---|---|---|---|---|
-| `button-border-radius` | dimension | `9999px` | `9999px` | Corner radius of every Button variant. A pill in base; a brand can set its own shape here without changing other pill-shaped components (Badge, Tag, Avatar). |
+| `button-border-radius` | dimension | `9999px` | `9999px` | Corner radius of every Button variant, and of the close button in Dialog, Drawer, Alert and Toast. A pill in base; a brand can set its own shape here without changing other pill-shaped components (Badge, Tag, Avatar). |
 | `button-outline-border-width` | dimension | `2px` | `2px` | Border width of the Button variants that draw a border. |
 | `button-secondary-background` | color | `transparent` | `transparent` | Fill of the secondary Button at rest: none. |
 | `button-secondary-foreground` | color | `#262626` | `#A3A3A3` | Text colour of the secondary Button. |
