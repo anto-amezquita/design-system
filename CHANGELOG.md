@@ -1,5 +1,40 @@
 # @amezquita/design-system
 
+## 1.9.0
+
+### Minor Changes
+
+- 5bf1bff: The page stays visible, dimmed, behind `Dialog`, `AlertDialog`, `CommandPalette` and `Drawer`. Until now they covered it with a solid colour. The new token `color-backdrop` (black at 50%, in light and dark) sets it for all four, and a brand can change it. `opacity-overlay` stays deprecated.
+- 296a04e: `ColorModeToggle`: a light and dark switch, with a sun in light and a moon in dark. It has IconButton's size, hover and focus ring, keeps one name in both modes, and stays still with reduced motion. Pass it `mode` and `setPreference` from `useColorMode()`, which applies the choice and remembers it, under your own `storageKey` if you have one.
+- 86fe3d3: `Drawer` takes `variant="menu"`, for a site's menu: it fills a phone and is a 384px panel from tablet up, its title is only for screen readers, its content sits half way down, and its footer has no line and no layout of its own. New token: `drawer-max-width-menu`.
+
+  Every `Drawer`, including the ones `TopNav` and `SideNav` open, now has 16px of side space on phones instead of 48px. From 768px up that space doesn't change.
+
+  The close button of `Drawer` and `Dialog` has a larger cross (24px) that is level with the title and ends on the text edge. The icons in a menu's footer and in `SideNav`'s drawer have the same size. Opening either one now moves focus to its panel and not to its first control, so nothing opens with a focus ring; the first Tab still reaches the close button, and a field with `autoFocus` keeps the focus. `SideNav`'s drawer does the same: it used to focus its first link, so update a test that expects that. In the drawers of `TopNav` and `SideNav` the links line up with the title, and the current page has a darker background than hover.
+
+  The close button of `Drawer`, `Dialog`, `Alert` and `Toast` has an icon button's shape, for its focus ring and a menu's hover background. It follows `button-border-radius` instead of `border-radius-interactive`, so a brand that sets those two differently should check it.
+
+- b18641a: `Link` takes `arrow`: a trailing arrow that moves a little on hover and keyboard focus, and stays still with reduced motion. Off by default. A standalone link with an arrow gets no underline on hover, because the arrow's movement takes its place; an inline link keeps its underline.
+- a670786: `TopNav` takes four layout options. Leave them out and it looks and behaves exactly as before.
+
+  - `navAlign`: `'start'` (default) keeps the links next to the brand; `'end'` moves them to just before the actions.
+  - `menuPosition`: `'start'` (default) keeps the Menu button before the brand; `'end'` puts it last, after the actions.
+  - `drawerSide`: `'left'`, `'right'` or `'bottom'`, passed to Drawer. Unset, the drawer opens from the Menu button's side: left with `menuPosition="start"`, right with `'end'`.
+  - `collapseBelow`: the breakpoint below which the links fold into the Menu button, `'desktop'` (1024px, default) or `'tablet'` (768px).
+
+- a5c3c15: A complete type scale, for pages people read as well as product interfaces.
+
+  - `Heading` takes `scale="large"`: a second set of sizes for levels 1 to 4, for portfolios, articles and landing pages. From phone to desktop they are 48 to 96px, 40 to 64px, 32 to 48px and 24 to 32px. Level 5 stays 20px. Without `scale`, or with `scale="compact"`, every heading is as before.
+  - `Text` takes three more sizes: `large` (20px) for an article's text, `lead` (24px) for the lines under a page title, and `statement` (32 to 48px) for a sentence set large.
+  - `List` and `Blockquote` take `size="large"`, to match large Text around them.
+
+  - `Hero` and `Markdown` take `scale="large"`, so a landing page's title and an article written in Markdown use the same sizes.
+  - A long word in a `Heading`, a `Hero` title or `statement` text now breaks when it doesn't fit, instead of making a narrow or zoomed-in page scroll sideways.
+
+  New tokens: `font-size-h1-large` to `font-size-h4-large`, `font-size-large`, `font-size-lead`, `font-size-statement`, `line-height-large` and `line-height-lead`. No existing size changes.
+
+  `font-size-display` is deprecated and goes in 2.0. Use `font-size-h1-large`, which is larger: 48 to 96px instead of 32 to 80px.
+
 ## 1.8.0
 
 ### Minor Changes
