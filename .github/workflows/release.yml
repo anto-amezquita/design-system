@@ -43,7 +43,7 @@ jobs:
         id: changesets
         # Pinned to a full SHA: this job can publish to npm (id-token: write),
         # so a moved tag must not be able to change the code it runs.
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           # `npm run version` also brings package-lock.json's own version in
           # line; `changeset version` alone bumps only package.json, which left
